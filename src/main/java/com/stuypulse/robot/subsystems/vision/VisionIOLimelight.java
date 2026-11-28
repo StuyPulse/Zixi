@@ -8,6 +8,7 @@ import org.wpilib.math.geometry.Pose3d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Transform3d;
 
+import com.limelightvision.DetectorTarget;
 import com.limelightvision.FiducialTarget;
 import com.limelightvision.Limelight;
 import com.limelightvision.LimelightResults;
@@ -16,6 +17,7 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
+import java.util.function.ObjDoubleConsumer;
 
 /** IO implementation for real Limelight hardware. */
 public class VisionIOLimelight implements VisionIO {
@@ -26,8 +28,9 @@ public class VisionIOLimelight implements VisionIO {
     /**
      * Creates a new VisionIOLimelight.
      *
-     * @param name The configured name of the Limelight.
-     * @param rotationSupplier Supplier for the current estimated rotation, used for MegaTag 2.
+     * @param name             The configured name of the Limelight.
+     * @param rotationSupplier Supplier for the current estimated rotation, used for
+     *                         MegaTag 2.
      */
     public VisionIOLimelight(String name, Transform3d robotToCamera) {
         this.camera = new Limelight(name);
@@ -45,49 +48,65 @@ public class VisionIOLimelight implements VisionIO {
         inputs.currentPipeline = camera.getCurrentPipelineIndex();
 
         // Update target observation
-        inputs.latestTargetObservation =
-                new TargetObservation(
-                        Rotation2d.fromDegrees(camera.getTXDegrees()),
-                        Rotation2d.fromDegrees(camera.getTYDegrees()));
+        inputs.latestTargetObservation = new TargetObservation(
+                Rotation2d.fromDegrees(camera.getTXDegrees()),
+                Rotation2d.fromDegrees(camera.getTYDegrees()));
 
         // Read new pose observations from NetworkTables
         Set<Integer> tagIds = new HashSet<>();
         List<PoseObservation> poseObservations = new LinkedList<>();
+        List<ObjectObservation> objectDetections = new LinkedList<>();
 
         for (LimelightResults rawSample : camera.readResultsQueue()) {
             if (!rawSample.valid) { // ignore invalid results obv
                 continue;
             }
-            for (FiducialTarget tag : rawSample.fiducialTargets) {
-                tagIds.add(tag.fiducialId);
+
+            if (rawSample.detectorTargets.length > 0) {
+                for (DetectorTarget detection : rawSample.detectorTargets) {
+                    objectDetections.add(
+                        new ObjectObservation(
+                            getTimestamp(rawSample),
+                            detection.confidence,
+                            Rotation2d.fromDegrees(detection.txDegreesNoCrosshair),
+                            Rotation2d.fromDegrees(detection.tyDegreesNoCrosshair),
+                            detection.targetAreaPercent,
+                            detection.classId,
+                            getObservationType()
+                        )
+                    );
+                }
+            } else {
+                for (FiducialTarget tag : rawSample.fiducialTargets) {
+                    tagIds.add(tag.fiducialId);
+                }
+                double ambiguity = 0.0;
+                // Ambiguity, using only the first tag because ambiguity isn't applicable for
+                // multitag
+                if (megaTagMode == MegaTagMode.MEGATAG_1 && rawSample.fiducialTargets.length == 1) {
+                    ambiguity = rawSample.fiducialTargets[0].ambiguity;
+                }
+                poseObservations.add(
+                        new PoseObservation(
+                                getTimestamp(rawSample),
+
+                                // 3D pose estimate
+                                megaTagMode == MegaTagMode.MEGATAG_1
+                                        ? rawSample.getRobotPose(PoseEstimateType.MT1_WPIBLUE)
+                                        : rawSample.getRobotPose(PoseEstimateType.MT2_WPIBLUE),
+                                ambiguity,
+
+                                // Tag count
+                                rawSample.fiducialTargets.length,
+
+                                // Average tag distance
+                                rawSample.avgTagDistanceMeters,
+
+                                // Observation type
+                                getObservationType()
+                            )
+                        );
             }
-            double ambiguity = 0.0;
-            // Ambiguity, using only the first tag because ambiguity isn't applicable for multitag
-            if (megaTagMode == MegaTagMode.MEGATAG_1 && rawSample.fiducialTargets.length == 1) {
-                ambiguity = rawSample.fiducialTargets[0].ambiguity;
-            }
-            poseObservations.add(
-                    new PoseObservation(
-                            // Timestamp, based on server timestamp of publish and latency
-                            rawSample.ntTimestampMicros * 1.0e-6
-                                    - rawSample.timestampMillis * 1.0e-3,
-
-                            // 3D pose estimate
-                            megaTagMode == MegaTagMode.MEGATAG_1
-                                    ? rawSample.getRobotPose(PoseEstimateType.MT1_WPIBLUE)
-                                    : rawSample.getRobotPose(PoseEstimateType.MT2_WPIBLUE),
-                            ambiguity,
-
-                            // Tag count
-                            rawSample.fiducialTargets.length,
-
-                            // Average tag distance
-                            rawSample.avgTagDistanceMeters,
-
-                            // Observation type
-                            megaTagMode == MegaTagMode.MEGATAG_1
-                                    ? PoseObservationType.MEGATAG_1
-                                    : PoseObservationType.MEGATAG_2));
         }
 
         // Save pose observations to inputs object
@@ -96,12 +115,32 @@ public class VisionIOLimelight implements VisionIO {
             inputs.poseObservations[i] = poseObservations.get(i);
         }
 
+        inputs.objectDetections = new ObjectObservation[objectDetections.size()];
+        for (int i = 0; i < objectDetections.size(); i++) {
+            inputs.objectDetections[i] = objectDetections.get(i);
+        }
+
         // Save tag IDs to inputs objects
         inputs.tagIds = new int[tagIds.size()];
         int i = 0;
         for (int id : tagIds) {
             inputs.tagIds[i++] = id;
         }
+    }
+
+    private PoseObservationType getObservationType() {
+        return megaTagMode == MegaTagMode.MEGATAG_1
+                ? PoseObservationType.MEGATAG_1
+                : PoseObservationType.MEGATAG_2;
+    }
+
+    /**
+     * Timestamp, based on server timestamp of publish and latency
+     * @param sample Limelight result to get the timestamp of
+     * @return The timestamp of the Limelight result
+     */
+    private double getTimestamp(LimelightResults sample) {
+        return sample.ntTimestampMicros * 1.0e-6 - sample.timestampMillis * 1.0e-3;
     }
 
     @Override

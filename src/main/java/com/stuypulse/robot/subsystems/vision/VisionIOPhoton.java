@@ -115,8 +115,8 @@ public class VisionIOPhoton implements VisionIO {
                             new ObjectObservation(
                                 result.getTimestampSeconds(), 
                                 target.getDetectedObjectConfidence(), 
-                                new Rotation2d(target.getYaw()), 
-                                new Rotation2d(target.getPitch()), 
+                                Rotation2d.fromDegrees(target.getYaw()), 
+                                Rotation2d.fromDegrees(target.getPitch()), 
                                 target.getArea(),
                                 target.getDetectedObjectClassID(), 
                                 PoseObservationType.PHOTONVISION));
@@ -131,9 +131,9 @@ public class VisionIOPhoton implements VisionIO {
             inputs.poseObservations[i] = poseObservations.get(i);
         }
 
-        inputs.objectObservations = new ObjectObservation[objectObservations.size()];
+        inputs.objectDetections = new ObjectObservation[objectObservations.size()];
         for (int i = 0; i < objectObservations.size(); i++) {
-            inputs.objectObservations[i] = objectObservations.get(i);
+            inputs.objectDetections[i] = objectObservations.get(i);
         }
 
         // Save tag IDs to inputs objects

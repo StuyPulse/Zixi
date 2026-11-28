@@ -21,7 +21,7 @@ public interface VisionIO {
         public int[] tagIds = new int[0];
         public int currentPipeline = 0;
 
-        public ObjectObservation[] objectObservations = new ObjectObservation[0];
+        public ObjectObservation[] objectDetections = new ObjectObservation[0];
     }
 
     class VisionIOOutputs {
@@ -52,7 +52,7 @@ public interface VisionIO {
 
     record ObjectObservation(
         double timestamp,
-        float confidence,
+        double confidence,
         Rotation2d yaw,
         Rotation2d pitch,
         double area,
