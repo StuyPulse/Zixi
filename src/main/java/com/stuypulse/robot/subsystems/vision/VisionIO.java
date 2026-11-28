@@ -20,6 +20,8 @@ public interface VisionIO {
         public PoseObservation[] poseObservations = new PoseObservation[0];
         public int[] tagIds = new int[0];
         public int currentPipeline = 0;
+
+        public ObjectObservation[] objectObservations = new ObjectObservation[0];
     }
 
     class VisionIOOutputs {
@@ -47,6 +49,16 @@ public interface VisionIO {
             int tagCount,
             double averageTagDistance,
             PoseObservationType type) {}
+
+    record ObjectObservation(
+        double timestamp,
+        float confidence,
+        Rotation2d yaw,
+        Rotation2d pitch,
+        double area,
+        int classId,
+        PoseObservationType type
+    ) {}
 
     enum PoseObservationType {
         MEGATAG_1,
