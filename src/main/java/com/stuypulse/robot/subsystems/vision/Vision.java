@@ -10,6 +10,7 @@ import com.stuypulse.robot.subsystems.vision.VisionConstants.Camera;
 import com.stuypulse.robot.subsystems.vision.VisionConstants.Pipeline;
 import com.stuypulse.robot.subsystems.vision.VisionConstants.VisionSettings;
 import com.stuypulse.robot.subsystems.vision.VisionIO.MegaTagMode;
+import com.stuypulse.robot.subsystems.vision.VisionIO.ObjectObservation;
 import com.stuypulse.robot.subsystems.vision.VisionIO.PoseObservation;
 import com.stuypulse.robot.subsystems.vision.VisionIO.PoseObservationType;
 import com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOOutputs;
@@ -19,6 +20,10 @@ import org.wpilib.command3.Command;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Pose3d;
 import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Rotation3d;
+import org.wpilib.math.geometry.Transform2d;
+import org.wpilib.math.geometry.Transform3d;
+import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.linalg.Matrix;
 import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.math.numbers.N1;
@@ -28,6 +33,9 @@ import org.wpilib.util.Alert;
 
 import com.limelightvision.IMUMode;
 import com.limelightvision.Limelight;
+
+import static org.wpilib.units.Units.Meters;
+
 import java.util.EnumMap;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -36,11 +44,12 @@ import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.function.Supplier;
 import org.littletonrobotics.junction.Logger;
+import org.photonvision.PhotonUtils;
 
 public class Vision extends PeriodicSubsystem {
     private final VisionConsumer consumer;
     private final EnumMap<Camera, VisionIO> io;
-    private final Supplier<Rotation2d> rotationSupplier;
+    private final Supplier<Pose2d> poseSupplier;
     private final EnumMap<Camera, VisionIOInputsAutoLogged> inputs;
     private final EnumMap<Camera, VisionIOOutputs> outputs;
     private final EnumMap<Camera, Alert> disconnectedAlerts;
@@ -50,12 +59,12 @@ public class Vision extends PeriodicSubsystem {
     public Vision(
             VisionConsumer consumer,
             EnumMap<Camera, VisionIO> cameraIOMap,
-            Supplier<Rotation2d> rotationSupplier) {
+            Supplier<Pose2d> poseSupplier) {
         this.consumer = consumer;
 
         this.io = new EnumMap<>(cameraIOMap);
 
-        this.rotationSupplier = rotationSupplier;
+        this.poseSupplier = poseSupplier;
 
         // Initialize inputs
         this.inputs = new EnumMap<>(Camera.class);
@@ -101,7 +110,7 @@ public class Vision extends PeriodicSubsystem {
             currentIO.updateInputs(currentInputs);
             Logger.processInputs("Vision/" + entry.getKey().getName(), currentInputs);
         }
-        Limelight.setSharedRobotOrientation(rotationSupplier.get().getDegrees());
+        Limelight.setSharedRobotOrientation(poseSupplier.get().getRotation().getDegrees());
 
         // inputs should update regardless of being enabled
         if (!GlobalSettings.EnabledSubsystems.VISION.get()) {
@@ -130,6 +139,9 @@ public class Vision extends PeriodicSubsystem {
         List<Pose3d> allRobotPoses = new LinkedList<>();
         List<Pose3d> allRobotPosesAccepted = new LinkedList<>();
         List<Pose3d> allRobotPosesRejected = new LinkedList<>();
+        List<ObjectObservation> allObjectDetectionsAccepted = new LinkedList<>();
+        List<ObjectObservation> allObjectDetectionsRejected = new LinkedList<>();
+        List<Pose3d> allObjectPoses = new LinkedList<>();
 
         // Loop over cameras
         for (Entry<Camera, VisionIO> entry : io.entrySet()) {
@@ -144,6 +156,9 @@ public class Vision extends PeriodicSubsystem {
             List<Pose3d> robotPoses = new LinkedList<>();
             List<Pose3d> robotPosesAccepted = new LinkedList<>();
             List<Pose3d> robotPosesRejected = new LinkedList<>();
+            List<ObjectObservation> objectDetectionsAccepted = new LinkedList<>();
+            List<ObjectObservation> objectDetectionsRejected = new LinkedList<>();
+            List<Pose3d> objectPoses = new LinkedList<>();
 
             // Add tag poses
             for (int tagId : currentInputs.tagIds) {
@@ -206,32 +221,74 @@ public class Vision extends PeriodicSubsystem {
                         VecBuilder.fill(linearStdDev, linearStdDev, angularStdDev));
             }
 
+            // Loop over object detections
+            for (ObjectObservation observation : currentInputs.objectDetections) {
+                boolean reject = 
+                    observation.confidence() < VisionSettings.MIN_CONFIDENCE
+                    || observation.classId() != VisionSettings.TARGET_CLASS_ID
+                    || observation.area() < VisionSettings.MIN_AREA_PERCENT;
+
+                if (reject) {
+                    objectDetectionsRejected.add(observation);
+                    continue;
+                }
+
+                Optional<Pose3d> objectPose = getObjectFieldPose(poseSupplier.get(), 
+                currentCamera.getRobotToCamera(), 
+                observation.yaw().getRadians(), 
+                observation.pitch().getRadians(), 
+                VisionSettings.TARGET_CENTER_HEIGHT.in(Meters));
+
+                if (objectPose.isPresent()) {
+                    objectDetectionsAccepted.add(observation);
+                    objectPoses.add(objectPose.get());
+                } else {
+                    objectDetectionsRejected.add(observation);
+                }
+            }
+
             // Log camera metadata
+            String cameraTable = "Vision/Camera_" + currentCamera.getName();
             Logger.recordOutput(
-                    "Vision/Camera_" + currentCamera.getName() + "/TagPoses",
+                    cameraTable + "/TagPoses",
                     tagPoses.toArray(new Pose3d[tagPoses.size()]));
             Logger.recordOutput(
-                    "Vision/Camera_" + currentCamera.getName() + "/RobotPoses",
+                    cameraTable + "/RobotPoses",
                     robotPoses.toArray(new Pose3d[robotPoses.size()]));
             Logger.recordOutput(
-                    "Vision/Camera_" + currentCamera.getName() + "/RobotPosesAccepted",
+                    cameraTable + "/RobotPosesAccepted",
                     robotPosesAccepted.toArray(new Pose3d[robotPosesAccepted.size()]));
             Logger.recordOutput(
-                    "Vision/Camera_" + currentCamera.getName() + "/RobotPosesRejected",
+                    cameraTable + "/RobotPosesRejected",
                     robotPosesRejected.toArray(new Pose3d[robotPosesRejected.size()]));
+
+            Logger.recordOutput(cameraTable + "/ObjectPoses", objectPoses.toArray(new Pose3d[objectPoses.size()]));
+            Logger.recordOutput(cameraTable + "/ObjectDetectionsAccepted", objectDetectionsAccepted.toArray(new ObjectObservation[0]));
+            Logger.recordOutput(cameraTable + "/ObjectDetectionsRejected", objectDetectionsRejected.toArray(new ObjectObservation[0]));
+
             allTagPoses.addAll(tagPoses);
             allRobotPoses.addAll(robotPoses);
             allRobotPosesAccepted.addAll(robotPosesAccepted);
             allRobotPosesRejected.addAll(robotPosesRejected);
+            allObjectDetectionsAccepted.addAll(objectDetectionsAccepted);
+            allObjectDetectionsRejected.addAll(objectDetectionsRejected);
+            allObjectPoses.addAll(objectPoses);
         }
 
         // Log summary data
-        Logger.recordOutput("Vision/Summary/TagPoses", allTagPoses.toArray(new Pose3d[0]));
-        Logger.recordOutput("Vision/Summary/RobotPoses", allRobotPoses.toArray(new Pose3d[0]));
+        String summaryTable = "Vision/Summary";
+        Logger.recordOutput(summaryTable + "/TagPoses", allTagPoses.toArray(new Pose3d[0]));
+        Logger.recordOutput(summaryTable + "/RobotPoses", allRobotPoses.toArray(new Pose3d[0]));
         Logger.recordOutput(
-                "Vision/Summary/RobotPosesAccepted", allRobotPosesAccepted.toArray(new Pose3d[0]));
+                summaryTable + "/RobotPosesAccepted", allRobotPosesAccepted.toArray(new Pose3d[0]));
         Logger.recordOutput(
-                "Vision/Summary/RobotPosesRejected", allRobotPosesRejected.toArray(new Pose3d[0]));
+                summaryTable + "/RobotPosesRejected", allRobotPosesRejected.toArray(new Pose3d[0]));
+
+        String objDetSummaryTable = summaryTable + "/ObjectDetection";
+        Logger.recordOutput(objDetSummaryTable + "/HasObject", !allObjectPoses.isEmpty());
+        Logger.recordOutput(objDetSummaryTable + "/Total", allObjectDetectionsAccepted.size() + allObjectDetectionsRejected.size());
+        Logger.recordOutput(objDetSummaryTable + "/Accepted", allObjectDetectionsAccepted.toArray(new ObjectObservation[0]));
+        Logger.recordOutput(objDetSummaryTable + "/Rejected", allObjectDetectionsRejected.toArray(new ObjectObservation[0]));
     }
 
     @Override
@@ -255,6 +312,33 @@ public class Vision extends PeriodicSubsystem {
 
     public void disable() {
         GlobalSettings.EnabledSubsystems.VISION.set(false);
+    }
+
+    /**
+     * From https://github.com/StuyPulse/Tribecbot/blob/fuel-det/src/main/java/com/stuypulse/robot/subsystems/vision/LimelightVision.java#L236
+     * getFuelFieldPose()
+     */
+    private Optional<Pose3d> getObjectFieldPose(Pose2d robotPose, Transform3d robotToCamera, double yawRad, double pitchRad, double targetCenterHeightMeters) {
+        double cameraPitchRad = -robotToCamera.getRotation().getY();
+        double distance = PhotonUtils.calculateDistanceToTargetMeters(
+            robotToCamera.getZ(), 
+            targetCenterHeightMeters, 
+            cameraPitchRad, 
+            pitchRad);
+        
+        if (distance <= 0 || Double.isNaN(distance)) {
+            return Optional.empty();
+        }
+        
+        Translation2d cameraToObjHorizontal = PhotonUtils.estimateCameraToTargetTranslation(distance, new Rotation2d(-yawRad));
+        Transform2d robotToCamera2d = new Transform2d(robotToCamera.getTranslation().toTranslation2d(), robotToCamera.getRotation().toRotation2d());
+
+        Pose2d fieldToObj2d = robotPose
+            .transformBy(robotToCamera2d)
+            .transformBy(new Transform2d(cameraToObjHorizontal, new Rotation2d()));
+        
+        Pose3d fieldToObj3d = new Pose3d(fieldToObj2d.getX(), fieldToObj2d.getY(), targetCenterHeightMeters, new Rotation3d());
+        return Optional.of(fieldToObj3d);
     }
 
     public Command setPipeline(int pipeline) {

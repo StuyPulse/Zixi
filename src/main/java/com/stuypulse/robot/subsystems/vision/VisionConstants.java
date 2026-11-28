@@ -4,10 +4,12 @@
 /**************************************************************/
 package com.stuypulse.robot.subsystems.vision;
 
+import static org.wpilib.units.Units.Inches;
 import static org.wpilib.units.Units.Seconds;
 
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
+import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.Time;
 
 import com.limelightvision.IMUMode;
@@ -37,6 +39,14 @@ public interface VisionConstants {
                 Double.POSITIVE_INFINITY; // No rotation data available
 
         double BUZZ_DEBOUNCE = 0.25;
+
+        /**
+         * Object Detection
+         */
+        double MIN_CONFIDENCE = 0.6;
+        int TARGET_CLASS_ID = 0;
+        double MIN_AREA_PERCENT = 0.2;
+        Distance TARGET_CENTER_HEIGHT = Inches.of(2.955);
     }
 
     /**
