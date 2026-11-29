@@ -54,7 +54,9 @@ public class Vision extends PeriodicSubsystem {
     private final Supplier<Pose2d> poseSupplier;
     private final EnumMap<Camera, VisionIOInputsAutoLogged> inputs;
     private final EnumMap<Camera, VisionIOOutputs> outputs;
+
     private final EnumMap<Camera, Alert> disconnectedAlerts;
+    private final Alert noCamerasAlert;
 
     private final Timer hdrTimer;
 
@@ -86,6 +88,10 @@ public class Vision extends PeriodicSubsystem {
                             "Vision camera " + camera.getName() + " is disconnected.",
                             Alert.Level.MEDIUM));
         }
+
+        this.noCamerasAlert =
+                new Alert("VisionNoCameras", "No vision cameras are configured.", Alert.Level.LOW);
+        noCamerasAlert.set(io.isEmpty());
 
         hdrTimer.start();
     }
