@@ -382,26 +382,20 @@ public class Vision extends PeriodicSubsystem {
 
             // Log camera metadata
             String cameraTable = "Vision/Camera_" + currentCamera.getName();
+            Logger.recordOutput(cameraTable + "/TagPoses", tagPoses.toArray(Pose3d[]::new));
+            Logger.recordOutput(cameraTable + "/RobotPoses", robotPoses.toArray(Pose3d[]::new));
             Logger.recordOutput(
-                    cameraTable + "/TagPoses", tagPoses.toArray(new Pose3d[tagPoses.size()]));
+                    cameraTable + "/RobotPosesAccepted", robotPosesAccepted.toArray(Pose3d[]::new));
             Logger.recordOutput(
-                    cameraTable + "/RobotPoses", robotPoses.toArray(new Pose3d[robotPoses.size()]));
-            Logger.recordOutput(
-                    cameraTable + "/RobotPosesAccepted",
-                    robotPosesAccepted.toArray(new Pose3d[robotPosesAccepted.size()]));
-            Logger.recordOutput(
-                    cameraTable + "/RobotPosesRejected",
-                    robotPosesRejected.toArray(new Pose3d[robotPosesRejected.size()]));
+                    cameraTable + "/RobotPosesRejected", robotPosesRejected.toArray(Pose3d[]::new));
 
-            Logger.recordOutput(
-                    cameraTable + "/ObjectPoses",
-                    objectPoses.toArray(new Pose3d[objectPoses.size()]));
+            Logger.recordOutput(cameraTable + "/ObjectPoses", objectPoses.toArray(Pose3d[]::new));
             Logger.recordOutput(
                     cameraTable + "/ObjectDetectionsAccepted",
-                    objectDetectionsAccepted.toArray(new ObjectObservation[0]));
+                    objectDetectionsAccepted.toArray(ObjectObservation[]::new));
             Logger.recordOutput(
                     cameraTable + "/ObjectDetectionsRejected",
-                    objectDetectionsRejected.toArray(new ObjectObservation[0]));
+                    objectDetectionsRejected.toArray(ObjectObservation[]::new));
 
             allTagPoses.addAll(tagPoses);
             allRobotPoses.addAll(robotPoses);
@@ -414,12 +408,12 @@ public class Vision extends PeriodicSubsystem {
 
         // Log summary data
         String summaryTable = "Vision/Summary";
-        Logger.recordOutput(summaryTable + "/TagPoses", allTagPoses.toArray(new Pose3d[0]));
-        Logger.recordOutput(summaryTable + "/RobotPoses", allRobotPoses.toArray(new Pose3d[0]));
+        Logger.recordOutput(summaryTable + "/TagPoses", allTagPoses.toArray(Pose3d[]::new));
+        Logger.recordOutput(summaryTable + "/RobotPoses", allRobotPoses.toArray(Pose3d[]::new));
         Logger.recordOutput(
-                summaryTable + "/RobotPosesAccepted", allRobotPosesAccepted.toArray(new Pose3d[0]));
+                summaryTable + "/RobotPosesAccepted", allRobotPosesAccepted.toArray(Pose3d[]::new));
         Logger.recordOutput(
-                summaryTable + "/RobotPosesRejected", allRobotPosesRejected.toArray(new Pose3d[0]));
+                summaryTable + "/RobotPosesRejected", allRobotPosesRejected.toArray(Pose3d[]::new));
 
         String objDetSummaryTable = summaryTable + "/ObjectDetection";
         Logger.recordOutput(objDetSummaryTable + "/HasObject", !allObjectPoses.isEmpty());
@@ -428,10 +422,10 @@ public class Vision extends PeriodicSubsystem {
                 allObjectDetectionsAccepted.size() + allObjectDetectionsRejected.size());
         Logger.recordOutput(
                 objDetSummaryTable + "/Accepted",
-                allObjectDetectionsAccepted.toArray(new ObjectObservation[0]));
+                allObjectDetectionsAccepted.toArray(ObjectObservation[]::new));
         Logger.recordOutput(
                 objDetSummaryTable + "/Rejected",
-                allObjectDetectionsRejected.toArray(new ObjectObservation[0]));
+                allObjectDetectionsRejected.toArray(ObjectObservation[]::new));
     }
 
     @Override

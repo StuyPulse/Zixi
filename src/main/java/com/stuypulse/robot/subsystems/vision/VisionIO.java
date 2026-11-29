@@ -52,6 +52,7 @@ public interface VisionIO {
             double averageTagDistance,
             PoseObservationType type) {}
 
+    /** Represents an object sample used for object detection */
     record ObjectObservation(
             double timestamp,
             double confidence,
@@ -61,12 +62,17 @@ public interface VisionIO {
             int classId,
             CameraType cameraType) {}
 
+    /**
+     * Represents the vision source used for a pose observation, such as Limelight (MegaTag 1 or
+     * MegaTag 2) or PhotonVision.
+     */
     enum PoseObservationType {
         MEGATAG_1,
         MEGATAG_2,
         PHOTONVISION
     }
 
+    /** Represents the Limelight AprilTag localization algorithm to use. */
     enum MegaTagMode {
         MEGATAG_1,
         MEGATAG_2
