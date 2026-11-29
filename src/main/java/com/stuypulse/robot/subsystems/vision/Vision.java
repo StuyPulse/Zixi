@@ -104,20 +104,76 @@ public class Vision extends PeriodicSubsystem {
         return iterator.hasNext() ? Optional.of(iterator.next().currentPipeline) : Optional.empty();
     }
 
+    /**
+     * Creates an object detection filter with custom thresholds.
+     *
+     * @param minConfidence minimum detection confidence (0.0 to 1.0)
+     * @param minAreaPercent minimum target area percentage (0.0 to 100.0)
+     * @param classId class id of object
+     * @return a configured {@link Predicate} for {@link ObjectObservation}
+     */
+    public static Predicate<ObjectObservation> createObjectFilter(
+            double minConfidence, double minAreaPercent, int classId) {
+        return obs ->
+                obs.confidence() >= minConfidence
+                        && obs.area() >= minAreaPercent
+                        && obs.classId() == classId;
+    }
+
+    /**
+     * Default filter for object detection getters. This filters based on the minimum confidence,
+     * minimum area, and target class id settings provided in {@link VisionSettings}.
+     *
+     * <p>This filter can be extended by using {@link Predicate#and(Predicate)} or {@link
+     * Predicate#or(Predicate)}.
+     *
+     * <p>Example
+     *
+     * <pre>{@code
+     * vision.getFilteredObjectPoses(
+     *     Vision.DEFAULT_OBJECT_FILTER.and(obj -> obj.confidence() > 0.8)
+     * )
+     * }</pre>
+     *
+     * If you extend this, you cannot "loosen" a predicate; you can only make it stricter. To make
+     * one predicate looser while keeping the rest the same, see {@link #createObjectFilter(double,
+     * double, int)}.
+     *
+     * @see #createObjectFilter(double, double, int)
+     */
     public static final Predicate<ObjectObservation> DEFAULT_OBJECT_FILTER =
             obs ->
                     obs.confidence() >= VisionSettings.MIN_CONFIDENCE
                             && obs.area() >= VisionSettings.MIN_AREA_PERCENT
                             && obs.classId() == VisionSettings.TARGET_CLASS_ID;
 
+    /**
+     * Returns whether at least one camera sees a valid object matching {@link
+     * #DEFAULT_OBJECT_FILTER}.
+     *
+     * @return true if at least one valid object pose is detected; false otherwise.
+     */
     public boolean hasObject() {
         return !getObjectPoses().isEmpty();
     }
 
+    /**
+     * Returns whether at least one camera sees a valid object matching a custom filter.
+     *
+     * @param filter custom filter predicate to filter raw {@link ObjectObservation} detections
+     * @return true if at least one matching object pose is detected; false otherwise.
+     */
     public boolean hasObject(Predicate<ObjectObservation> filter) {
         return !getFilteredObjectPoses(filter).isEmpty();
     }
 
+    /**
+     * Computes field-relative 3D poses for all detected objects across all cameras that satisfy the
+     * given filter.
+     *
+     * @param filter custom filter predicate to filter raw {@link ObjectObservation} detections
+     * @return a list of field-relative {@link Pose3d} estimates for all matching objects
+     */
     public List<Pose3d> getFilteredObjectPoses(Predicate<ObjectObservation> filter) {
         List<Pose3d> poses = new ArrayList<>();
         for (Entry<Camera, VisionIO> entry : io.entrySet()) {
@@ -138,10 +194,23 @@ public class Vision extends PeriodicSubsystem {
         return poses;
     }
 
+    /**
+     * Computes field-relative 3D poses for all detected objects across all cameras that satisfy
+     * {@link #DEFAULT_OBJECT_FILTER}.
+     *
+     * @return a list of field-relative {@link Pose3d} estimates for all matching objects
+     */
     public List<Pose3d> getObjectPoses() {
         return getFilteredObjectPoses(DEFAULT_OBJECT_FILTER);
     }
 
+    /**
+     * Finds the closest object to the robot's 2D pose that satisfies the given filter.
+     *
+     * @param filter custom filter predicate to filter raw {@link ObjectObservation} detections
+     * @return the nearest object's {@link Pose3d} or {@link Optional#empty()} if no matching
+     *     objects are found.
+     */
     public Optional<Pose3d> getClosestObjectPose(Predicate<ObjectObservation> filter) {
         Translation2d robotTranslation = poseSupplier.get().getTranslation();
         return getFilteredObjectPoses(filter).stream()
@@ -153,6 +222,13 @@ public class Vision extends PeriodicSubsystem {
                                                 .getDistance(robotTranslation)));
     }
 
+    /**
+     * Finds the closest detected object to the robot's 2D pose that satisfies {@link
+     * #DEFAULT_OBJECT_FILTER}.
+     *
+     * @return the nearest object's {@link Pose3d} or {@link Optional#empty()} if no matching
+     *     objects are found.
+     */
     public Optional<Pose3d> getClosestObjectPose() {
         return getClosestObjectPose(DEFAULT_OBJECT_FILTER);
     }
