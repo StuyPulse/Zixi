@@ -1,7 +1,7 @@
 {
-  "message": "refactor: make RobotTest run periodics (#51)\n\n* refactor: make RobotTest run periodics\n\n* refactor: use robot periodic to test all periodics",
-  "hash": "9931de609f8a672581fdd0820fef99bbb5b366bd",
-  "commitTimestamp": "2026-11-29T14:37:08-05:00",
-  "triggerTimestamp": "2026-11-29T19:37:11.862Z",
+  "message": "feat/diplopia (#48)\n\n* refactor: implement limelightlib in vision subsystem, based on https://github.com/StuyPulse/Tumbleweed/commit/015d85e9a71bdee0b85e4a3b543573001d094018\n\n* clean: remove dead code\n\n* Update src/main/java/com/stuypulse/robot/subsystems/vision/Vision.java\n\nCo-authored-by: Aiden Zhang <aidenz27@nycstudents.net>\n\n* refactor: remove usage of CameraData record, add robotspace offset override in VisionIOLimelight constructor\n\n* refactor: camera enum constants decide IO type\n\n* docs: fix photonvision camera type javadoc\n\n* refactor: implement limelightlib in vision subsystem, based on https://github.com/StuyPulse/Tumbleweed/commit/015d85e9a71bdee0b85e4a3b543573001d094018\n\n* clean: remove dead code\n\n* Update src/main/java/com/stuypulse/robot/subsystems/vision/Vision.java\n\nCo-authored-by: Aiden Zhang <aidenz27@nycstudents.net>\n\n* refactor: remove usage of CameraData record, add robotspace offset override in VisionIOLimelight constructor\n\n---------\n\nCo-authored-by: Aiden Zhang <aidenz27@nycstudents.net>",
+  "hash": "68f3d699ff965d0172cd1007c2139e6cd3aa46ff",
+  "commitTimestamp": "2026-11-29T15:22:37-05:00",
+  "triggerTimestamp": "2026-11-29T20:22:44.882Z",
   "manuallyTriggered": false
 }
