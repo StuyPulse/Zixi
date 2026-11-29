@@ -4,21 +4,37 @@
 /**************************************************************/
 package com.stuypulse.robot;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.wpilib.hardware.hal.HAL;
 
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class RobotTest {
-    @BeforeEach
+    private Robot robot;
+
+    @BeforeAll
     public void setup() {
         assert HAL.initialize();
+        robot = new Robot();
+    }
+
+    @AfterAll
+    public void teardown() {
+        robot.close();
     }
 
     @Test
     public void testRobotConstruction() {
-        assertDoesNotThrow(Robot::new);
+        assertNotNull(robot);
+    }
+
+    @Test
+    public void testRobotPeriodic() {
+        robot.robotPeriodic();
     }
 }
