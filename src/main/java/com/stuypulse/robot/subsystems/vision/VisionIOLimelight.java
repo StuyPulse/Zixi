@@ -4,6 +4,8 @@
 /**************************************************************/
 package com.stuypulse.robot.subsystems.vision;
 
+import com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType;
+
 import org.wpilib.math.geometry.Pose3d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Transform3d;
@@ -71,7 +73,7 @@ public class VisionIOLimelight implements VisionIO {
                                     Rotation2d.fromDegrees(detection.tyDegreesNoCrosshair),
                                     detection.targetAreaPercent,
                                     detection.classId,
-                                    getObservationType()));
+                                    CameraType.LIMELIGHT));
                 }
             } else {
                 for (FiducialTarget tag : rawSample.fiducialTargets) {
@@ -88,9 +90,7 @@ public class VisionIOLimelight implements VisionIO {
                                 getTimestamp(rawSample),
 
                                 // 3D pose estimate
-                                megaTagMode == MegaTagMode.MEGATAG_1
-                                        ? rawSample.getRobotPose(PoseEstimateType.MT1_WPIBLUE)
-                                        : rawSample.getRobotPose(PoseEstimateType.MT2_WPIBLUE),
+                                get3dPoseEstimate(rawSample),
                                 ambiguity,
 
                                 // Tag count
@@ -127,6 +127,12 @@ public class VisionIOLimelight implements VisionIO {
         return megaTagMode == MegaTagMode.MEGATAG_1
                 ? PoseObservationType.MEGATAG_1
                 : PoseObservationType.MEGATAG_2;
+    }
+
+    private Pose3d get3dPoseEstimate(LimelightResults sample) {
+        return megaTagMode == MegaTagMode.MEGATAG_1
+                ? sample.getRobotPose(PoseEstimateType.MT1_WPIBLUE)
+                : sample.getRobotPose(PoseEstimateType.MT2_WPIBLUE);
     }
 
     /**

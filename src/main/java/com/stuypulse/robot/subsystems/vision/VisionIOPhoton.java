@@ -5,6 +5,7 @@
 package com.stuypulse.robot.subsystems.vision;
 
 import com.stuypulse.robot.constants.FieldConstants;
+import com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType;
 
 import org.wpilib.math.geometry.Pose3d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -131,7 +132,7 @@ public class VisionIOPhoton implements VisionIO {
                                         Rotation2d.fromDegrees(target.getPitch()),
                                         target.getArea(),
                                         target.getDetectedObjectClassID(),
-                                        PoseObservationType.PHOTONVISION));
+                                        CameraType.PHOTONVISION));
                     }
                 }
             }

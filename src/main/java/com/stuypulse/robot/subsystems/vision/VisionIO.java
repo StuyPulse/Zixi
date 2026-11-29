@@ -4,6 +4,8 @@
 /**************************************************************/
 package com.stuypulse.robot.subsystems.vision;
 
+import com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType;
+
 import org.wpilib.math.geometry.Pose3d;
 import org.wpilib.math.geometry.Rotation2d;
 
@@ -57,7 +59,7 @@ public interface VisionIO {
             Rotation2d pitch,
             double area,
             int classId,
-            PoseObservationType type) {}
+            CameraType cameraType) {}
 
     enum PoseObservationType {
         MEGATAG_1,
