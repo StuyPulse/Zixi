@@ -142,10 +142,10 @@ public class Vision extends PeriodicSubsystem {
      * @see #createObjectFilter(double, double, int)
      */
     public static final Predicate<ObjectObservation> DEFAULT_OBJECT_FILTER =
-            obs ->
-                    obs.confidence() >= VisionSettings.MIN_CONFIDENCE
-                            && obs.area() >= VisionSettings.MIN_AREA_PERCENT
-                            && obs.classId() == VisionSettings.TARGET_CLASS_ID;
+            createObjectFilter(
+                    VisionSettings.MIN_CONFIDENCE,
+                    VisionSettings.MIN_AREA_PERCENT,
+                    VisionSettings.TARGET_CLASS_ID);
 
     /**
      * Returns whether at least one camera sees a valid object matching {@link
