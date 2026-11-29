@@ -1,7 +1,7 @@
 {
-  "message": "refactor: rename robot test (#46)",
-  "hash": "6bf9446792e798580183d542c770ed4ba6d2ca4a",
-  "commitTimestamp": "2026-11-27T12:42:11-05:00",
-  "triggerTimestamp": "2026-11-27T17:42:14.646Z",
+  "message": "refactor: make RobotTest run periodics (#51)\n\n* refactor: make RobotTest run periodics\n\n* refactor: use robot periodic to test all periodics",
+  "hash": "9931de609f8a672581fdd0820fef99bbb5b366bd",
+  "commitTimestamp": "2026-11-29T14:37:08-05:00",
+  "triggerTimestamp": "2026-11-29T19:37:11.862Z",
   "manuallyTriggered": false
 }
