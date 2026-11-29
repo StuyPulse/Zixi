@@ -40,10 +40,9 @@ public interface VisionConstants {
 
         double BUZZ_DEBOUNCE = 0.25;
 
-        /**
-         * Object Detection
-         */
+        /** Object Detection */
         double MIN_CONFIDENCE = 0.6;
+
         int TARGET_CLASS_ID = 0;
         double MIN_AREA_PERCENT = 0.2;
         Distance TARGET_CENTER_HEIGHT = Inches.of(2.955);
@@ -64,7 +63,7 @@ public interface VisionConstants {
         private final CameraType type;
 
         /**
-         * Internal constructor to setup a camera with a {@link CameraData} instance
+         * Internal constructor to setup a camera.
          *
          * @param name name of the camera, can be more detailed than its simple enum constant's name
          * @param robotToCamera transformation from the robot origin to the camera's position

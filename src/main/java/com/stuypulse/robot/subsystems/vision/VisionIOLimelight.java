@@ -27,9 +27,8 @@ public class VisionIOLimelight implements VisionIO {
     /**
      * Creates a new VisionIOLimelight.
      *
-     * @param name             The configured name of the Limelight.
-     * @param rotationSupplier Supplier for the current estimated rotation, used for
-     *                         MegaTag 2.
+     * @param name The configured name of the Limelight.
+     * @param robotToCamera The 3D position of the camera relative to the robot.
      */
     public VisionIOLimelight(String name, Transform3d robotToCamera) {
         this.camera = new Limelight(name);
@@ -47,9 +46,10 @@ public class VisionIOLimelight implements VisionIO {
         inputs.currentPipeline = camera.getCurrentPipelineIndex();
 
         // Update target observation
-        inputs.latestTargetObservation = new TargetObservation(
-                Rotation2d.fromDegrees(camera.getTXDegrees()),
-                Rotation2d.fromDegrees(camera.getTYDegrees()));
+        inputs.latestTargetObservation =
+                new TargetObservation(
+                        Rotation2d.fromDegrees(camera.getTXDegrees()),
+                        Rotation2d.fromDegrees(camera.getTYDegrees()));
 
         // Read new pose observations from NetworkTables
         Set<Integer> tagIds = new HashSet<>();
@@ -64,16 +64,14 @@ public class VisionIOLimelight implements VisionIO {
             if (rawSample.detectorTargets.length > 0) {
                 for (DetectorTarget detection : rawSample.detectorTargets) {
                     objectDetections.add(
-                        new ObjectObservation(
-                            getTimestamp(rawSample),
-                            detection.confidence,
-                            Rotation2d.fromDegrees(detection.txDegreesNoCrosshair),
-                            Rotation2d.fromDegrees(detection.tyDegreesNoCrosshair),
-                            detection.targetAreaPercent,
-                            detection.classId,
-                            getObservationType()
-                        )
-                    );
+                            new ObjectObservation(
+                                    getTimestamp(rawSample),
+                                    detection.confidence,
+                                    Rotation2d.fromDegrees(detection.txDegreesNoCrosshair),
+                                    Rotation2d.fromDegrees(detection.tyDegreesNoCrosshair),
+                                    detection.targetAreaPercent,
+                                    detection.classId,
+                                    getObservationType()));
                 }
             } else {
                 for (FiducialTarget tag : rawSample.fiducialTargets) {
@@ -102,9 +100,7 @@ public class VisionIOLimelight implements VisionIO {
                                 rawSample.avgTagDistanceMeters,
 
                                 // Observation type
-                                getObservationType()
-                            )
-                        );
+                                getObservationType()));
             }
         }
 
@@ -135,6 +131,7 @@ public class VisionIOLimelight implements VisionIO {
 
     /**
      * Timestamp, based on server timestamp of publish and latency
+     *
      * @param sample Limelight result to get the timestamp of
      * @return The timestamp of the Limelight result
      */

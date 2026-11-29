@@ -51,14 +51,13 @@ public interface VisionIO {
             PoseObservationType type) {}
 
     record ObjectObservation(
-        double timestamp,
-        double confidence,
-        Rotation2d yaw,
-        Rotation2d pitch,
-        double area,
-        int classId,
-        PoseObservationType type
-    ) {}
+            double timestamp,
+            double confidence,
+            Rotation2d yaw,
+            Rotation2d pitch,
+            double area,
+            int classId,
+            PoseObservationType type) {}
 
     enum PoseObservationType {
         MEGATAG_1,

@@ -28,7 +28,7 @@ public class VisionIOPhoton implements VisionIO {
     /**
      * Creates a new VisionIOPhotonVision.
      *
-     * @param name          The configured name of the camera.
+     * @param name The configured name of the camera.
      * @param robotToCamera The 3D position of the camera relative to the robot.
      */
     public VisionIOPhoton(String name, Transform3d robotToCamera) {
@@ -47,11 +47,13 @@ public class VisionIOPhoton implements VisionIO {
         for (PhotonPipelineResult result : camera.getAllUnreadResults()) {
             // Update latest target observation
             if (result.hasTargets()) {
-                inputs.latestTargetObservation = new TargetObservation(
-                        Rotation2d.fromDegrees(result.getBestTarget().getYaw()),
-                        Rotation2d.fromDegrees(result.getBestTarget().getPitch()));
+                inputs.latestTargetObservation =
+                        new TargetObservation(
+                                Rotation2d.fromDegrees(result.getBestTarget().getYaw()),
+                                Rotation2d.fromDegrees(result.getBestTarget().getPitch()));
             } else {
-                inputs.latestTargetObservation = new TargetObservation(new Rotation2d(), new Rotation2d());
+                inputs.latestTargetObservation =
+                        new TargetObservation(new Rotation2d(), new Rotation2d());
             }
 
             // Add pose observation
@@ -61,7 +63,8 @@ public class VisionIOPhoton implements VisionIO {
                 // Calculate robot pose
                 Transform3d fieldToCamera = multitagResult.estimatedPose.best;
                 Transform3d fieldToRobot = fieldToCamera.plus(robotToCamera.inverse());
-                Pose3d robotPose = new Pose3d(fieldToRobot.getTranslation(), fieldToRobot.getRotation());
+                Pose3d robotPose =
+                        new Pose3d(fieldToRobot.getTranslation(), fieldToRobot.getRotation());
 
                 // Calculate average tag distance
                 double totalTagDistance = 0.0;
@@ -84,16 +87,24 @@ public class VisionIOPhoton implements VisionIO {
 
             } else if (!result.targets.isEmpty()) { // Single tag result OR object detection targets
                 for (PhotonTrackedTarget target : result.targets) {
-                    if (target.getFiducialId() != -1) { // This means that its an AprilTag, so this is pose estimation
+                    if (target.getFiducialId()
+                            != -1) { // This means that its an AprilTag, so this is pose estimation
                         // Calculate robot pose
-                        Optional<Pose3d> tagPose = FieldConstants.FIELD_LAYOUT.getTagPose(target.fiducialId);
+                        Optional<Pose3d> tagPose =
+                                FieldConstants.FIELD_LAYOUT.getTagPose(target.fiducialId);
                         if (tagPose.isPresent()) {
-                            Transform3d fieldToTarget = new Transform3d(
-                                    tagPose.get().getTranslation(), tagPose.get().getRotation());
+                            Transform3d fieldToTarget =
+                                    new Transform3d(
+                                            tagPose.get().getTranslation(),
+                                            tagPose.get().getRotation());
                             Transform3d cameraToTarget = target.bestCameraToTarget;
-                            Transform3d fieldToCamera = fieldToTarget.plus(cameraToTarget.inverse());
+                            Transform3d fieldToCamera =
+                                    fieldToTarget.plus(cameraToTarget.inverse());
                             Transform3d fieldToRobot = fieldToCamera.plus(robotToCamera.inverse());
-                            Pose3d robotPose = new Pose3d(fieldToRobot.getTranslation(), fieldToRobot.getRotation());
+                            Pose3d robotPose =
+                                    new Pose3d(
+                                            fieldToRobot.getTranslation(),
+                                            fieldToRobot.getRotation());
 
                             // Add tag ID
                             tagIds.add((short) target.fiducialId);
@@ -110,16 +121,17 @@ public class VisionIOPhoton implements VisionIO {
                                                     .getNorm(), // Average tag distance
                                             PoseObservationType.PHOTONVISION)); // Observation type
                         }
-                    } else if (target.getDetectedObjectClassID() != 1) { // This means that there is an object detection target
+                    } else if (target.getDetectedObjectClassID()
+                            != 1) { // This means that there is an object detection target
                         objectObservations.add(
-                            new ObjectObservation(
-                                result.getTimestampSeconds(), 
-                                target.getDetectedObjectConfidence(), 
-                                Rotation2d.fromDegrees(target.getYaw()), 
-                                Rotation2d.fromDegrees(target.getPitch()), 
-                                target.getArea(),
-                                target.getDetectedObjectClassID(), 
-                                PoseObservationType.PHOTONVISION));
+                                new ObjectObservation(
+                                        result.getTimestampSeconds(),
+                                        target.getDetectedObjectConfidence(),
+                                        Rotation2d.fromDegrees(target.getYaw()),
+                                        Rotation2d.fromDegrees(target.getPitch()),
+                                        target.getArea(),
+                                        target.getDetectedObjectClassID(),
+                                        PoseObservationType.PHOTONVISION));
                     }
                 }
             }
