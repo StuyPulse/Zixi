@@ -43,7 +43,7 @@ public interface VisionConstants {
      * Represents a camera from its physical position and identified by name, which must be unique.
      *
      * <p>An constant of this enum looks like this <code>
-     * NAME("detailed name", {@link Transform3d#Transform3d(double, double, double, Rotation3d) new Transform3d(x, y, z, rotation)}, 1.0);
+     * NAME("detailed name", {@link Transform3d#Transform3d(double, double, double, Rotation3d) new Transform3d(x, y, z, rotation)}, 1.0, CameraType.LIMELIGHT);
      * </code>
      */
     public enum Camera {
@@ -54,11 +54,12 @@ public interface VisionConstants {
         private final CameraType type;
 
         /**
-         * Internal constructor to setup a camera with a {@link CameraData} instance
+         * Internal constructor to setup a camera.
          *
          * @param name name of the camera, can be more detailed than its simple enum constant's name
          * @param robotToCamera transformation from the robot origin to the camera's position
-         * @param stdDevFactor scalar factor to multiply the camrea's standard deviations by
+         * @param stdDevFactor scalar factor to multiply the camera's standard deviations by
+         * @param type the vision software backend used by the camera
          */
         private Camera(
                 String name, Transform3d robotToCamera, double stdDevFactor, CameraType type) {
@@ -100,7 +101,7 @@ public interface VisionConstants {
         }
     }
 
-    /** Represents what backend should be used to control the camera */
+    /** Represents the vision software backend used by a camera or observation. */
     public enum CameraType {
         /** Limelight lib backend using {@link VisionIOLimelight} */
         LIMELIGHT,
