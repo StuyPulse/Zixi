@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.vision, interface: VisionIO, class: VisionIOOutputs">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1795981132376" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1796120449930" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -20,61 +20,62 @@
 <span class="source-line-no">007</span><span id="line-7">import org.wpilib.math.geometry.Pose3d;</span>
 <span class="source-line-no">008</span><span id="line-8">import org.wpilib.math.geometry.Rotation2d;</span>
 <span class="source-line-no">009</span><span id="line-9"></span>
-<span class="source-line-no">010</span><span id="line-10">import org.littletonrobotics.junction.AutoLog;</span>
-<span class="source-line-no">011</span><span id="line-11">import org.littletonrobotics.junction.AutoLogOutput;</span>
-<span class="source-line-no">012</span><span id="line-12"></span>
-<span class="source-line-no">013</span><span id="line-13">public interface VisionIO {</span>
-<span class="source-line-no">014</span><span id="line-14">    @AutoLog</span>
-<span class="source-line-no">015</span><span id="line-15">    class VisionIOInputs {</span>
-<span class="source-line-no">016</span><span id="line-16">        public boolean connected = false;</span>
-<span class="source-line-no">017</span><span id="line-17">        public TargetObservation latestTargetObservation =</span>
-<span class="source-line-no">018</span><span id="line-18">                new TargetObservation(Rotation2d.ZERO, Rotation2d.ZERO);</span>
-<span class="source-line-no">019</span><span id="line-19">        public PoseObservation[] poseObservations = new PoseObservation[0];</span>
-<span class="source-line-no">020</span><span id="line-20">        public int[] tagIds = new int[0];</span>
-<span class="source-line-no">021</span><span id="line-21">        public int currentPipeline = 0;</span>
-<span class="source-line-no">022</span><span id="line-22">    }</span>
-<span class="source-line-no">023</span><span id="line-23"></span>
-<span class="source-line-no">024</span><span id="line-24">    class VisionIOOutputs {</span>
-<span class="source-line-no">025</span><span id="line-25">        @AutoLogOutput(key = "Vision/MegaTag Mode")</span>
-<span class="source-line-no">026</span><span id="line-26">        public MegaTagMode megaTagMode = MegaTagMode.MEGATAG_1;</span>
-<span class="source-line-no">027</span><span id="line-27"></span>
-<span class="source-line-no">028</span><span id="line-28">        @AutoLogOutput(key = "Vision/Target Pipeline Index")</span>
-<span class="source-line-no">029</span><span id="line-29">        public int pipeline = 0;</span>
-<span class="source-line-no">030</span><span id="line-30"></span>
-<span class="source-line-no">031</span><span id="line-31">        @AutoLogOutput(key = "Vision/AprilTag Whitelist")</span>
-<span class="source-line-no">032</span><span id="line-32">        public int[] aprilTagWhitelist = new int[0];</span>
-<span class="source-line-no">033</span><span id="line-33"></span>
-<span class="source-line-no">034</span><span id="line-34">        @AutoLogOutput(key = "Vision/IMU Mode")</span>
-<span class="source-line-no">035</span><span id="line-35">        public int imuMode = 1;</span>
-<span class="source-line-no">036</span><span id="line-36">    }</span>
-<span class="source-line-no">037</span><span id="line-37"></span>
-<span class="source-line-no">038</span><span id="line-38">    /** Represents the angle to a simple target, not used for pose estimation. */</span>
-<span class="source-line-no">039</span><span id="line-39">    record TargetObservation(Rotation2d tx, Rotation2d ty) {}</span>
-<span class="source-line-no">040</span><span id="line-40"></span>
-<span class="source-line-no">041</span><span id="line-41">    /** Represents a robot pose sample used for pose estimation. */</span>
-<span class="source-line-no">042</span><span id="line-42">    record PoseObservation(</span>
-<span class="source-line-no">043</span><span id="line-43">            double timestamp,</span>
-<span class="source-line-no">044</span><span id="line-44">            Pose3d pose,</span>
-<span class="source-line-no">045</span><span id="line-45">            double ambiguity,</span>
-<span class="source-line-no">046</span><span id="line-46">            int tagCount,</span>
-<span class="source-line-no">047</span><span id="line-47">            double averageTagDistance,</span>
-<span class="source-line-no">048</span><span id="line-48">            PoseObservationType type) {}</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">    enum PoseObservationType {</span>
-<span class="source-line-no">051</span><span id="line-51">        MEGATAG_1,</span>
-<span class="source-line-no">052</span><span id="line-52">        MEGATAG_2,</span>
-<span class="source-line-no">053</span><span id="line-53">        PHOTONVISION</span>
-<span class="source-line-no">054</span><span id="line-54">    }</span>
-<span class="source-line-no">055</span><span id="line-55"></span>
-<span class="source-line-no">056</span><span id="line-56">    enum MegaTagMode {</span>
-<span class="source-line-no">057</span><span id="line-57">        MEGATAG_1,</span>
-<span class="source-line-no">058</span><span id="line-58">        MEGATAG_2</span>
-<span class="source-line-no">059</span><span id="line-59">    }</span>
-<span class="source-line-no">060</span><span id="line-60"></span>
-<span class="source-line-no">061</span><span id="line-61">    public default void updateInputs(VisionIOInputs inputs) {}</span>
-<span class="source-line-no">062</span><span id="line-62"></span>
-<span class="source-line-no">063</span><span id="line-63">    public default void applyOutputs(VisionIOOutputs outputs) {}</span>
-<span class="source-line-no">064</span><span id="line-64">}</span>
+<span class="source-line-no">010</span><span id="line-10">import com.limelightvision.IMUMode;</span>
+<span class="source-line-no">011</span><span id="line-11">import org.littletonrobotics.junction.AutoLog;</span>
+<span class="source-line-no">012</span><span id="line-12">import org.littletonrobotics.junction.AutoLogOutput;</span>
+<span class="source-line-no">013</span><span id="line-13"></span>
+<span class="source-line-no">014</span><span id="line-14">public interface VisionIO {</span>
+<span class="source-line-no">015</span><span id="line-15">    @AutoLog</span>
+<span class="source-line-no">016</span><span id="line-16">    class VisionIOInputs {</span>
+<span class="source-line-no">017</span><span id="line-17">        public boolean connected = false;</span>
+<span class="source-line-no">018</span><span id="line-18">        public TargetObservation latestTargetObservation =</span>
+<span class="source-line-no">019</span><span id="line-19">                new TargetObservation(Rotation2d.ZERO, Rotation2d.ZERO);</span>
+<span class="source-line-no">020</span><span id="line-20">        public PoseObservation[] poseObservations = new PoseObservation[0];</span>
+<span class="source-line-no">021</span><span id="line-21">        public int[] tagIds = new int[0];</span>
+<span class="source-line-no">022</span><span id="line-22">        public int currentPipeline = 0;</span>
+<span class="source-line-no">023</span><span id="line-23">    }</span>
+<span class="source-line-no">024</span><span id="line-24"></span>
+<span class="source-line-no">025</span><span id="line-25">    class VisionIOOutputs {</span>
+<span class="source-line-no">026</span><span id="line-26">        @AutoLogOutput(key = "Vision/MegaTag Mode")</span>
+<span class="source-line-no">027</span><span id="line-27">        public MegaTagMode megaTagMode = MegaTagMode.MEGATAG_1;</span>
+<span class="source-line-no">028</span><span id="line-28"></span>
+<span class="source-line-no">029</span><span id="line-29">        @AutoLogOutput(key = "Vision/Target Pipeline Index")</span>
+<span class="source-line-no">030</span><span id="line-30">        public int pipeline = 0;</span>
+<span class="source-line-no">031</span><span id="line-31"></span>
+<span class="source-line-no">032</span><span id="line-32">        @AutoLogOutput(key = "Vision/AprilTag Whitelist")</span>
+<span class="source-line-no">033</span><span id="line-33">        public int[] aprilTagWhitelist = new int[0];</span>
+<span class="source-line-no">034</span><span id="line-34"></span>
+<span class="source-line-no">035</span><span id="line-35">        @AutoLogOutput(key = "Vision/IMU Mode")</span>
+<span class="source-line-no">036</span><span id="line-36">        public IMUMode imuMode = IMUMode.EXTERNAL_SEED_INTERNAL;</span>
+<span class="source-line-no">037</span><span id="line-37">    }</span>
+<span class="source-line-no">038</span><span id="line-38"></span>
+<span class="source-line-no">039</span><span id="line-39">    /** Represents the angle to a simple target, not used for pose estimation. */</span>
+<span class="source-line-no">040</span><span id="line-40">    record TargetObservation(Rotation2d tx, Rotation2d ty) {}</span>
+<span class="source-line-no">041</span><span id="line-41"></span>
+<span class="source-line-no">042</span><span id="line-42">    /** Represents a robot pose sample used for pose estimation. */</span>
+<span class="source-line-no">043</span><span id="line-43">    record PoseObservation(</span>
+<span class="source-line-no">044</span><span id="line-44">            double timestamp,</span>
+<span class="source-line-no">045</span><span id="line-45">            Pose3d pose,</span>
+<span class="source-line-no">046</span><span id="line-46">            double ambiguity,</span>
+<span class="source-line-no">047</span><span id="line-47">            int tagCount,</span>
+<span class="source-line-no">048</span><span id="line-48">            double averageTagDistance,</span>
+<span class="source-line-no">049</span><span id="line-49">            PoseObservationType type) {}</span>
+<span class="source-line-no">050</span><span id="line-50"></span>
+<span class="source-line-no">051</span><span id="line-51">    enum PoseObservationType {</span>
+<span class="source-line-no">052</span><span id="line-52">        MEGATAG_1,</span>
+<span class="source-line-no">053</span><span id="line-53">        MEGATAG_2,</span>
+<span class="source-line-no">054</span><span id="line-54">        PHOTONVISION</span>
+<span class="source-line-no">055</span><span id="line-55">    }</span>
+<span class="source-line-no">056</span><span id="line-56"></span>
+<span class="source-line-no">057</span><span id="line-57">    enum MegaTagMode {</span>
+<span class="source-line-no">058</span><span id="line-58">        MEGATAG_1,</span>
+<span class="source-line-no">059</span><span id="line-59">        MEGATAG_2</span>
+<span class="source-line-no">060</span><span id="line-60">    }</span>
+<span class="source-line-no">061</span><span id="line-61"></span>
+<span class="source-line-no">062</span><span id="line-62">    public default void updateInputs(VisionIOInputs inputs) {}</span>
+<span class="source-line-no">063</span><span id="line-63"></span>
+<span class="source-line-no">064</span><span id="line-64">    public default void applyOutputs(VisionIOOutputs outputs) {}</span>
+<span class="source-line-no">065</span><span id="line-65">}</span>
 
 
 

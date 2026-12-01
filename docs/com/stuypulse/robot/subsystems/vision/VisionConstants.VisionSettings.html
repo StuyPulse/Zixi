@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1795981132324" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1796120449879" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -59,7 +59,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#HDR_ENABLED" tabindex="0">HDR_ENABLED</a></li>
 <li><a href="#HDR_SWITCHING_INTERVAL" tabindex="0">HDR_SWITCHING_INTERVAL</a></li>
-<li><a href="#RESET_IMU_INDEX" tabindex="0">RESET_IMU_INDEX</a></li>
+<li><a href="#RESET_IMU_MODE" tabindex="0">RESET_IMU_MODE</a></li>
 <li><a href="#MAX_AMBIGUITY" tabindex="0">MAX_AMBIGUITY</a></li>
 <li><a href="#MAX_Z_ERROR" tabindex="0">MAX_Z_ERROR</a></li>
 <li><a href="#LINEAR_STD_DEV_BASELINE" tabindex="0">LINEAR_STD_DEV_BASELINE</a></li>
@@ -83,7 +83,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static interface </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.html#line-16">VisionConstants.VisionSettings</a></span></div>
+<div class="type-signature"><span class="modifiers">public static interface </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.html#line-17">VisionConstants.VisionSettings</a></span></div>
 </div>
 </section>
 <section class="summary">
@@ -124,8 +124,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final double</code></div>
 <div class="col-second even-row-color"><code><a href="#MAX_Z_ERROR" class="member-name-link">MAX_Z_ERROR</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#RESET_IMU_INDEX" class="member-name-link">RESET_IMU_INDEX</a></code></div>
+<div class="col-first odd-row-color"><code>static final com.limelightvision.IMUMode</code></div>
+<div class="col-second odd-row-color"><code><a href="#RESET_IMU_MODE" class="member-name-link">RESET_IMU_MODE</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
@@ -143,7 +143,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="HDR_ENABLED">
 <h3>HDR_ENABLED</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">org.littletonrobotics.junction.networktables.LoggedNetworkBoolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-17">HDR_ENABLED</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">org.littletonrobotics.junction.networktables.LoggedNetworkBoolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-18">HDR_ENABLED</a></span></div>
 </div>
 </section>
 </li>
@@ -151,23 +151,15 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="HDR_SWITCHING_INTERVAL">
 <h3>HDR_SWITCHING_INTERVAL</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Time</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-20">HDR_SWITCHING_INTERVAL</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Time</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-21">HDR_SWITCHING_INTERVAL</a></span></div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="RESET_IMU_INDEX">
-<h3>RESET_IMU_INDEX</h3>
+<section class="detail" id="RESET_IMU_MODE">
+<h3>RESET_IMU_MODE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-22">RESET_IMU_INDEX</a></span></div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list">
-<li><a href="../../../../../constant-values.html#com.stuypulse.robot.subsystems.vision.VisionConstants.VisionSettings.RESET_IMU_INDEX">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">com.limelightvision.IMUMode</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-23">RESET_IMU_MODE</a></span></div>
 </div>
 </section>
 </li>
@@ -175,7 +167,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="MAX_AMBIGUITY">
 <h3>MAX_AMBIGUITY</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-25">MAX_AMBIGUITY</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-26">MAX_AMBIGUITY</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -191,7 +183,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="MAX_Z_ERROR">
 <h3>MAX_Z_ERROR</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-26">MAX_Z_ERROR</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-27">MAX_Z_ERROR</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -207,7 +199,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="LINEAR_STD_DEV_BASELINE">
 <h3>LINEAR_STD_DEV_BASELINE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-30">LINEAR_STD_DEV_BASELINE</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-31">LINEAR_STD_DEV_BASELINE</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -223,7 +215,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="ANGULAR_STD_DEV_BASELINE">
 <h3>ANGULAR_STD_DEV_BASELINE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-31">ANGULAR_STD_DEV_BASELINE</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-32">ANGULAR_STD_DEV_BASELINE</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -239,7 +231,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="LINEAR_STD_DEV_MEGATAG_2_FACTOR">
 <h3>LINEAR_STD_DEV_MEGATAG_2_FACTOR</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-34">LINEAR_STD_DEV_MEGATAG_2_FACTOR</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-35">LINEAR_STD_DEV_MEGATAG_2_FACTOR</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -255,7 +247,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="ANGULAR_STD_DEV_MEGATAG_2_FACTOR">
 <h3>ANGULAR_STD_DEV_MEGATAG_2_FACTOR</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-35">ANGULAR_STD_DEV_MEGATAG_2_FACTOR</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-36">ANGULAR_STD_DEV_MEGATAG_2_FACTOR</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -271,7 +263,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="BUZZ_DEBOUNCE">
 <h3>BUZZ_DEBOUNCE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-38">BUZZ_DEBOUNCE</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#line-39">BUZZ_DEBOUNCE</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>

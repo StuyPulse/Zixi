@@ -12,7 +12,7 @@
 <script type="text/javascript" src="script-files/script.js"></script>
 <script type="text/javascript" src="script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1795981132343" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1796120449911" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
 <body class="index-page">
 <script type="text/javascript">const pathtoroot = "./";
 loadScripts(document, 'script');</script>
@@ -133,8 +133,6 @@ axis.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html#aprilTagWhitelist" class="member-name-link">aprilTagWhitelist</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOOutputs</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#aprilTagWhitelistPublisher" class="member-name-link">aprilTagWhitelistPublisher</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#auto" class="member-name-link">auto</a> - Variable in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#auton" class="member-name-link">auton</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
@@ -231,17 +229,17 @@ axis.</div>
 </dl>
 <h2 class="title" id="I:C">C</h2>
 <dl class="index">
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#camera" class="member-name-link">camera</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html#camera" class="member-name-link">camera</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOPhoton</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,double)" class="member-name-link">Camera(String, Transform3d, double)</a> - Constructor for enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,double,com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType)" class="member-name-link">Camera(String, Transform3d, double, VisionConstants.CameraType)</a> - Constructor for enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
 <dd>
-<div class="block">Internal constructor to setup a camera with a <a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision"><code>VisionConstants.CameraData</code></a> instance</div>
-</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,double)" class="member-name-link">CameraData(String, Transform3d, double)</a> - Constructor for record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a></dt>
-<dd>
-<div class="block">Creates an instance of a <code>CameraData</code> record class.</div>
+<div class="block">Internal constructor to setup a camera.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOPhotonSim.html#cameraSim" class="member-name-link">cameraSim</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOPhotonSim.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOPhotonSim</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html#%3Cinit%3E()" class="member-name-link">CameraType()</a> - Constructor for enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html#cancoder" class="member-name-link">cancoder</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFX</a></dt>
 <dd>&nbsp;</dd>
@@ -387,8 +385,6 @@ routines and subsystem exposed state commands.</div>
 </dl>
 <h2 class="title" id="I:D">D</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#data" class="member-name-link">data</a> - Variable in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#deadband" class="member-name-link">deadband</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#deadband" class="member-name-link">deadband</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
@@ -560,10 +556,6 @@ routines and subsystem exposed state commands.</div>
 <dd>
 <div class="block">End callback method for being overridden by extending autons</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a></dt>
-<dd>
-<div class="block">Indicates whether some other object is "equal to" this one.</div>
-</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.PoseObservation</a></dt>
 <dd>
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
@@ -641,6 +633,8 @@ the value based on the provided default value.</div>
 <dd>
 <div class="block">Gets an array value from a <code>LogTable</code>, dispatching to the corresponding array overload.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#getCameraType()" class="member-name-link">getCameraType()</a> - Method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Swerve.html#getChassisSpeeds()" class="member-name-link">getChassisSpeeds()</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></dt>
 <dd>
 <div class="block">Returns the measured chassis speeds of the robot.</div>
@@ -655,10 +649,6 @@ the value based on the provided default value.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#getConfiguration()" class="member-name-link">getConfiguration()</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#getData()" class="member-name-link">getData()</a> - Method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
-<dd>
-<div class="block">Gets the backing data object</div>
-</dd>
 <dt><a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html#getDirectory()" class="member-name-link">getDirectory()</a> - Method in enum class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html" title="enum class in com.stuypulse.robot.util.auton">AutonUtil.AutonType</a></dt>
 <dd>
 <div class="block">Gets the path directory relative to the deploy directory.</div>
@@ -828,10 +818,6 @@ functionality from external dashboards.</div>
 </dl>
 <h2 class="title" id="I:H">H</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a></dt>
-<dd>
-<div class="block">Returns a hash code value for this object.</div>
-</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.PoseObservation</a></dt>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
@@ -854,8 +840,6 @@ functionality from external dashboards.</div>
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#ifNotNull(java.util.function.Consumer)" class="member-name-link">ifNotNull(Consumer)</a> - Method in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html#imuMode" class="member-name-link">imuMode</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOOutputs</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#imuModePublisher" class="member-name-link">imuModePublisher</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Module.html#index" class="member-name-link">index</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Module.html" title="class in com.stuypulse.robot.subsystems.swerve">Module</a></dt>
 <dd>&nbsp;</dd>
@@ -1016,12 +1000,12 @@ functionality from external dashboards.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Swerve.html#lastModulePositions" class="member-name-link">lastModulePositions</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#latencySubscriber" class="member-name-link">latencySubscriber</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOInputs.html#latestTargetObservation" class="member-name-link">latestTargetObservation</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOInputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOInputs</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html#LIMELIGHT" class="member-name-link">LIMELIGHT</a> - Enum constant in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionMode</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html#LIMELIGHT" class="member-name-link">LIMELIGHT</a> - Enum constant in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></dt>
+<dd>
+<div class="block">Limelight lib backend using <a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision"><code>VisionIOLimelight</code></a></div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#LINEAR_STD_DEV_BASELINE" class="member-name-link">LINEAR_STD_DEV_BASELINE</a> - Static variable in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionSettings</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#LINEAR_STD_DEV_MEGATAG_2_FACTOR" class="member-name-link">LINEAR_STD_DEV_MEGATAG_2_FACTOR</a> - Static variable in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionSettings</a></dt>
@@ -1114,10 +1098,6 @@ motor.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservationType.html#MEGATAG_2" class="member-name-link">MEGATAG_2</a> - Enum constant in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservationType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionIO.PoseObservationType</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#megatag1Subscriber" class="member-name-link">megatag1Subscriber</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#megatag2Subscriber" class="member-name-link">megatag2Subscriber</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html#megaTagMode" class="member-name-link">megaTagMode</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOOutputs</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#megaTagMode" class="member-name-link">megaTagMode</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
@@ -1163,20 +1143,14 @@ and CANdi (PWM 1).</div>
 </dl>
 <h2 class="title" id="I:N">N</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html#name" class="member-name-link">name</a> - Variable in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a></dt>
-<dd>
-<div class="block">The field for the <code>name</code> record component.</div>
-</dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#name" class="member-name-link">name</a> - Variable in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#name" class="member-name-link">name</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#name" class="member-name-link">name</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/PeriodicSubsystem.html#name" class="member-name-link">name</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/PeriodicSubsystem.html" title="class in com.stuypulse.robot.util">PeriodicSubsystem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html#name()" class="member-name-link">name()</a> - Method in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a></dt>
-<dd>
-<div class="block">Returns the value of the <code>name</code> record component.</div>
-</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/Auton.html#noPaths(org.wpilib.command3.Command)" class="member-name-link">noPaths(Command)</a> - Static method in interface com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></dt>
 <dd>
 <div class="block">Used to construct autons with no paths such as sysid characterization routines</div>
@@ -1212,17 +1186,11 @@ and CANdi (PWM 1).</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalPorts.Gamepad.html#OPERATOR" class="member-name-link">OPERATOR</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/GlobalPorts.Gamepad.html" title="interface in com.stuypulse.robot.constants">GlobalPorts.Gamepad</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#orientationPublisher" class="member-name-link">orientationPublisher</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#outputs" class="member-name-link">outputs</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:P">P</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#parsePose(double%5B%5D)" class="member-name-link">parsePose(double[])</a> - Static method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
-<dd>
-<div class="block">Parses the 3D pose from a Limelight botpose array.</div>
-</dd>
 <dt><a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html#PATHPLANNER" class="member-name-link">PATHPLANNER</a> - Enum constant in enum class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html" title="enum class in com.stuypulse.robot.util.auton">AutonUtil.AutonType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" class="type-name-link" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a> - Class in <a href="com/stuypulse/robot/commands/auton/package-summary.html">com.stuypulse.robot.commands.auton</a></dt>
@@ -1296,8 +1264,10 @@ scheduler.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/PhoenixOdometryThread.html#phoenixSignals" class="member-name-link">phoenixSignals</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/PhoenixOdometryThread.html" title="class in com.stuypulse.robot.subsystems.swerve">PhoenixOdometryThread</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html#PHOTONVISION" class="member-name-link">PHOTONVISION</a> - Enum constant in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionMode</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html#PHOTONVISION" class="member-name-link">PHOTONVISION</a> - Enum constant in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></dt>
+<dd>
+<div class="block">Photon lib backend using <a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html" title="class in com.stuypulse.robot.subsystems.vision"><code>VisionIOPhoton</code></a></div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservationType.html#PHOTONVISION" class="member-name-link">PHOTONVISION</a> - Enum constant in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservationType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionIO.PoseObservationType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html#pigeon" class="member-name-link">pigeon</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a></dt>
@@ -1307,10 +1277,6 @@ scheduler.</div>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html#pipeline" class="member-name-link">pipeline</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOOutputs</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#%3Cinit%3E(int)" class="member-name-link">Pipeline(int)</a> - Constructor for enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#pipelinePublisher" class="member-name-link">pipelinePublisher</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#pipelineSubscriber" class="member-name-link">pipelineSubscriber</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html#pose" class="member-name-link">pose</a> - Variable in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.PoseObservation</a></dt>
 <dd>
@@ -1449,7 +1415,7 @@ the value.</div>
 <dd>
 <div class="block">Replaying from a log file.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#RESET_IMU_INDEX" class="member-name-link">RESET_IMU_INDEX</a> - Static variable in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionSettings</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#RESET_IMU_MODE" class="member-name-link">RESET_IMU_MODE</a> - Static variable in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionSettings</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html#resetHeading(com.stuypulse.robot.subsystems.swerve.Swerve,org.wpilib.math.geometry.Rotation2d)" class="member-name-link">resetHeading(Swerve, Rotation2d)</a> - Static method in interface com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html" title="interface in com.stuypulse.robot.commands.subsystems">DriveCommands</a></dt>
 <dd>&nbsp;</dd>
@@ -1479,17 +1445,11 @@ the value.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/Robot.html#robotPeriodic()" class="member-name-link">robotPeriodic()</a> - Method in class com.stuypulse.robot.<a href="com/stuypulse/robot/Robot.html" title="class in com.stuypulse.robot">Robot</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html#robotToCamera" class="member-name-link">robotToCamera</a> - Variable in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a></dt>
-<dd>
-<div class="block">The field for the <code>robotToCamera</code> record component.</div>
-</dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#robotToCamera" class="member-name-link">robotToCamera</a> - Variable in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html#robotToCamera" class="member-name-link">robotToCamera</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOPhoton</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html#robotToCamera()" class="member-name-link">robotToCamera()</a> - Method in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a></dt>
-<dd>
-<div class="block">Returns the value of the <code>robotToCamera</code> record component.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#rotationSupplier" class="member-name-link">rotationSupplier</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#rotationSupplier" class="member-name-link">rotationSupplier</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/sysid/SwerveDriveSysId.html#routine" class="member-name-link">routine</a> - Variable in class com.stuypulse.robot.opmodes.sysid.<a href="com/stuypulse/robot/opmodes/sysid/SwerveDriveSysId.html" title="class in com.stuypulse.robot.opmodes.sysid">SwerveDriveSysId</a></dt>
 <dd>&nbsp;</dd>
@@ -1548,9 +1508,9 @@ the value.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html#setDriveVelocity(double)" class="member-name-link">setDriveVelocity(double)</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFXS</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#setIMUMode(int)" class="member-name-link">setIMUMode(int)</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#setIMUMode(com.limelightvision.IMUMode)" class="member-name-link">setIMUMode(IMUMode)</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#setIMUMode(int,java.lang.String)" class="member-name-link">setIMUMode(int, String)</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#setIMUMode(com.limelightvision.IMUMode,java.lang.String)" class="member-name-link">setIMUMode(IMUMode, String)</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#setInputVoltage(org.wpilib.units.measure.Voltage)" class="member-name-link">setInputVoltage(Voltage)</a> - Method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
 <dd>
@@ -1629,14 +1589,8 @@ as a robot visualizer or 3D simulator.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#statorCurrent" class="member-name-link">statorCurrent</a> - Variable in class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html" title="class in com.stuypulse.robot.util.talonfx.logged">TalonFXInputs</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html#stdDevFactor" class="member-name-link">stdDevFactor</a> - Variable in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a></dt>
-<dd>
-<div class="block">The field for the <code>stdDevFactor</code> record component.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html#stdDevFactor()" class="member-name-link">stdDevFactor()</a> - Method in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a></dt>
-<dd>
-<div class="block">Returns the value of the <code>stdDevFactor</code> record component.</div>
-</dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#stdDevFactor" class="member-name-link">stdDevFactor</a> - Variable in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html#steerGains" class="member-name-link">steerGains</a> - Static variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html" title="class in com.stuypulse.robot.subsystems.swerve">TunerConstants</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html#steerInitialConfigs" class="member-name-link">steerInitialConfigs</a> - Static variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html" title="class in com.stuypulse.robot.subsystems.swerve">TunerConstants</a></dt>
@@ -1776,10 +1730,6 @@ as a robot visualizer or 3D simulator.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html#torqueCurrentRequest" class="member-name-link">torqueCurrentRequest</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFX</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html#toString()" class="member-name-link">toString()</a> - Method in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a></dt>
-<dd>
-<div class="block">Returns a string representation of this record class.</div>
-</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html#toString()" class="member-name-link">toString()</a> - Method in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.PoseObservation</a></dt>
 <dd>
 <div class="block">Returns a string representation of this record class.</div>
@@ -1894,8 +1844,6 @@ as a robot visualizer or 3D simulator.</div>
 <dd>
 <div class="block">Returns the value of the <code>tx</code> record component.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#txSubscriber" class="member-name-link">txSubscriber</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.TargetObservation.html#ty" class="member-name-link">ty</a> - Variable in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.TargetObservation.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.TargetObservation</a></dt>
 <dd>
 <div class="block">The field for the <code>ty</code> record component.</div>
@@ -1904,6 +1852,8 @@ as a robot visualizer or 3D simulator.</div>
 <dd>
 <div class="block">Returns the value of the <code>ty</code> record component.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#type" class="member-name-link">type</a> - Variable in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html#type" class="member-name-link">type</a> - Variable in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.PoseObservation</a></dt>
 <dd>
 <div class="block">The field for the <code>type</code> record component.</div>
@@ -1912,8 +1862,6 @@ as a robot visualizer or 3D simulator.</div>
 <dd>
 <div class="block">Returns the value of the <code>type</code> record component.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#tySubscriber" class="member-name-link">tySubscriber</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
-<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:U">U</h2>
 <dl class="index">
@@ -1976,11 +1924,11 @@ as a robot visualizer or 3D simulator.</div>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionMode</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
@@ -2006,12 +1954,12 @@ the order they are declared.</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#values()" class="member-name-link">values()</a> - Static method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html#values()" class="member-name-link">values()</a> - Static method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html#values()" class="member-name-link">values()</a> - Static method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionMode</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#values()" class="member-name-link">values()</a> - Static method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
@@ -2047,11 +1995,9 @@ the order they are declared.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.vision">Vision</a> - Class in <a href="com/stuypulse/robot/subsystems/vision/package-summary.html">com.stuypulse.robot.subsystems.vision</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#%3Cinit%3E(com.stuypulse.robot.subsystems.vision.Vision.VisionConsumer,java.util.EnumMap)" class="member-name-link">Vision(Vision.VisionConsumer, EnumMap)</a> - Constructor for class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#%3Cinit%3E(com.stuypulse.robot.subsystems.vision.Vision.VisionConsumer,java.util.EnumMap,java.util.function.Supplier)" class="member-name-link">Vision(Vision.VisionConsumer, EnumMap, Supplier)</a> - Constructor for class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalSettings.EnabledSubsystems.html#VISION" class="member-name-link">VISION</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/GlobalSettings.EnabledSubsystems.html" title="interface in com.stuypulse.robot.constants">GlobalSettings.EnabledSubsystems</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.html#VISION_MODE" class="member-name-link">VISION_MODE</a> - Static variable in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.VisionConsumer.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.vision">Vision.VisionConsumer</a> - Interface in <a href="com/stuypulse/robot/subsystems/vision/package-summary.html">com.stuypulse.robot.subsystems.vision</a></dt>
 <dd>&nbsp;</dd>
@@ -2059,13 +2005,13 @@ the order they are declared.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" class="type-name-link" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a> - Enum Class in <a href="com/stuypulse/robot/subsystems/vision/package-summary.html">com.stuypulse.robot.subsystems.vision</a></dt>
 <dd>
-<div class="block">Represents a camera from its physical position and identified by name.</div>
+<div class="block">Represents a camera from its physical position and identified by name, which must be unique.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraData.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraData</a> - Record Class in <a href="com/stuypulse/robot/subsystems/vision/package-summary.html">com.stuypulse.robot.subsystems.vision</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html" class="type-name-link" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a> - Enum Class in <a href="com/stuypulse/robot/subsystems/vision/package-summary.html">com.stuypulse.robot.subsystems.vision</a></dt>
+<dd>
+<div class="block">Represents the vision software backend used by a camera or observation.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html" class="type-name-link" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a> - Enum Class in <a href="com/stuypulse/robot/subsystems/vision/package-summary.html">com.stuypulse.robot.subsystems.vision</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html" class="type-name-link" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionMode</a> - Enum Class in <a href="com/stuypulse/robot/subsystems/vision/package-summary.html">com.stuypulse.robot.subsystems.vision</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionSettings</a> - Interface in <a href="com/stuypulse/robot/subsystems/vision/package-summary.html">com.stuypulse.robot.subsystems.vision</a></dt>
 <dd>&nbsp;</dd>
@@ -2095,7 +2041,7 @@ the order they are declared.</div>
 <dd>
 <div class="block">IO implementation for real Limelight hardware.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,java.util.function.Supplier)" class="member-name-link">VisionIOLimelight(String, Transform3d, Supplier)</a> - Constructor for class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d)" class="member-name-link">VisionIOLimelight(String, Transform3d)</a> - Constructor for class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
 <dd>
 <div class="block">Creates a new VisionIOLimelight.</div>
 </dd>
@@ -2117,8 +2063,6 @@ the order they are declared.</div>
 <dd>
 <div class="block">Creates a new VisionIOPhotonVisionSim.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html#%3Cinit%3E()" class="member-name-link">VisionMode()</a> - Constructor for enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionMode</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOPhotonSim.html#visionSim" class="member-name-link">visionSim</a> - Static variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOPhotonSim.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOPhotonSim</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#voltageConfigs" class="member-name-link">voltageConfigs</a> - Variable in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>

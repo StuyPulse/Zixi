@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1795981132327" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1796120449883" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -59,29 +59,18 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
-<li><a href="#rotationSupplier" tabindex="0">rotationSupplier</a></li>
-<li><a href="#orientationPublisher" tabindex="0">orientationPublisher</a></li>
-<li><a href="#pipelinePublisher" tabindex="0">pipelinePublisher</a></li>
-<li><a href="#imuModePublisher" tabindex="0">imuModePublisher</a></li>
-<li><a href="#aprilTagWhitelistPublisher" tabindex="0">aprilTagWhitelistPublisher</a></li>
-<li><a href="#latencySubscriber" tabindex="0">latencySubscriber</a></li>
-<li><a href="#txSubscriber" tabindex="0">txSubscriber</a></li>
-<li><a href="#tySubscriber" tabindex="0">tySubscriber</a></li>
-<li><a href="#megatag1Subscriber" tabindex="0">megatag1Subscriber</a></li>
-<li><a href="#megatag2Subscriber" tabindex="0">megatag2Subscriber</a></li>
-<li><a href="#pipelineSubscriber" tabindex="0">pipelineSubscriber</a></li>
+<li><a href="#camera" tabindex="0">camera</a></li>
 <li><a href="#megaTagMode" tabindex="0">megaTagMode</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,java.util.function.Supplier)" tabindex="0">VisionIOLimelight(String, Transform3d, Supplier)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d)" tabindex="0">VisionIOLimelight(String, Transform3d)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#updateInputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOInputs)" tabindex="0">updateInputs(VisionIO.VisionIOInputs)</a></li>
-<li><a href="#parsePose(double%5B%5D)" tabindex="0">parsePose(double[])</a></li>
 <li><a href="#applyOutputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOOutputs)" tabindex="0">applyOutputs(VisionIO.VisionIOOutputs)</a></li>
 </ol>
 </li>
@@ -102,7 +91,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-32">VisionIOLimelight</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-21">VisionIOLimelight</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionIO</a></span></div>
 <div class="block">IO implementation for real Limelight hardware.</div>
@@ -128,41 +117,11 @@ implements <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsy
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private final org.wpilib.networktables.DoubleArrayPublisher</code></div>
-<div class="col-second even-row-color"><code><a href="#aprilTagWhitelistPublisher" class="member-name-link">aprilTagWhitelistPublisher</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final org.wpilib.networktables.IntegerPublisher</code></div>
-<div class="col-second odd-row-color"><code><a href="#imuModePublisher" class="member-name-link">imuModePublisher</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final org.wpilib.networktables.DoubleSubscriber</code></div>
-<div class="col-second even-row-color"><code><a href="#latencySubscriber" class="member-name-link">latencySubscriber</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final org.wpilib.networktables.DoubleArraySubscriber</code></div>
-<div class="col-second odd-row-color"><code><a href="#megatag1Subscriber" class="member-name-link">megatag1Subscriber</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final org.wpilib.networktables.DoubleArraySubscriber</code></div>
-<div class="col-second even-row-color"><code><a href="#megatag2Subscriber" class="member-name-link">megatag2Subscriber</a></code></div>
+<div class="col-first even-row-color"><code>private final com.limelightvision.Limelight</code></div>
+<div class="col-second even-row-color"><code><a href="#camera" class="member-name-link">camera</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>private <a href="VisionIO.MegaTagMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionIO.MegaTagMode</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#megaTagMode" class="member-name-link">megaTagMode</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final org.wpilib.networktables.DoubleArrayPublisher</code></div>
-<div class="col-second even-row-color"><code><a href="#orientationPublisher" class="member-name-link">orientationPublisher</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final org.wpilib.networktables.IntegerPublisher</code></div>
-<div class="col-second odd-row-color"><code><a href="#pipelinePublisher" class="member-name-link">pipelinePublisher</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final org.wpilib.networktables.IntegerSubscriber</code></div>
-<div class="col-second even-row-color"><code><a href="#pipelineSubscriber" class="member-name-link">pipelineSubscriber</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a><wbr>&lt;org.wpilib.math.geometry.Rotation2d&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#rotationSupplier" class="member-name-link">rotationSupplier</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final org.wpilib.networktables.DoubleSubscriber</code></div>
-<div class="col-second even-row-color"><code><a href="#txSubscriber" class="member-name-link">txSubscriber</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final org.wpilib.networktables.DoubleSubscriber</code></div>
-<div class="col-second odd-row-color"><code><a href="#tySubscriber" class="member-name-link">tySubscriber</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
@@ -175,9 +134,8 @@ implements <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsy
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,java.util.function.Supplier)" class="member-name-link">VisionIOLimelight</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- org.wpilib.math.geometry.Transform3d&nbsp;robotToCamera,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.math.geometry.Rotation2d&gt;&nbsp;rotationSupplier)</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d)" class="member-name-link">VisionIOLimelight</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ org.wpilib.math.geometry.Transform3d&nbsp;robotToCamera)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates a new VisionIOLimelight.</div>
 </div>
@@ -189,7 +147,7 @@ implements <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsy
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -198,14 +156,9 @@ implements <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsy
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyOutputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOOutputs)" class="member-name-link">applyOutputs</a><wbr>(<a href="VisionIO.VisionIOOutputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOOutputs</a>&nbsp;outputs)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static org.wpilib.math.geometry.Pose3d</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parsePose(double%5B%5D)" class="member-name-link">parsePose</a><wbr>(double[]&nbsp;rawLLArray)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Parses the 3D pose from a Limelight botpose array.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateInputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOInputs)" class="member-name-link">updateInputs</a><wbr>(<a href="VisionIO.VisionIOInputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOInputs</a>&nbsp;inputs)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateInputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOInputs)" class="member-name-link">updateInputs</a><wbr>(<a href="VisionIO.VisionIOInputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOInputs</a>&nbsp;inputs)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -224,90 +177,10 @@ implements <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsy
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="rotationSupplier">
-<h3>rotationSupplier</h3>
+<section class="detail" id="camera">
+<h3>camera</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.math.geometry.Rotation2d&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-33">rotationSupplier</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="orientationPublisher">
-<h3>orientationPublisher</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.networktables.DoubleArrayPublisher</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-34">orientationPublisher</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="pipelinePublisher">
-<h3>pipelinePublisher</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.networktables.IntegerPublisher</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-35">pipelinePublisher</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="imuModePublisher">
-<h3>imuModePublisher</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.networktables.IntegerPublisher</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-36">imuModePublisher</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="aprilTagWhitelistPublisher">
-<h3>aprilTagWhitelistPublisher</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.networktables.DoubleArrayPublisher</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-37">aprilTagWhitelistPublisher</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="latencySubscriber">
-<h3>latencySubscriber</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.networktables.DoubleSubscriber</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-39">latencySubscriber</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="txSubscriber">
-<h3>txSubscriber</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.networktables.DoubleSubscriber</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-40">txSubscriber</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="tySubscriber">
-<h3>tySubscriber</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.networktables.DoubleSubscriber</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-41">tySubscriber</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="megatag1Subscriber">
-<h3>megatag1Subscriber</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.networktables.DoubleArraySubscriber</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-42">megatag1Subscriber</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="megatag2Subscriber">
-<h3>megatag2Subscriber</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.networktables.DoubleArraySubscriber</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-43">megatag2Subscriber</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="pipelineSubscriber">
-<h3>pipelineSubscriber</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.networktables.IntegerSubscriber</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-44">pipelineSubscriber</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">com.limelightvision.Limelight</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-22">camera</a></span></div>
 </div>
 </section>
 </li>
@@ -315,7 +188,7 @@ implements <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsy
 <section class="detail" id="megaTagMode">
 <h3>megaTagMode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="VisionIO.MegaTagMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionIO.MegaTagMode</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-46">megaTagMode</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="VisionIO.MegaTagMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionIO.MegaTagMode</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-24">megaTagMode</a></span></div>
 </div>
 </section>
 </li>
@@ -328,17 +201,16 @@ implements <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsy
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.lang.String,org.wpilib.math.geometry.Transform3d,java.util.function.Supplier)">
+<section class="detail" id="&lt;init&gt;(java.lang.String,org.wpilib.math.geometry.Transform3d)">
 <h3>VisionIOLimelight</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-54">VisionIOLimelight</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- org.wpilib.math.geometry.Transform3d&nbsp;robotToCamera,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.math.geometry.Rotation2d&gt;&nbsp;rotationSupplier)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-32">VisionIOLimelight</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ org.wpilib.math.geometry.Transform3d&nbsp;robotToCamera)</span></div>
 <div class="block">Creates a new VisionIOLimelight.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - The configured name of the Limelight.</dd>
-<dd><code>rotationSupplier</code> - Supplier for the current estimated rotation, used for MegaTag 2.</dd>
+<dd><code>robotToCamera</code> - The 3D position of the camera relative to the robot.</dd>
 </dl>
 </div>
 </section>
@@ -355,7 +227,7 @@ implements <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsy
 <section class="detail" id="updateInputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOInputs)">
 <h3>updateInputs</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-86">updateInputs</a></span><wbr><span class="parameters">(<a href="VisionIO.VisionIOInputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOInputs</a>&nbsp;inputs)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-41">updateInputs</a></span><wbr><span class="parameters">(<a href="VisionIO.VisionIOInputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOInputs</a>&nbsp;inputs)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="VisionIO.html#updateInputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOInputs)">updateInputs</a></code>&nbsp;in interface&nbsp;<code><a href="VisionIO.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionIO</a></code></dd>
@@ -364,19 +236,10 @@ implements <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsy
 </section>
 </li>
 <li>
-<section class="detail" id="parsePose(double[])">
-<h3>parsePose</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">org.wpilib.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-185">parsePose</a></span><wbr><span class="parameters">(double[]&nbsp;rawLLArray)</span></div>
-<div class="block">Parses the 3D pose from a Limelight botpose array.</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="applyOutputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOOutputs)">
 <h3>applyOutputs</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-196">applyOutputs</a></span><wbr><span class="parameters">(<a href="VisionIO.VisionIOOutputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOOutputs</a>&nbsp;outputs)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#line-107">applyOutputs</a></span><wbr><span class="parameters">(<a href="VisionIO.VisionIOOutputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOOutputs</a>&nbsp;outputs)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="VisionIO.html#applyOutputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOOutputs)">applyOutputs</a></code>&nbsp;in interface&nbsp;<code><a href="VisionIO.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionIO</a></code></dd>
