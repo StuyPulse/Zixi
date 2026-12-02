@@ -141,7 +141,7 @@ public class Robot extends LoggedOpModeRobot {
                 }
             }
         }
-        vision = new Vision(swerve.visionConsumer, visionIOMap, swerve::getRotation);
+        vision = new Vision(swerve.visionConsumer, visionIOMap, swerve::getPose);
 
         configureDefaultCommands();
         configureButtonBindings();

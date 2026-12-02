@@ -5,6 +5,7 @@
 package com.stuypulse.robot.subsystems.vision;
 
 import com.stuypulse.robot.constants.FieldConstants;
+import com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType;
 
 import org.wpilib.math.geometry.Pose3d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -43,6 +44,7 @@ public class VisionIOPhoton implements VisionIO {
         // Read new camera observations
         Set<Short> tagIds = new HashSet<>();
         List<PoseObservation> poseObservations = new LinkedList<>();
+        List<ObjectObservation> objectObservations = new LinkedList<>();
         for (PhotonPipelineResult result : camera.getAllUnreadResults()) {
             // Update latest target observation
             if (result.hasTargets()) {
@@ -84,36 +86,54 @@ public class VisionIOPhoton implements VisionIO {
                                 totalTagDistance / result.targets.size(), // Average tag distance
                                 PoseObservationType.PHOTONVISION)); // Observation type
 
-            } else if (!result.targets.isEmpty()) { // Single tag result
-                PhotonTrackedTarget target = result.targets.get(0);
+            } else if (!result.targets.isEmpty()) { // Single tag result OR object detection targets
+                for (PhotonTrackedTarget target : result.targets) {
+                    if (target.getFiducialId()
+                            != -1) { // This means that its an AprilTag, so this is pose estimation
+                        // Calculate robot pose
+                        Optional<Pose3d> tagPose =
+                                FieldConstants.FIELD_LAYOUT.getTagPose(target.fiducialId);
+                        if (tagPose.isPresent()) {
+                            Transform3d fieldToTarget =
+                                    new Transform3d(
+                                            tagPose.get().getTranslation(),
+                                            tagPose.get().getRotation());
+                            Transform3d cameraToTarget = target.bestCameraToTarget;
+                            Transform3d fieldToCamera =
+                                    fieldToTarget.plus(cameraToTarget.inverse());
+                            Transform3d fieldToRobot = fieldToCamera.plus(robotToCamera.inverse());
+                            Pose3d robotPose =
+                                    new Pose3d(
+                                            fieldToRobot.getTranslation(),
+                                            fieldToRobot.getRotation());
 
-                // Calculate robot pose
-                Optional<Pose3d> tagPose =
-                        FieldConstants.FIELD_LAYOUT.getTagPose(target.fiducialId);
-                if (tagPose.isPresent()) {
-                    Transform3d fieldToTarget =
-                            new Transform3d(
-                                    tagPose.get().getTranslation(), tagPose.get().getRotation());
-                    Transform3d cameraToTarget = target.bestCameraToTarget;
-                    Transform3d fieldToCamera = fieldToTarget.plus(cameraToTarget.inverse());
-                    Transform3d fieldToRobot = fieldToCamera.plus(robotToCamera.inverse());
-                    Pose3d robotPose =
-                            new Pose3d(fieldToRobot.getTranslation(), fieldToRobot.getRotation());
+                            // Add tag ID
+                            tagIds.add((short) target.fiducialId);
 
-                    // Add tag ID
-                    tagIds.add((short) target.fiducialId);
-
-                    // Add observation
-                    poseObservations.add(
-                            new PoseObservation(
-                                    result.getTimestampSeconds(), // Timestamp
-                                    robotPose, // 3D pose estimate
-                                    target.poseAmbiguity, // Ambiguity
-                                    1, // Tag count
-                                    cameraToTarget
-                                            .getTranslation()
-                                            .getNorm(), // Average tag distance
-                                    PoseObservationType.PHOTONVISION)); // Observation type
+                            // Add observation
+                            poseObservations.add(
+                                    new PoseObservation(
+                                            result.getTimestampSeconds(), // Timestamp
+                                            robotPose, // 3D pose estimate
+                                            target.poseAmbiguity, // Ambiguity
+                                            1, // Tag count
+                                            cameraToTarget
+                                                    .getTranslation()
+                                                    .getNorm(), // Average tag distance
+                                            PoseObservationType.PHOTONVISION)); // Observation type
+                        }
+                    } else if (target.getDetectedObjectClassID()
+                            != 1) { // This means that there is an object detection target
+                        objectObservations.add(
+                                new ObjectObservation(
+                                        result.getTimestampSeconds(),
+                                        target.getDetectedObjectConfidence(),
+                                        Rotation2d.fromDegrees(target.getYaw()),
+                                        Rotation2d.fromDegrees(target.getPitch()),
+                                        target.getArea(),
+                                        target.getDetectedObjectClassID(),
+                                        CameraType.PHOTONVISION));
+                    }
                 }
             }
         }
@@ -122,6 +142,11 @@ public class VisionIOPhoton implements VisionIO {
         inputs.poseObservations = new PoseObservation[poseObservations.size()];
         for (int i = 0; i < poseObservations.size(); i++) {
             inputs.poseObservations[i] = poseObservations.get(i);
+        }
+
+        inputs.objectDetections = new ObjectObservation[objectObservations.size()];
+        for (int i = 0; i < objectObservations.size(); i++) {
+            inputs.objectDetections[i] = objectObservations.get(i);
         }
 
         // Save tag IDs to inputs objects
