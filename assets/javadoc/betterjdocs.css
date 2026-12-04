@@ -77,6 +77,10 @@
   --target-highlight-color: var(--target-highlight-color-light);
 }
 
+*.dont-transition {
+  transition: none !important;
+}
+
 #navbar-top {
   display: flex;
 }
