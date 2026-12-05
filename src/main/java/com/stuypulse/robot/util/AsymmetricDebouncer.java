@@ -10,11 +10,14 @@ import org.wpilib.system.Timer;
 import org.wpilib.units.measure.Time;
 
 /**
- * Reimplementation of {@link org.wpilib.math.filter.Debouncer} with a {@link
- * org.wpilib.math.filter.Debouncer.DebounceType#BOTH} that allows for two different rising and
- * falling edge times.
+ * An assymetric debouncer for boolean streams that uses independent durations between
+ * rising (false -> true) and falling edge (true -> false) transitions. 
+ * 
+ * Similar to {@link org.wpilib.math.filter.Debouncer} with {@link
+ * org.wpilib.math.filter.Debouncer.DebounceType#BOTH}, that allows rising and falling
+ * edge transitions to be evaluated against different time thresholds.
  */
-public class DualDebouncer {
+public class AsymmetricDebouncer {
     private double riseTime;
     private double fallTime;
     private final Timer timer = new Timer();
@@ -28,7 +31,7 @@ public class DualDebouncer {
      * @param fallSeconds The time, in seconds, that the input must remain false to transition to
      *     false
      */
-    public DualDebouncer(double riseSeconds, double fallSeconds) {
+    public AsymmetricDebouncer(double riseSeconds, double fallSeconds) {
         riseTime = riseSeconds;
         fallTime = fallSeconds;
         timer.start();
@@ -40,7 +43,7 @@ public class DualDebouncer {
      * @param riseTime The time that the input must remain true to transition to true
      * @param fallTime The time that the input must remain false to transition to false
      */
-    public DualDebouncer(Time riseTime, Time fallTime) {
+    public AsymmetricDebouncer(Time riseTime, Time fallTime) {
         this(riseTime.in(Seconds), fallTime.in(Seconds));
     }
 
@@ -69,7 +72,7 @@ public class DualDebouncer {
      *
      * @param riseSeconds The time, in seconds, the value must change from baseline for the filtered
      *     value to change from false to true
-     * @param fallseconds The time, in seconds, the value must change from the baseline for the
+     * @param fallSeconds The time, in seconds, the value must change from the baseline for the
      *     filtered value to change from true to false
      */
     public void setDebounceTime(double riseSeconds, double fallSeconds) {
@@ -80,9 +83,9 @@ public class DualDebouncer {
     /**
      * Sets new durations of the debouncer.
      *
-     * @param riseSeconds The time the value must change from baseline for the filtered value to
-     *     change from false to true
-     * @param fallseconds The time the value must change from the baseline for the filtered value to
+     * @param riseTime The time the value must change from baseline for the filtered value to change
+     *     from false to true
+     * @param fallTime The time the value must change from the baseline for the filtered value to
      *     change from true to false
      */
     public void setDebounceTime(Time riseTime, Time fallTime) {
