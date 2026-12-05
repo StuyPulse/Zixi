@@ -178,7 +178,7 @@ public class TalonFXConfig {
      * @param thresholdRotations The position closed-loop error threshold for gain scheduling in
      *     rotations.
      * @param slot Slot to apply gains scheduling behavior to.
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withGainSchedBehavior(
             GainSchedBehaviorValue value, double thresholdRotations, int slot) {
@@ -211,7 +211,7 @@ public class TalonFXConfig {
      *     com.ctre.phoenix6.signals.GainSchedBehaviorValue}.
      * @param threshold The position closed-loop error threshold for gain scheduling.
      * @param slot Slot to apply gains scheduling behavior to.
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withGainSchedBehavior(
             GainSchedBehaviorValue value, Angle threshold, int slot) {
@@ -241,7 +241,7 @@ public class TalonFXConfig {
      *
      * @param filterTimeSeconds The configurable time constant in seconds of the Kalman velocity
      *     filter.
-     * @return Itself for easier method-chaining
+     * @return Itself for method-chaining
      */
     public TalonFXConfig withVelocityTimeFilter(double filterTimeSeconds) {
         feedbackConfigs.withVelocityFilterTimeConstant(filterTimeSeconds);
@@ -255,7 +255,7 @@ public class TalonFXConfig {
      * Modifies this configuration's velocity filter's time constant.
      *
      * @param filterTime The configurable time constant of the Kalman velocity filter.
-     * @return Itself for easier method-chaining
+     * @return Itself for method-chaining
      */
     public TalonFXConfig withVelocityTimeFilter(Time filterTime) {
         return this.withVelocityTimeFilter(filterTime.in(Seconds));
@@ -276,7 +276,7 @@ public class TalonFXConfig {
      * <br>
      *
      * @param rampRateSeconds Seconds for the motor to reach peak output from 0
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withRampRate(double rampRateSeconds) {
         closedLoopRampsConfigs.withDutyCycleClosedLoopRampPeriod(rampRateSeconds);
@@ -309,7 +309,7 @@ public class TalonFXConfig {
      * @return Itself for easy method chaining
      */
     public TalonFXConfig withRampRate(Time rampRate) {
-        return this.withRampRate(Seconds.of(rampRate.in(Seconds)));
+return this.withRampRate(rampRate.in(Seconds)));
     }
 
     // CURRENT LIMIT CONFIGS
@@ -352,7 +352,7 @@ public class TalonFXConfig {
      * Modifies this configuration's supply current limit and enables it.
      *
      * @param currentLimitAmps Maximum allowed current in amperes drawn from the battery.
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withSupplyCurrentLimit(double currentLimitAmps) {
         currentLimitsConfigs.withSupplyCurrentLimit(currentLimitAmps);
@@ -367,7 +367,7 @@ public class TalonFXConfig {
      * Modifies this configuration's supply current limit and enables it.
      *
      * @param currentLimit Maximum allowed current drawn from the battery.
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withSupplyCurrentLimit(Current currentLimit) {
         return this.withSupplyCurrentLimit(currentLimit.in(Amps));
@@ -377,7 +377,7 @@ public class TalonFXConfig {
      * Modifies the enabled field for the supply current limit.
      * 
      * @param enabled Whether the supply current limit should be enabled
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withSupplyCurrentLimitEnabled(boolean enabled) {
         currentLimitsConfigs.withSupplyCurrentLimitEnable(enabled);
@@ -392,7 +392,7 @@ public class TalonFXConfig {
      *
      * @param currentLimitAmps Amount of current in amperes allowed in the motor (motoring and regen
      *     current).
-     * @return Itself for easier method chaining.
+     * @return Itself for method chaining.
      */
     public TalonFXConfig withStatorCurrentLimit(double currentLimitAmps) {
         currentLimitsConfigs.withStatorCurrentLimit(currentLimitAmps);
@@ -407,7 +407,7 @@ public class TalonFXConfig {
      * Modifies this configuration's stator current limit and enables it.
      *
      * @param currentLimit Amount of current allowed in the motor (motoring and regen current).
-     * @return Itself for easier method chaining.
+     * @return Itself for method chaining.
      */
     public TalonFXConfig withStatorCurrentLimit(Current currentLimit) {
         return this.withStatorCurrentLimit(currentLimit.in(Amps));
@@ -417,7 +417,7 @@ public class TalonFXConfig {
      * Modifies the enabled field for the stator current limit.
      * 
      * @param enabled Whether the stator current limit should be enabled
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withStatorCurrentLimitEnabled(boolean enabled) {
         currentLimitsConfigs.withStatorCurrentLimitEnable(enabled);
@@ -435,7 +435,7 @@ public class TalonFXConfig {
      * @param maxReverse Maximum reverse torque current output in amperes.
      * @param neutralTolerance Current range in amperes where requested torque current will
      *     result in zero bridge output.
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withTorqueCurrentLimits(
             double maxForwardTorqueCurrentAmps,
@@ -458,7 +458,7 @@ public class TalonFXConfig {
      * @param maxReverse Maximum reverse torque current output.
      * @param neutralTolerance Current range where requested torque current will result in zero
      *     bridge output.
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withTorqueCurrentLimits(
             Current maxForward,
@@ -477,7 +477,7 @@ public class TalonFXConfig {
      *
      * @param maxForwardVolts Maximum forward voltage output in volts.
      * @param maxReverseVolts Maximum reverse voltage output in volts.
-     * @return Itself for easier method chaining.
+     * @return Itself for method chaining.
      */
     public TalonFXConfig withVoltageLimits(double maxForwardVolts, double maxReverseVolts) {
         return this.withVoltageLimits(Volts.of(maxForwardVolts), Volts.of(maxReverseVolts));
@@ -488,7 +488,7 @@ public class TalonFXConfig {
      *
      * @param maxForwardVoltage Maximum forward voltage output.
      * @param maxReverseVoltage Maximum reverse voltage output.
-     * @return Itself for easier method chaining.
+     * @return Itself for method chaining.
      */
     public TalonFXConfig withVoltageLimits(Voltage maxForwardVoltage, Voltage maxReverseVoltage) {
         voltageConfigs.withPeakForwardVoltage(maxForwardVoltage);
@@ -511,7 +511,7 @@ public class TalonFXConfig {
      *     forward limit.
      * @param reverseThresholdRotations The threshold angle in rotations for the application of the
      *     reverse limit.
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withSoftLimits(
             boolean forwardEnable,
@@ -537,7 +537,7 @@ public class TalonFXConfig {
      *     reverse threshold.
      * @param forwardThreshold The threshold angle for the application of the forward limit.
      * @param reverseThreshold The threshold angle for the application of the reverse limit.
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withSoftLimits(
             boolean forwardEnable,
@@ -559,7 +559,7 @@ public class TalonFXConfig {
      *     second.
      * @param maxAccelerationRotPerSecSquared Maximum acceleration of the motion profile in
      *     rotations per second squared.
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withMotionProfile(
             double maxVelocityRotPerSec, double maxAccelerationRotPerSecSquared) {
@@ -576,7 +576,7 @@ public class TalonFXConfig {
      *
      * @param maxVelocity Maximum/cruise velocity of the motion profile.
      * @param maxAcceleration Maximum acceleration of the motion profile.
-     * @return Itself for easier method-chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withMotionProfile(
             AngularVelocity maxVelocity, AngularAcceleration maxAcceleration) {
