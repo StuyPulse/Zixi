@@ -12,7 +12,7 @@
 <script type="text/javascript" src="script-files/script.js"></script>
 <script type="text/javascript" src="script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1796120449911" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1796497690701" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
 <body class="index-page">
 <script type="text/javascript">const pathtoroot = "./";
 loadScripts(document, 'script');</script>
@@ -327,9 +327,13 @@ routines and subsystem exposed state commands.</div>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#configuration" class="member-name-link">configuration</a> - Variable in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#configure(com.ctre.phoenix6.hardware.CANcoder)" class="member-name-link">configure(CANcoder)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Applies this configuration to the specified CANcoder.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#configure(com.ctre.phoenix6.hardware.TalonFX)" class="member-name-link">configure(TalonFX)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Applies this configuration to the specified TalonFX motor controller.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/TalonFXSimulation.html#configure(com.stuypulse.robot.util.talonfx.config.TalonFXConfig)" class="member-name-link">configure(TalonFXConfig)</a> - Method in class com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/TalonFXSimulation.html" title="class in com.stuypulse.robot.util.talonfx.sim">TalonFXSimulation</a></dt>
 <dd>
 <div class="block">Configures the motor with the given configuration.</div>
@@ -646,9 +650,13 @@ the value based on the provided default value.</div>
 <dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html#getCommand()" class="member-name-link">getCommand()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#getConfiguration()" class="member-name-link">getConfiguration()</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns this configuration.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#getConfiguration()" class="member-name-link">getConfiguration()</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns this configuration.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html#getDirectory()" class="member-name-link">getDirectory()</a> - Method in enum class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html" title="enum class in com.stuypulse.robot.util.auton">AutonUtil.AutonType</a></dt>
 <dd>
 <div class="block">Gets the path directory relative to the deploy directory.</div>
@@ -1878,7 +1886,10 @@ as a robot visualizer or 3D simulator.</div>
 <div class="block">Updates the simulation</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#updateGainsConfig(com.ctre.phoenix6.hardware.TalonFX,int,double,double,double,double,double,double)" class="member-name-link">updateGainsConfig(TalonFX, int, double, double, double, double, double, double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Updates PID and feedforward gains for the specified slot if any values have changed since the
+last update.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIO.html#updateInputs(com.stuypulse.robot.subsystems.swerve.GyroIO.GyroIOInputs)" class="member-name-link">updateInputs(GyroIO.GyroIOInputs)</a> - Method in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">GyroIO</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html#updateInputs(com.stuypulse.robot.subsystems.swerve.GyroIO.GyroIOInputs)" class="member-name-link">updateInputs(GyroIO.GyroIOInputs)</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a></dt>
@@ -2089,11 +2100,22 @@ the order they are declared.</div>
 <dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html#%3Cinit%3E()" class="member-name-link">WheelRadiusCharacterizationState()</a> - Constructor for class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html" title="class in com.stuypulse.robot.commands.subsystems">DriveCommands.WheelRadiusCharacterizationState</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#withAbsoluteSensorDiscontinuityPoint(double)" class="member-name-link">withAbsoluteSensorDiscontinuityPoint(double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's absolute sensor discontinuity point.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#withAbsoluteSensorDiscontinuityPoint(org.wpilib.units.measure.Angle)" class="member-name-link">withAbsoluteSensorDiscontinuityPoint(Angle)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></dt>
+<dd>
+<div class="block">Modifies this configuration's absolute sensor discontinuity point.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withFFConstants(double,double,double,double,int)" class="member-name-link">withFFConstants(double, double, double, double, int)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's feedforward constants for the specified slot, including the
+gravity feedforward gain.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withFFConstants(double,double,double,int)" class="member-name-link">withFFConstants(double, double, double, int)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's feedforward gains for the specified slot.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withGainSchedBehavior(com.ctre.phoenix6.signals.GainSchedBehaviorValue,double,int)" class="member-name-link">withGainSchedBehavior(GainSchedBehaviorValue, double, int)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>
 <div class="block">Modifies this configuration's GainSchedErrorThreshold parameter, which is the position
@@ -2105,9 +2127,13 @@ closed-loop error threshold to apply gains scheduling.</div>
 closed-loop error threshold to apply gains scheduling.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withGravityType(com.ctre.phoenix6.signals.GravityTypeValue)" class="member-name-link">withGravityType(GravityTypeValue)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's gravity type for all three slots.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withInvertedValue(com.ctre.phoenix6.signals.InvertedValue)" class="member-name-link">withInvertedValue(InvertedValue)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's motor inversion.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withLowerLimitSupplyCurrent(double,double)" class="member-name-link">withLowerLimitSupplyCurrent(double, double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>
 <div class="block">Modifies this configuration's supply current lower limit.</div>
@@ -2117,7 +2143,13 @@ closed-loop error threshold to apply gains scheduling.</div>
 <div class="block">Modifies this configuration's supply current lower limit.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#withMagnetOffset(double)" class="member-name-link">withMagnetOffset(double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's magnet offset.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#withMagnetOffset(org.wpilib.units.measure.Angle)" class="member-name-link">withMagnetOffset(Angle)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></dt>
+<dd>
+<div class="block">Modifies this configuration's magnet offset.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withMotionProfile(double,double)" class="member-name-link">withMotionProfile(double, double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>
 <div class="block">Modifies this configuration's motion magic profile.</div>
@@ -2127,9 +2159,13 @@ closed-loop error threshold to apply gains scheduling.</div>
 <div class="block">Modifies this configuration's motion magic profile.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withNeutralMode(com.ctre.phoenix6.signals.NeutralModeValue)" class="member-name-link">withNeutralMode(NeutralModeValue)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's neutral mode.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withPIDConstants(double,double,double,int)" class="member-name-link">withPIDConstants(double, double, double, int)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's PID constants for the specified slot.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withRampRate(double)" class="member-name-link">withRampRate(double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>
 <div class="block">Modifies this configuration's open and closed loop ramp periods for the following control
@@ -2157,11 +2193,18 @@ types:
 <br></div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withRemoteSensor(int,com.ctre.phoenix6.signals.FeedbackSensorSourceValue,double)" class="member-name-link">withRemoteSensor(int, FeedbackSensorSourceValue, double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's remote sensor settings.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#withSensorDirection(com.ctre.phoenix6.signals.SensorDirectionValue)" class="member-name-link">withSensorDirection(SensorDirectionValue)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's sensor direction.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withSensorToMechanismRatio(double)" class="member-name-link">withSensorToMechanismRatio(double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's sensor-to-mechanism ratio, which is the ratio of sensor
+rotations to mechanism rotations.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html#withSignal(com.ctre.phoenix6.StatusSignal)" class="member-name-link">withSignal(StatusSignal)</a> - Method in class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html" title="class in com.stuypulse.robot.util.talonfx.logged">LoggedTalonFX</a></dt>
 <dd>
 <div class="block">Adds a status signal to be logged and replayed.</div>
@@ -2175,7 +2218,11 @@ types:
 <div class="block">Modifies this configuration's software limit switch.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withStaticFeedforwardSign(com.ctre.phoenix6.signals.StaticFeedforwardSignValue,int)" class="member-name-link">withStaticFeedforwardSign(StaticFeedforwardSignValue, int)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies this configuration's static feedforward sign for the specified slot, which
+determines how the sign of the static feedforward gain (kS) is calculated during position
+closed-loop control.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withStatorCurrentLimit(double)" class="member-name-link">withStatorCurrentLimit(double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>
 <div class="block">Modifies this configuration's stator current limit and enables it.</div>
@@ -2185,7 +2232,9 @@ types:
 <div class="block">Modifies this configuration's stator current limit and enables it.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withStatorCurrentLimitEnabled(boolean)" class="member-name-link">withStatorCurrentLimitEnabled(boolean)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies the enabled field for the stator current limit.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withSupplyCurrentLimit(double)" class="member-name-link">withSupplyCurrentLimit(double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>
 <div class="block">Modifies this configuration's supply current limit and enables it.</div>
@@ -2195,7 +2244,9 @@ types:
 <div class="block">Modifies this configuration's supply current limit and enables it.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withSupplyCurrentLimitEnabled(boolean)" class="member-name-link">withSupplyCurrentLimitEnabled(boolean)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Modifies the enabled field for the supply current limit.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#withTorqueCurrentLimits(double,double,double)" class="member-name-link">withTorqueCurrentLimits(double, double, double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>
 <div class="block">Modifies this configuration's torque current limits.</div>

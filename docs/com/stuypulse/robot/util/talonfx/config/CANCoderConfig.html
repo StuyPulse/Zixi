@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1796120449906" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1796497690697" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../../";
 loadScripts(document, 'script');</script>
@@ -73,7 +73,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#getConfiguration()" tabindex="0">getConfiguration()</a></li>
 <li><a href="#withSensorDirection(com.ctre.phoenix6.signals.SensorDirectionValue)" tabindex="0">withSensorDirection(SensorDirectionValue)</a></li>
 <li><a href="#withAbsoluteSensorDiscontinuityPoint(double)" tabindex="0">withAbsoluteSensorDiscontinuityPoint(double)</a></li>
+<li><a href="#withAbsoluteSensorDiscontinuityPoint(org.wpilib.units.measure.Angle)" tabindex="0">withAbsoluteSensorDiscontinuityPoint(Angle)</a></li>
 <li><a href="#withMagnetOffset(double)" tabindex="0">withMagnetOffset(double)</a></li>
+<li><a href="#withMagnetOffset(org.wpilib.units.measure.Angle)" tabindex="0">withMagnetOffset(Angle)</a></li>
 </ol>
 </li>
 </ol>
@@ -89,7 +91,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-13">CANCoderConfig</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-17">CANCoderConfig</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Wrapper class for configuring CANCoder encoders</div>
 </div>
@@ -140,19 +142,39 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#configure(com.ctre.phoenix6.hardware.CANcoder)" class="member-name-link">configure</a><wbr>(com.ctre.phoenix6.hardware.CANcoder&nbsp;encoder)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Applies this configuration to the specified CANcoder.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.ctre.phoenix6.configs.CANcoderConfiguration</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConfiguration()" class="member-name-link">getConfiguration</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns this configuration.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withAbsoluteSensorDiscontinuityPoint(double)" class="member-name-link">withAbsoluteSensorDiscontinuityPoint</a><wbr>(double&nbsp;discontinuityPoint)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withAbsoluteSensorDiscontinuityPoint(double)" class="member-name-link">withAbsoluteSensorDiscontinuityPoint</a><wbr>(double&nbsp;discontinuityPointRotations)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's absolute sensor discontinuity point.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMagnetOffset(double)" class="member-name-link">withMagnetOffset</a><wbr>(double&nbsp;magnetOffset)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withAbsoluteSensorDiscontinuityPoint(org.wpilib.units.measure.Angle)" class="member-name-link">withAbsoluteSensorDiscontinuityPoint</a><wbr>(org.wpilib.units.measure.Angle&nbsp;discontinuityPoint)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's absolute sensor discontinuity point.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMagnetOffset(double)" class="member-name-link">withMagnetOffset</a><wbr>(double&nbsp;magnetOffsetRotations)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's magnet offset.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMagnetOffset(org.wpilib.units.measure.Angle)" class="member-name-link">withMagnetOffset</a><wbr>(org.wpilib.units.measure.Angle&nbsp;magnetOffset)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's magnet offset.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withSensorDirection(com.ctre.phoenix6.signals.SensorDirectionValue)" class="member-name-link">withSensorDirection</a><wbr>(com.ctre.phoenix6.signals.SensorDirectionValue&nbsp;sensorDirection)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's sensor direction.</div>
+</div>
 </div>
 </div>
 </div>
@@ -174,7 +196,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="configuration">
 <h3>configuration</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">com.ctre.phoenix6.configs.CANcoderConfiguration</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-14">configuration</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">com.ctre.phoenix6.configs.CANcoderConfiguration</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-18">configuration</a></span></div>
 </div>
 </section>
 </li>
@@ -182,7 +204,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="magnetSensorConfigs">
 <h3>magnetSensorConfigs</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">com.ctre.phoenix6.configs.MagnetSensorConfigs</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-15">magnetSensorConfigs</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">com.ctre.phoenix6.configs.MagnetSensorConfigs</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-19">magnetSensorConfigs</a></span></div>
 </div>
 </section>
 </li>
@@ -198,7 +220,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>CANCoderConfig</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-13">CANCoderConfig</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-17">CANCoderConfig</a></span>()</div>
 </div>
 </section>
 </li>
@@ -214,7 +236,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="configure(com.ctre.phoenix6.hardware.CANcoder)">
 <h3>configure</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-17">configure</a></span><wbr><span class="parameters">(com.ctre.phoenix6.hardware.CANcoder&nbsp;encoder)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-26">configure</a></span><wbr><span class="parameters">(com.ctre.phoenix6.hardware.CANcoder&nbsp;encoder)</span></div>
+<div class="block">Applies this configuration to the specified CANcoder.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>encoder</code> - The CANcoder encoder to configure.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -222,7 +249,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getConfiguration()">
 <h3>getConfiguration</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.ctre.phoenix6.configs.CANcoderConfiguration</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-24">getConfiguration</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.ctre.phoenix6.configs.CANcoderConfiguration</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-38">getConfiguration</a></span>()</div>
+<div class="block">Returns this configuration.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The CANcoder configuration.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -230,7 +262,17 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="withSensorDirection(com.ctre.phoenix6.signals.SensorDirectionValue)">
 <h3>withSensorDirection</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-30">withSensorDirection</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.SensorDirectionValue&nbsp;sensorDirection)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-53">withSensorDirection</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.SensorDirectionValue&nbsp;sensorDirection)</span></div>
+<div class="block">Modifies this configuration's sensor direction.
+
+<p>The direction of the sensor to determine positive rotation, as seen facing the LED side of
+the CANcoder.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>sensorDirection</code> - The direction to modify the sensor's rotation.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -238,7 +280,29 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="withAbsoluteSensorDiscontinuityPoint(double)">
 <h3>withAbsoluteSensorDiscontinuityPoint</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-38">withAbsoluteSensorDiscontinuityPoint</a></span><wbr><span class="parameters">(double&nbsp;discontinuityPoint)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-67">withAbsoluteSensorDiscontinuityPoint</a></span><wbr><span class="parameters">(double&nbsp;discontinuityPointRotations)</span></div>
+<div class="block">Modifies this configuration's absolute sensor discontinuity point.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>discontinuityPointRotations</code> - The point in rotations where the sensor wraps around.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="withAbsoluteSensorDiscontinuityPoint(org.wpilib.units.measure.Angle)">
+<h3>withAbsoluteSensorDiscontinuityPoint</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-81">withAbsoluteSensorDiscontinuityPoint</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Angle&nbsp;discontinuityPoint)</span></div>
+<div class="block">Modifies this configuration's absolute sensor discontinuity point.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>discontinuityPoint</code> - The point where the sensor wraps around.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -246,7 +310,31 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="withMagnetOffset(double)">
 <h3>withMagnetOffset</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-46">withMagnetOffset</a></span><wbr><span class="parameters">(double&nbsp;magnetOffset)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-92">withMagnetOffset</a></span><wbr><span class="parameters">(double&nbsp;magnetOffsetRotations)</span></div>
+<div class="block">Modifies this configuration's magnet offset.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>magnetOffsetRotations</code> - Offset applied to the sensor's magnet, with a max value of 1 and
+    a minimum of -1 rotations.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="withMagnetOffset(org.wpilib.units.measure.Angle)">
+<h3>withMagnetOffset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#line-107">withMagnetOffset</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Angle&nbsp;magnetOffset)</span></div>
+<div class="block">Modifies this configuration's magnet offset.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>magnetOffset</code> - Offset applied to the sensor's magnet, with a max value of 1 and a
+    minimum of -1 rotations.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>

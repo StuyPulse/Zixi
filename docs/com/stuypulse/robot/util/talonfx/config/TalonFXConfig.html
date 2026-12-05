@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1796120449906" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1796497690697" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../../";
 loadScripts(document, 'script');</script>
@@ -241,10 +241,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#configure(com.ctre.phoenix6.hardware.TalonFX)" class="member-name-link">configure</a><wbr>(com.ctre.phoenix6.hardware.TalonFX&nbsp;motor)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Applies this configuration to the specified TalonFX motor controller.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.ctre.phoenix6.configs.TalonFXConfiguration</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConfiguration()" class="member-name-link">getConfiguration</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns this configuration.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateGainsConfig(com.ctre.phoenix6.hardware.TalonFX,int,double,double,double,double,double,double)" class="member-name-link">updateGainsConfig</a><wbr>(com.ctre.phoenix6.hardware.TalonFX&nbsp;motor,
  int&nbsp;slot,
@@ -254,20 +258,28 @@ loadScripts(document, 'script');</script>
  double&nbsp;kS,
  double&nbsp;kV,
  double&nbsp;kA)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Updates PID and feedforward gains for the specified slot if any values have changed since the
+last update.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withFFConstants(double,double,double,double,int)" class="member-name-link">withFFConstants</a><wbr>(double&nbsp;kS,
  double&nbsp;kV,
  double&nbsp;kA,
  double&nbsp;kG,
  int&nbsp;slot)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's feedforward constants for the specified slot, including the
+gravity feedforward gain.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withFFConstants(double,double,double,int)" class="member-name-link">withFFConstants</a><wbr>(double&nbsp;kS,
  double&nbsp;kV,
  double&nbsp;kA,
  int&nbsp;slot)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's feedforward gains for the specified slot.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withGainSchedBehavior(com.ctre.phoenix6.signals.GainSchedBehaviorValue,double,int)" class="member-name-link">withGainSchedBehavior</a><wbr>(com.ctre.phoenix6.signals.GainSchedBehaviorValue&nbsp;value,
  double&nbsp;thresholdRotations,
@@ -286,10 +298,14 @@ closed-loop error threshold to apply gains scheduling.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withGravityType(com.ctre.phoenix6.signals.GravityTypeValue)" class="member-name-link">withGravityType</a><wbr>(com.ctre.phoenix6.signals.GravityTypeValue&nbsp;gravityType)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's gravity type for all three slots.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withInvertedValue(com.ctre.phoenix6.signals.InvertedValue)" class="member-name-link">withInvertedValue</a><wbr>(com.ctre.phoenix6.signals.InvertedValue&nbsp;invertedValue)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's motor inversion.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withLowerLimitSupplyCurrent(double,double)" class="member-name-link">withLowerLimitSupplyCurrent</a><wbr>(double&nbsp;currentLowerLimitAmps,
  double&nbsp;timeSeconds)</code></div>
@@ -316,13 +332,17 @@ closed-loop error threshold to apply gains scheduling.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withNeutralMode(com.ctre.phoenix6.signals.NeutralModeValue)" class="member-name-link">withNeutralMode</a><wbr>(com.ctre.phoenix6.signals.NeutralModeValue&nbsp;neutralMode)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's neutral mode.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withPIDConstants(double,double,double,int)" class="member-name-link">withPIDConstants</a><wbr>(double&nbsp;kP,
  double&nbsp;kI,
  double&nbsp;kD,
  int&nbsp;slot)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's PID constants for the specified slot.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withRampRate(double)" class="member-name-link">withRampRate</a><wbr>(double&nbsp;rampRateSeconds)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -355,10 +375,15 @@ types:
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withRemoteSensor(int,com.ctre.phoenix6.signals.FeedbackSensorSourceValue,double)" class="member-name-link">withRemoteSensor</a><wbr>(int&nbsp;ID,
  com.ctre.phoenix6.signals.FeedbackSensorSourceValue&nbsp;source,
  double&nbsp;rotorToSensorRatio)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's remote sensor settings.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withSensorToMechanismRatio(double)" class="member-name-link">withSensorToMechanismRatio</a><wbr>(double&nbsp;sensorToMechanismRatio)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's sensor-to-mechanism ratio, which is the ratio of sensor
+rotations to mechanism rotations.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withSoftLimits(boolean,boolean,double,double)" class="member-name-link">withSoftLimits</a><wbr>(boolean&nbsp;forwardEnable,
  boolean&nbsp;reverseEnable,
@@ -378,7 +403,11 @@ types:
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withStaticFeedforwardSign(com.ctre.phoenix6.signals.StaticFeedforwardSignValue,int)" class="member-name-link">withStaticFeedforwardSign</a><wbr>(com.ctre.phoenix6.signals.StaticFeedforwardSignValue&nbsp;staticFeedforwardSign,
  int&nbsp;slot)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies this configuration's static feedforward sign for the specified slot, which
+determines how the sign of the static feedforward gain (kS) is calculated during position
+closed-loop control.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withStatorCurrentLimit(double)" class="member-name-link">withStatorCurrentLimit</a><wbr>(double&nbsp;currentLimitAmps)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -391,7 +420,9 @@ types:
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withStatorCurrentLimitEnabled(boolean)" class="member-name-link">withStatorCurrentLimitEnabled</a><wbr>(boolean&nbsp;enabled)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies the enabled field for the stator current limit.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withSupplyCurrentLimit(double)" class="member-name-link">withSupplyCurrentLimit</a><wbr>(double&nbsp;currentLimitAmps)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -404,17 +435,19 @@ types:
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withSupplyCurrentLimitEnabled(boolean)" class="member-name-link">withSupplyCurrentLimitEnabled</a><wbr>(boolean&nbsp;enabled)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Modifies the enabled field for the supply current limit.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withTorqueCurrentLimits(double,double,double)" class="member-name-link">withTorqueCurrentLimits</a><wbr>(double&nbsp;peakForwardTorqueCurrentAmps,
- double&nbsp;peakReverseTorqueCurrentAmps,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withTorqueCurrentLimits(double,double,double)" class="member-name-link">withTorqueCurrentLimits</a><wbr>(double&nbsp;maxForwardTorqueCurrentAmps,
+ double&nbsp;maxReverseTorqueCurrentAmps,
  double&nbsp;neutralToleranceAmps)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Modifies this configuration's torque current limits.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withTorqueCurrentLimits(org.wpilib.units.measure.Current,org.wpilib.units.measure.Current,org.wpilib.units.measure.Current)" class="member-name-link">withTorqueCurrentLimits</a><wbr>(org.wpilib.units.measure.Current&nbsp;peakForwardTorqueCurrent,
- org.wpilib.units.measure.Current&nbsp;peakReverseTorqueCurrent,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withTorqueCurrentLimits(org.wpilib.units.measure.Current,org.wpilib.units.measure.Current,org.wpilib.units.measure.Current)" class="member-name-link">withTorqueCurrentLimits</a><wbr>(org.wpilib.units.measure.Current&nbsp;maxForward,
+ org.wpilib.units.measure.Current&nbsp;maxReverse,
  org.wpilib.units.measure.Current&nbsp;neutralTolerance)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Modifies this configuration's torque current limits.</div>
@@ -430,14 +463,14 @@ types:
 <div class="block">Modifies this configuration's velocity filter's time constant.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withVoltageLimits(double,double)" class="member-name-link">withVoltageLimits</a><wbr>(double&nbsp;peakForwardVolts,
- double&nbsp;peakReverseVolts)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withVoltageLimits(double,double)" class="member-name-link">withVoltageLimits</a><wbr>(double&nbsp;maxForwardVolts,
+ double&nbsp;maxReverseVolts)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Modifies this configuration's voltage limits.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withVoltageLimits(org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Voltage)" class="member-name-link">withVoltageLimits</a><wbr>(org.wpilib.units.measure.Voltage&nbsp;peakForwardVoltage,
- org.wpilib.units.measure.Voltage&nbsp;peakReverseVoltage)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withVoltageLimits(org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Voltage)" class="member-name-link">withVoltageLimits</a><wbr>(org.wpilib.units.measure.Voltage&nbsp;maxForwardVoltage,
+ org.wpilib.units.measure.Voltage&nbsp;maxReverseVoltage)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Modifies this configuration's voltage limits.</div>
 </div>
@@ -646,7 +679,12 @@ types:
 <section class="detail" id="configure(com.ctre.phoenix6.hardware.TalonFX)">
 <h3>configure</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-41">configure</a></span><wbr><span class="parameters">(com.ctre.phoenix6.hardware.TalonFX&nbsp;motor)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-46">configure</a></span><wbr><span class="parameters">(com.ctre.phoenix6.hardware.TalonFX&nbsp;motor)</span></div>
+<div class="block">Applies this configuration to the specified TalonFX motor controller.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>motor</code> - The TalonFX motor controller to configure.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -654,7 +692,12 @@ types:
 <section class="detail" id="getConfiguration()">
 <h3>getConfiguration</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.ctre.phoenix6.configs.TalonFXConfiguration</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-48">getConfiguration</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.ctre.phoenix6.configs.TalonFXConfiguration</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-58">getConfiguration</a></span>()</div>
+<div class="block">Returns this configuration.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The TalonFX configuration.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -662,7 +705,7 @@ types:
 <section class="detail" id="updateGainsConfig(com.ctre.phoenix6.hardware.TalonFX,int,double,double,double,double,double,double)">
 <h3>updateGainsConfig</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-52">updateGainsConfig</a></span><wbr><span class="parameters">(com.ctre.phoenix6.hardware.TalonFX&nbsp;motor,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-75">updateGainsConfig</a></span><wbr><span class="parameters">(com.ctre.phoenix6.hardware.TalonFX&nbsp;motor,
  int&nbsp;slot,
  double&nbsp;kP,
  double&nbsp;kI,
@@ -670,6 +713,19 @@ types:
  double&nbsp;kS,
  double&nbsp;kV,
  double&nbsp;kA)</span></div>
+<div class="block">Updates PID and feedforward gains for the specified slot if any values have changed since the
+last update.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>motor</code> - The TalonFX to update.</dd>
+<dd><code>slot</code> - The slot to apply the gains to.</dd>
+<dd><code>kP</code> - Proportional gain</dd>
+<dd><code>kI</code> - Integral gain</dd>
+<dd><code>kD</code> - Derivative gain</dd>
+<dd><code>kS</code> - Static feedforward gain</dd>
+<dd><code>kV</code> - Velocity feedforward gain</dd>
+<dd><code>kA</code> - Acceleration feedforward gain</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -677,10 +733,20 @@ types:
 <section class="detail" id="withPIDConstants(double,double,double,int)">
 <h3>withPIDConstants</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-100">withPIDConstants</a></span><wbr><span class="parameters">(double&nbsp;kP,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-132">withPIDConstants</a></span><wbr><span class="parameters">(double&nbsp;kP,
  double&nbsp;kI,
  double&nbsp;kD,
  int&nbsp;slot)</span></div>
+<div class="block">Modifies this configuration's PID constants for the specified slot.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>kP</code> - Proportional gain</dd>
+<dd><code>kI</code> - Derivative gain</dd>
+<dd><code>kD</code> - Derivative gain</dd>
+<dd><code>slot</code> - The slot to apply the gains to.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -688,10 +754,20 @@ types:
 <section class="detail" id="withFFConstants(double,double,double,int)">
 <h3>withFFConstants</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-118">withFFConstants</a></span><wbr><span class="parameters">(double&nbsp;kS,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-159">withFFConstants</a></span><wbr><span class="parameters">(double&nbsp;kS,
  double&nbsp;kV,
  double&nbsp;kA,
  int&nbsp;slot)</span></div>
+<div class="block">Modifies this configuration's feedforward gains for the specified slot.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>kS</code> - Static feedforward gain</dd>
+<dd><code>kV</code> - Velocity feedforward gain</dd>
+<dd><code>kA</code> - Acceleration feedforward gain</dd>
+<dd><code>slot</code> - The slot to apply the gains to.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -699,11 +775,23 @@ types:
 <section class="detail" id="withFFConstants(double,double,double,double,int)">
 <h3>withFFConstants</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-122">withFFConstants</a></span><wbr><span class="parameters">(double&nbsp;kS,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-174">withFFConstants</a></span><wbr><span class="parameters">(double&nbsp;kS,
  double&nbsp;kV,
  double&nbsp;kA,
  double&nbsp;kG,
  int&nbsp;slot)</span></div>
+<div class="block">Modifies this configuration's feedforward constants for the specified slot, including the
+gravity feedforward gain.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>kS</code> - Static feedforward gain</dd>
+<dd><code>kV</code> - Velocity feedforward gain</dd>
+<dd><code>kA</code> - Acceleration feedforward gain</dd>
+<dd><code>kG</code> - Gravity feedforward gain</dd>
+<dd><code>slot</code> - The slot to apply the gains to.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -711,8 +799,19 @@ types:
 <section class="detail" id="withStaticFeedforwardSign(com.ctre.phoenix6.signals.StaticFeedforwardSignValue,int)">
 <h3>withStaticFeedforwardSign</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-140">withStaticFeedforwardSign</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.StaticFeedforwardSignValue&nbsp;staticFeedforwardSign,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-202">withStaticFeedforwardSign</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.StaticFeedforwardSignValue&nbsp;staticFeedforwardSign,
  int&nbsp;slot)</span></div>
+<div class="block">Modifies this configuration's static feedforward sign for the specified slot, which
+determines how the sign of the static feedforward gain (kS) is calculated during position
+closed-loop control.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>staticFeedforwardSign</code> - The method used to determine the sign of the static feedforward
+    gain (kS).</dd>
+<dd><code>slot</code> - Slot to apply the static feedforward sign to.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -720,7 +819,14 @@ types:
 <section class="detail" id="withGravityType(com.ctre.phoenix6.signals.GravityTypeValue)">
 <h3>withGravityType</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-160">withGravityType</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.GravityTypeValue&nbsp;gravityType)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-228">withGravityType</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.GravityTypeValue&nbsp;gravityType)</span></div>
+<div class="block">Modifies this configuration's gravity type for all three slots.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>gravityType</code> - The type of gravity feedforward to apply.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -728,7 +834,7 @@ types:
 <section class="detail" id="withGainSchedBehavior(com.ctre.phoenix6.signals.GainSchedBehaviorValue,double,int)">
 <h3>withGainSchedBehavior</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-183">withGainSchedBehavior</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.GainSchedBehaviorValue&nbsp;value,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-251">withGainSchedBehavior</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.GainSchedBehaviorValue&nbsp;value,
  double&nbsp;thresholdRotations,
  int&nbsp;slot)</span></div>
 <div class="block">Modifies this configuration's GainSchedErrorThreshold parameter, which is the position
@@ -740,7 +846,7 @@ closed-loop error threshold to apply gains scheduling.</div>
     rotations.</dd>
 <dd><code>slot</code> - Slot to apply gains scheduling behavior to.</dd>
 <dt>Returns:</dt>
-<dd>Itself for method-chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -749,7 +855,7 @@ closed-loop error threshold to apply gains scheduling.</div>
 <section class="detail" id="withGainSchedBehavior(com.ctre.phoenix6.signals.GainSchedBehaviorValue,org.wpilib.units.measure.Angle,int)">
 <h3>withGainSchedBehavior</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-198">withGainSchedBehavior</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.GainSchedBehaviorValue&nbsp;value,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-284">withGainSchedBehavior</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.GainSchedBehaviorValue&nbsp;value,
  org.wpilib.units.measure.Angle&nbsp;threshold,
  int&nbsp;slot)</span></div>
 <div class="block">Modifies this configuration's GainSchedErrorThreshold parameter, which is the position
@@ -760,7 +866,7 @@ closed-loop error threshold to apply gains scheduling.</div>
 <dd><code>threshold</code> - The position closed-loop error threshold for gain scheduling.</dd>
 <dd><code>slot</code> - Slot to apply gains scheduling behavior to.</dd>
 <dt>Returns:</dt>
-<dd>Itself for method-chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -769,7 +875,14 @@ closed-loop error threshold to apply gains scheduling.</div>
 <section class="detail" id="withInvertedValue(com.ctre.phoenix6.signals.InvertedValue)">
 <h3>withInvertedValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-223">withInvertedValue</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.InvertedValue&nbsp;invertedValue)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-297">withInvertedValue</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.InvertedValue&nbsp;invertedValue)</span></div>
+<div class="block">Modifies this configuration's motor inversion.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>invertedValue</code> - The rotational direction considered positive motor output.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -777,7 +890,14 @@ closed-loop error threshold to apply gains scheduling.</div>
 <section class="detail" id="withNeutralMode(com.ctre.phoenix6.signals.NeutralModeValue)">
 <h3>withNeutralMode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-231">withNeutralMode</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.NeutralModeValue&nbsp;neutralMode)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-311">withNeutralMode</a></span><wbr><span class="parameters">(com.ctre.phoenix6.signals.NeutralModeValue&nbsp;neutralMode)</span></div>
+<div class="block">Modifies this configuration's neutral mode.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>neutralMode</code> - The behavior of the motor when no control requests are applied.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -785,14 +905,14 @@ closed-loop error threshold to apply gains scheduling.</div>
 <section class="detail" id="withVelocityTimeFilter(double)">
 <h3>withVelocityTimeFilter</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-246">withVelocityTimeFilter</a></span><wbr><span class="parameters">(double&nbsp;filterTimeSeconds)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-326">withVelocityTimeFilter</a></span><wbr><span class="parameters">(double&nbsp;filterTimeSeconds)</span></div>
 <div class="block">Modifies this configuration's velocity filter's time constant.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>filterTimeSeconds</code> - The configurable time constant in seconds of the Kalman velocity
     filter.</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method-chaining</dd>
+<dd>Itself for method-chaining</dd>
 </dl>
 </div>
 </section>
@@ -801,13 +921,13 @@ closed-loop error threshold to apply gains scheduling.</div>
 <section class="detail" id="withVelocityTimeFilter(org.wpilib.units.measure.Time)">
 <h3>withVelocityTimeFilter</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-256">withVelocityTimeFilter</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Time&nbsp;filterTime)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-340">withVelocityTimeFilter</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Time&nbsp;filterTime)</span></div>
 <div class="block">Modifies this configuration's velocity filter's time constant.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>filterTime</code> - The configurable time constant of the Kalman velocity filter.</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method-chaining</dd>
+<dd>Itself for method-chaining</dd>
 </dl>
 </div>
 </section>
@@ -816,7 +936,7 @@ closed-loop error threshold to apply gains scheduling.</div>
 <section class="detail" id="withRampRate(double)">
 <h3>withRampRate</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-281">withRampRate</a></span><wbr><span class="parameters">(double&nbsp;rampRateSeconds)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-361">withRampRate</a></span><wbr><span class="parameters">(double&nbsp;rampRateSeconds)</span></div>
 <div class="block">Modifies this configuration's open and closed loop ramp periods for the following control
 types:
 
@@ -831,7 +951,7 @@ types:
 <dt>Parameters:</dt>
 <dd><code>rampRateSeconds</code> - Seconds for the motor to reach peak output from 0</dd>
 <dt>Returns:</dt>
-<dd>Itself for method-chaining</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -840,7 +960,7 @@ types:
 <section class="detail" id="withRampRate(org.wpilib.units.measure.Time)">
 <h3>withRampRate</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-300">withRampRate</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Time&nbsp;rampRate)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-391">withRampRate</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Time&nbsp;rampRate)</span></div>
 <div class="block">Modifies this configuration's open and closed loop ramp periods for the following control
 types:
 
@@ -864,7 +984,7 @@ types:
 <section class="detail" id="withLowerLimitSupplyCurrent(double,double)">
 <h3>withLowerLimitSupplyCurrent</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-327">withLowerLimitSupplyCurrent</a></span><wbr><span class="parameters">(double&nbsp;currentLowerLimitAmps,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-407">withLowerLimitSupplyCurrent</a></span><wbr><span class="parameters">(double&nbsp;currentLowerLimitAmps,
  double&nbsp;timeSeconds)</span></div>
 <div class="block">Modifies this configuration's supply current lower limit.</div>
 <dl class="notes">
@@ -883,7 +1003,7 @@ types:
 <section class="detail" id="withLowerLimitSupplyCurrent(org.wpilib.units.measure.Current,org.wpilib.units.measure.Time)">
 <h3>withLowerLimitSupplyCurrent</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-343">withLowerLimitSupplyCurrent</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Current&nbsp;currentLowerLimit,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-427">withLowerLimitSupplyCurrent</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Current&nbsp;currentLowerLimit,
  org.wpilib.units.measure.Time&nbsp;time)</span></div>
 <div class="block">Modifies this configuration's supply current lower limit.</div>
 <dl class="notes">
@@ -900,13 +1020,13 @@ types:
 <section class="detail" id="withSupplyCurrentLimit(double)">
 <h3>withSupplyCurrentLimit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-358">withSupplyCurrentLimit</a></span><wbr><span class="parameters">(double&nbsp;currentLimitAmps)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-437">withSupplyCurrentLimit</a></span><wbr><span class="parameters">(double&nbsp;currentLimitAmps)</span></div>
 <div class="block">Modifies this configuration's supply current limit and enables it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>currentLimitAmps</code> - Maximum allowed current in amperes drawn from the battery.</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method-chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -915,13 +1035,13 @@ types:
 <section class="detail" id="withSupplyCurrentLimit(org.wpilib.units.measure.Current)">
 <h3>withSupplyCurrentLimit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-368">withSupplyCurrentLimit</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Current&nbsp;currentLimit)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-452">withSupplyCurrentLimit</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Current&nbsp;currentLimit)</span></div>
 <div class="block">Modifies this configuration's supply current limit and enables it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>currentLimit</code> - Maximum allowed current drawn from the battery.</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method-chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -930,7 +1050,14 @@ types:
 <section class="detail" id="withSupplyCurrentLimitEnabled(boolean)">
 <h3>withSupplyCurrentLimitEnabled</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-377">withSupplyCurrentLimitEnabled</a></span><wbr><span class="parameters">(boolean&nbsp;enabled)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-462">withSupplyCurrentLimitEnabled</a></span><wbr><span class="parameters">(boolean&nbsp;enabled)</span></div>
+<div class="block">Modifies the enabled field for the supply current limit.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>enabled</code> - Whether the supply current limit should be enabled</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -938,14 +1065,14 @@ types:
 <section class="detail" id="withStatorCurrentLimit(double)">
 <h3>withStatorCurrentLimit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-392">withStatorCurrentLimit</a></span><wbr><span class="parameters">(double&nbsp;currentLimitAmps)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-477">withStatorCurrentLimit</a></span><wbr><span class="parameters">(double&nbsp;currentLimitAmps)</span></div>
 <div class="block">Modifies this configuration's stator current limit and enables it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>currentLimitAmps</code> - Amount of current in amperes allowed in the motor (motoring and regen
     current).</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -954,13 +1081,13 @@ types:
 <section class="detail" id="withStatorCurrentLimit(org.wpilib.units.measure.Current)">
 <h3>withStatorCurrentLimit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-402">withStatorCurrentLimit</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Current&nbsp;currentLimit)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-492">withStatorCurrentLimit</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Current&nbsp;currentLimit)</span></div>
 <div class="block">Modifies this configuration's stator current limit and enables it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>currentLimit</code> - Amount of current allowed in the motor (motoring and regen current).</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -969,7 +1096,14 @@ types:
 <section class="detail" id="withStatorCurrentLimitEnabled(boolean)">
 <h3>withStatorCurrentLimitEnabled</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-411">withStatorCurrentLimitEnabled</a></span><wbr><span class="parameters">(boolean&nbsp;enabled)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-502">withStatorCurrentLimitEnabled</a></span><wbr><span class="parameters">(boolean&nbsp;enabled)</span></div>
+<div class="block">Modifies the enabled field for the stator current limit.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>enabled</code> - Whether the stator current limit should be enabled</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -977,19 +1111,19 @@ types:
 <section class="detail" id="withTorqueCurrentLimits(double,double,double)">
 <h3>withTorqueCurrentLimits</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-429">withTorqueCurrentLimits</a></span><wbr><span class="parameters">(double&nbsp;peakForwardTorqueCurrentAmps,
- double&nbsp;peakReverseTorqueCurrentAmps,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-520">withTorqueCurrentLimits</a></span><wbr><span class="parameters">(double&nbsp;maxForwardTorqueCurrentAmps,
+ double&nbsp;maxReverseTorqueCurrentAmps,
  double&nbsp;neutralToleranceAmps)</span></div>
 <div class="block">Modifies this configuration's torque current limits. Limits apply during torque current
 control modes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>peakForwardTorqueCurrentAmps</code> - Maximum forward torque current output in amperes.</dd>
-<dd><code>peakReverseTorqueCurrentAmps</code> - Maximum reverse torque current output in amperes.</dd>
+<dd><code>maxForwardTorqueCurrentAmps</code> - Maximum forward torque current output in amperes.</dd>
+<dd><code>maxReverseTorqueCurrentAmps</code> - Maximum reverse torque current output in amperes.</dd>
 <dd><code>neutralToleranceAmps</code> - Current range in amperes where requested torque current will
     result in zero bridge output.</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method-chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -998,19 +1132,19 @@ control modes.</div>
 <section class="detail" id="withTorqueCurrentLimits(org.wpilib.units.measure.Current,org.wpilib.units.measure.Current,org.wpilib.units.measure.Current)">
 <h3>withTorqueCurrentLimits</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-449">withTorqueCurrentLimits</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Current&nbsp;peakForwardTorqueCurrent,
- org.wpilib.units.measure.Current&nbsp;peakReverseTorqueCurrent,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-543">withTorqueCurrentLimits</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Current&nbsp;maxForward,
+ org.wpilib.units.measure.Current&nbsp;maxReverse,
  org.wpilib.units.measure.Current&nbsp;neutralTolerance)</span></div>
 <div class="block">Modifies this configuration's torque current limits. Limits apply during torque current
 control modes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>peakForwardTorqueCurrent</code> - Maximum forward torque current output.</dd>
-<dd><code>peakReverseTorqueCurrent</code> - Maximum reverse torque current output.</dd>
+<dd><code>maxForward</code> - Maximum forward torque current output.</dd>
+<dd><code>maxReverse</code> - Maximum reverse torque current output.</dd>
 <dd><code>neutralTolerance</code> - Current range where requested torque current will result in zero
     bridge output.</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method-chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -1019,15 +1153,15 @@ control modes.</div>
 <section class="detail" id="withVoltageLimits(double,double)">
 <h3>withVoltageLimits</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-471">withVoltageLimits</a></span><wbr><span class="parameters">(double&nbsp;peakForwardVolts,
- double&nbsp;peakReverseVolts)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-558">withVoltageLimits</a></span><wbr><span class="parameters">(double&nbsp;maxForwardVolts,
+ double&nbsp;maxReverseVolts)</span></div>
 <div class="block">Modifies this configuration's voltage limits. Limits apply during voltage control modes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>peakForwardVolts</code> - Maximum forward voltage output in volts.</dd>
-<dd><code>peakReverseVolts</code> - Maximum reverse voltage output in volts.</dd>
+<dd><code>maxForwardVolts</code> - Maximum forward voltage output in volts.</dd>
+<dd><code>maxReverseVolts</code> - Maximum reverse voltage output in volts.</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -1036,15 +1170,15 @@ control modes.</div>
 <section class="detail" id="withVoltageLimits(org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Voltage)">
 <h3>withVoltageLimits</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-482">withVoltageLimits</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Voltage&nbsp;peakForwardVoltage,
- org.wpilib.units.measure.Voltage&nbsp;peakReverseVoltage)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-574">withVoltageLimits</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Voltage&nbsp;maxForwardVoltage,
+ org.wpilib.units.measure.Voltage&nbsp;maxReverseVoltage)</span></div>
 <div class="block">Modifies this configuration's voltage limits. Limits apply during voltage control modes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>peakForwardVoltage</code> - Maximum forward voltage output.</dd>
-<dd><code>peakReverseVoltage</code> - Maximum reverse voltage output.</dd>
+<dd><code>maxForwardVoltage</code> - Maximum forward voltage output.</dd>
+<dd><code>maxReverseVoltage</code> - Maximum reverse voltage output.</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -1053,7 +1187,7 @@ control modes.</div>
 <section class="detail" id="withSoftLimits(boolean,boolean,double,double)">
 <h3>withSoftLimits</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-505">withSoftLimits</a></span><wbr><span class="parameters">(boolean&nbsp;forwardEnable,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-592">withSoftLimits</a></span><wbr><span class="parameters">(boolean&nbsp;forwardEnable,
  boolean&nbsp;reverseEnable,
  double&nbsp;forwardThresholdRotations,
  double&nbsp;reverseThresholdRotations)</span></div>
@@ -1069,7 +1203,7 @@ control modes.</div>
 <dd><code>reverseThresholdRotations</code> - The threshold angle in rotations for the application of the
     reverse limit.</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method-chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -1078,7 +1212,7 @@ control modes.</div>
 <section class="detail" id="withSoftLimits(boolean,boolean,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle)">
 <h3>withSoftLimits</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-528">withSoftLimits</a></span><wbr><span class="parameters">(boolean&nbsp;forwardEnable,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-618">withSoftLimits</a></span><wbr><span class="parameters">(boolean&nbsp;forwardEnable,
  boolean&nbsp;reverseEnable,
  org.wpilib.units.measure.Angle&nbsp;forwardThreshold,
  org.wpilib.units.measure.Angle&nbsp;reverseThreshold)</span></div>
@@ -1092,7 +1226,7 @@ control modes.</div>
 <dd><code>forwardThreshold</code> - The threshold angle for the application of the forward limit.</dd>
 <dd><code>reverseThreshold</code> - The threshold angle for the application of the reverse limit.</dd>
 <dt>Returns:</dt>
-<dd>Itself for easier method-chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -1101,7 +1235,7 @@ control modes.</div>
 <section class="detail" id="withMotionProfile(double,double)">
 <h3>withMotionProfile</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-553">withMotionProfile</a></span><wbr><span class="parameters">(double&nbsp;maxVelocityRotPerSec,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-640">withMotionProfile</a></span><wbr><span class="parameters">(double&nbsp;maxVelocityRotPerSec,
  double&nbsp;maxAccelerationRotPerSecSquared)</span></div>
 <div class="block">Modifies this configuration's motion magic profile.</div>
 <dl class="notes">
@@ -1111,7 +1245,7 @@ control modes.</div>
 <dd><code>maxAccelerationRotPerSecSquared</code> - Maximum acceleration of the motion profile in
     rotations per second squared.</dd>
 <dt>Returns:</dt>
-<dd>Itself for method-chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -1120,7 +1254,7 @@ control modes.</div>
 <section class="detail" id="withMotionProfile(org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.AngularAcceleration)">
 <h3>withMotionProfile</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-567">withMotionProfile</a></span><wbr><span class="parameters">(org.wpilib.units.measure.AngularVelocity&nbsp;maxVelocity,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-657">withMotionProfile</a></span><wbr><span class="parameters">(org.wpilib.units.measure.AngularVelocity&nbsp;maxVelocity,
  org.wpilib.units.measure.AngularAcceleration&nbsp;maxAcceleration)</span></div>
 <div class="block">Modifies this configuration's motion magic profile.</div>
 <dl class="notes">
@@ -1128,7 +1262,7 @@ control modes.</div>
 <dd><code>maxVelocity</code> - Maximum/cruise velocity of the motion profile.</dd>
 <dd><code>maxAcceleration</code> - Maximum acceleration of the motion profile.</dd>
 <dt>Returns:</dt>
-<dd>Itself for method-chaining.</dd>
+<dd>This instance of the class, for method chaining.</dd>
 </dl>
 </div>
 </section>
@@ -1137,9 +1271,21 @@ control modes.</div>
 <section class="detail" id="withRemoteSensor(int,com.ctre.phoenix6.signals.FeedbackSensorSourceValue,double)">
 <h3>withRemoteSensor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-579">withRemoteSensor</a></span><wbr><span class="parameters">(int&nbsp;ID,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-677">withRemoteSensor</a></span><wbr><span class="parameters">(int&nbsp;ID,
  com.ctre.phoenix6.signals.FeedbackSensorSourceValue&nbsp;source,
  double&nbsp;rotorToSensorRatio)</span></div>
+<div class="block">Modifies this configuration's remote sensor settings.
+
+<p>The feedback sensor source determines which sensor is used to report position and velocity
+for use in the TalonFX motor controller in closed-loop control loops.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>ID</code> - CAN ID of the remote sensor.</dd>
+<dd><code>source</code> - The source of the feedback data used by the TalonFX.</dd>
+<dd><code>rotorToSensorRatio</code> - Ratio of the motor's rotor rotations to remote sensor rotations.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -1147,7 +1293,18 @@ control modes.</div>
 <section class="detail" id="withSensorToMechanismRatio(double)">
 <h3>withSensorToMechanismRatio</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-590">withSensorToMechanismRatio</a></span><wbr><span class="parameters">(double&nbsp;sensorToMechanismRatio)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#line-698">withSensorToMechanismRatio</a></span><wbr><span class="parameters">(double&nbsp;sensorToMechanismRatio)</span></div>
+<div class="block">Modifies this configuration's sensor-to-mechanism ratio, which is the ratio of sensor
+rotations to mechanism rotations.
+
+<p>This is equivalent to the gear ratio of the mechanism in reference to the sensor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>sensorToMechanismRatio</code> - Ratio of sensor rotations to mechanism rotations, or the gear
+    ratio.</dd>
+<dt>Returns:</dt>
+<dd>This instance of the class, for method chaining.</dd>
+</dl>
 </div>
 </section>
 </li>
