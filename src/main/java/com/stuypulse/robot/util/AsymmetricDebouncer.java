@@ -10,12 +10,12 @@ import org.wpilib.system.Timer;
 import org.wpilib.units.measure.Time;
 
 /**
- * An assymetric debouncer for boolean streams that uses independent durations between
- * rising (false -> true) and falling edge (true -> false) transitions. 
- * 
- * Similar to {@link org.wpilib.math.filter.Debouncer} with {@link
- * org.wpilib.math.filter.Debouncer.DebounceType#BOTH}, that allows rising and falling
- * edge transitions to be evaluated against different time thresholds.
+ * An assymetric debouncer for boolean streams that uses independent durations between rising (false
+ * -> true) and falling edge (true -> false) transitions.
+ *
+ * <p>Similar to {@link org.wpilib.math.filter.Debouncer} with {@link
+ * org.wpilib.math.filter.Debouncer.DebounceType#BOTH}, that allows rising and falling edge
+ * transitions to be evaluated against different time thresholds.
  */
 public class AsymmetricDebouncer {
     private double riseTime;
