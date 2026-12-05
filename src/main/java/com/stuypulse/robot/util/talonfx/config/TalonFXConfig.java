@@ -375,7 +375,7 @@ public class TalonFXConfig {
 
     /**
      * Modifies the enabled field for the supply current limit.
-     * 
+     *
      * @param enabled Whether the supply current limit should be enabled
      * @return This instance of the class, for method chaining.
      */
@@ -415,7 +415,7 @@ public class TalonFXConfig {
 
     /**
      * Modifies the enabled field for the stator current limit.
-     * 
+     *
      * @param enabled Whether the stator current limit should be enabled
      * @return This instance of the class, for method chaining.
      */
@@ -431,9 +431,9 @@ public class TalonFXConfig {
      * Modifies this configuration's torque current limits. Limits apply during torque current
      * control modes.
      *
-     * @param maxForward Maximum forward torque current output in amperes.
-     * @param maxReverse Maximum reverse torque current output in amperes.
-     * @param neutralTolerance Current range in amperes where requested torque current will
+     * @param maxForwardTorqueCurrentAmps Maximum forward torque current output in amperes.
+     * @param maxReverseTorqueCurrentAmps Maximum reverse torque current output in amperes.
+     * @param neutralToleranceAmps Current range in amperes where requested torque current will
      *     result in zero bridge output.
      * @return This instance of the class, for method chaining.
      */
@@ -461,13 +461,9 @@ public class TalonFXConfig {
      * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withTorqueCurrentLimits(
-            Current maxForward,
-            Current maxReverse,
-            Current neutralTolerance) {
+            Current maxForward, Current maxReverse, Current neutralTolerance) {
         return this.withTorqueCurrentLimits(
-                maxForward.in(Amps),
-                maxReverse.in(Amps),
-                neutralTolerance.in(Amps));
+                maxForward.in(Amps), maxReverse.in(Amps), neutralTolerance.in(Amps));
     }
 
     // VOLTAGE LIMIT CONFIGS

@@ -5,6 +5,7 @@
 package com.stuypulse.robot.util.talonfx.config;
 
 import static org.wpilib.units.Units.Rotations;
+
 import org.wpilib.units.measure.Angle;
 
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
@@ -40,6 +41,7 @@ public class CANCoderConfig {
 
     /**
      * Modifies this configuration's absolute sensor discontinuity point.
+     *
      * @param discontinuityPointRotations The point in rotations where the sensor wraps around.
      * @return This instance of the class, for method chaining.
      */
@@ -53,7 +55,8 @@ public class CANCoderConfig {
 
     /**
      * Modifies this configuration's absolute sensor discontinuity point.
-     * @param discontinuityPointRotations The point where the sensor wraps around.
+     *
+     * @param discontinuityPoint The point where the sensor wraps around.
      * @return This instance of the class, for method chaining.
      */
     public CANCoderConfig withAbsoluteSensorDiscontinuityPoint(Angle discontinuityPoint) {
@@ -62,7 +65,9 @@ public class CANCoderConfig {
 
     /**
      * Modifies this configuration's magnet offset.
-     * @param magnetOffsetRotations Offset applied to the sensor's magnet, with a max value of 1 and a minimum of -1 rotations.
+     *
+     * @param magnetOffsetRotations Offset applied to the sensor's magnet, with a max value of 1 and
+     *     a minimum of -1 rotations.
      * @return This instance of the class, for method chaining.
      */
     public CANCoderConfig withMagnetOffset(double magnetOffsetRotations) {
@@ -75,7 +80,9 @@ public class CANCoderConfig {
 
     /**
      * Modifies this configuration's magnet offset.
-     * @param magnetOffsetRotations Offset applied to the sensor's magnet, with a max value of 1 and a minimum of -1 rotations.
+     *
+     * @param magnetOffset Offset applied to the sensor's magnet, with a max value of 1 and a
+     *     minimum of -1 rotations.
      * @return This instance of the class, for method chaining.
      */
     public CANCoderConfig withMagnetOffset(Angle magnetOffset) {
