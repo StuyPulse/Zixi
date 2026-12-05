@@ -309,7 +309,7 @@ public class TalonFXConfig {
      * @return Itself for easy method chaining
      */
     public TalonFXConfig withRampRate(Time rampRate) {
-return this.withRampRate(rampRate.in(Seconds)));
+        return this.withRampRate(rampRate.in(Seconds));
     }
 
     // CURRENT LIMIT CONFIGS
@@ -480,7 +480,12 @@ return this.withRampRate(rampRate.in(Seconds)));
      * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withVoltageLimits(double maxForwardVolts, double maxReverseVolts) {
-        return this.withVoltageLimits(Volts.of(maxForwardVolts), Volts.of(maxReverseVolts));
+        voltageConfigs.withPeakForwardVoltage(maxForwardVolts);
+        voltageConfigs.withPeakReverseVoltage(maxReverseVolts);
+
+        configuration.withVoltage(voltageConfigs);
+
+        return this;
     }
 
     /**
@@ -491,12 +496,7 @@ return this.withRampRate(rampRate.in(Seconds)));
      * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withVoltageLimits(Voltage maxForwardVoltage, Voltage maxReverseVoltage) {
-        voltageConfigs.withPeakForwardVoltage(maxForwardVoltage);
-        voltageConfigs.withPeakReverseVoltage(maxReverseVoltage);
-
-        configuration.withVoltage(voltageConfigs);
-
-        return this;
+        return this.withVoltageLimits(maxForwardVoltage.in(Volts), maxReverseVoltage.in(Volts));
     }
 
     // SOFTWARE LIMIT CONFIGS
