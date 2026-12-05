@@ -1,7 +1,7 @@
 {
-  "message": "fix: javadoc errors and broaden vision docs",
-  "hash": "af37c8f3b5a2660d250ddb9bf0efdc8c0bbad980",
-  "commitTimestamp": "2026-12-01T05:19:14-05:00",
-  "triggerTimestamp": "2026-12-01T10:19:26.966Z",
+  "message": "Unit Revisions (#54)\n\n* refactor: redefine WPILib unit based methods around deferring to raw double overrides\n\n* feat: add WPILIB unit based methods to CANCoderConfig\n\ndocs: remove the word easier\n\ndocs: change return tag for continuity\n\nUpdate src/main/java/com/stuypulse/robot/util/talonfx/config/TalonFXConfig.java\n\nCo-authored-by: Faizaan Jamil <125227430+Faizaan-J@users.noreply.github.com>\n\n* docs: change return tag for continuity\n\n* fix: stray semicolon and forgot to convert withVoltageLimits\n\n* fix: mismatching param javadocs\n\n* docs(config): document all previously undocumented methods\n\n---------\n\nCo-authored-by: Faizaan Jamil <125227430+Faizaan-J@users.noreply.github.com>",
+  "hash": "32d453d58471f9192ad507bae87bc44c4ad4191f",
+  "commitTimestamp": "2026-12-05T14:06:45-05:00",
+  "triggerTimestamp": "2026-12-05T19:06:48.754Z",
   "manuallyTriggered": false
 }
