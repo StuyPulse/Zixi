@@ -18,6 +18,11 @@ public class CANCoderConfig {
     private final CANcoderConfiguration configuration = new CANcoderConfiguration();
     private final MagnetSensorConfigs magnetSensorConfigs = new MagnetSensorConfigs();
 
+    /**
+     * Applies this configuration to the specified CANcoder.
+     *
+     * @param encoder The CANcoder encoder to configure.
+     */
     public void configure(CANcoder encoder) {
         CANcoderConfiguration defaultConfig = new CANcoderConfiguration();
         encoder.getConfigurator().apply(defaultConfig);
@@ -25,12 +30,26 @@ public class CANCoderConfig {
         encoder.getConfigurator().apply(configuration);
     }
 
+    /**
+     * Returns this configuration.
+     *
+     * @return The CANcoder configuration.
+     */
     public CANcoderConfiguration getConfiguration() {
         return this.configuration;
     }
 
     // MAGNET SENSOR CONFIGS
 
+    /**
+     * Modifies this configuration's sensor direction.
+     *
+     * <p>The direction of the sensor to determine positive rotation, as seen facing the LED side of
+     * the CANcoder.
+     *
+     * @param sensorDirection The direction to modify the sensor's rotation.
+     * @return This instance of the class, for method chaining.
+     */
     public CANCoderConfig withSensorDirection(SensorDirectionValue sensorDirection) {
         magnetSensorConfigs.withSensorDirection(sensorDirection);
 

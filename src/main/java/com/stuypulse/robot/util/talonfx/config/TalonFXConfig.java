@@ -38,6 +38,11 @@ public class TalonFXConfig {
     private final double[] lastKV = new double[3];
     private final double[] lastKA = new double[3];
 
+    /**
+     * Applies this configuration to the specified TalonFX motor controller.
+     *
+     * @param motor The TalonFX motor controller to configure.
+     */
     public void configure(TalonFX motor) {
         TalonFXConfiguration defaultConfig = new TalonFXConfiguration();
         motor.getConfigurator().apply(defaultConfig);
@@ -45,10 +50,28 @@ public class TalonFXConfig {
         motor.getConfigurator().apply(configuration);
     }
 
+    /**
+     * Returns this configuration.
+     *
+     * @return The TalonFX configuration.
+     */
     public TalonFXConfiguration getConfiguration() {
         return this.configuration;
     }
 
+    /**
+     * Updates PID and feedforward gains for the specified slot if any values have changed since the
+     * last update.
+     *
+     * @param motor The TalonFX to update.
+     * @param slot The slot to apply the gains to.
+     * @param kP Proportional gain
+     * @param kI Integral gain
+     * @param kD Derivative gain
+     * @param kS Static feedforward gain
+     * @param kV Velocity feedforward gain
+     * @param kA Acceleration feedforward gain
+     */
     public void updateGainsConfig(
             TalonFX motor,
             int slot,
@@ -97,6 +120,15 @@ public class TalonFXConfig {
 
     // SLOT CONFIGS
 
+    /**
+     * Modifies this configuration's PID constants for the specified slot.
+     *
+     * @param kP Proportional gain
+     * @param kI Derivative gain
+     * @param kD Derivative gain
+     * @param slot The slot to apply the gains to.
+     * @return This instance of the class, for method chaining.
+     */
     public TalonFXConfig withPIDConstants(double kP, double kI, double kD, int slot) {
         switch (slot) {
             case 0:
@@ -115,10 +147,30 @@ public class TalonFXConfig {
         return this;
     }
 
+    /**
+     * Modifies this configuration's feedforward gains for the specified slot.
+     *
+     * @param kS Static feedforward gain
+     * @param kV Velocity feedforward gain
+     * @param kA Acceleration feedforward gain
+     * @param slot The slot to apply the gains to.
+     * @return This instance of the class, for method chaining.
+     */
     public TalonFXConfig withFFConstants(double kS, double kV, double kA, int slot) {
         return withFFConstants(kS, kV, kA, 0.0, slot);
     }
 
+    /**
+     * Modifies this configuration's feedforward constants for the specified slot, including the
+     * gravity feedforward gain.
+     *
+     * @param kS Static feedforward gain
+     * @param kV Velocity feedforward gain
+     * @param kA Acceleration feedforward gain
+     * @param kG Gravity feedforward gain
+     * @param slot The slot to apply the gains to.
+     * @return This instance of the class, for method chaining.
+     */
     public TalonFXConfig withFFConstants(double kS, double kV, double kA, double kG, int slot) {
         switch (slot) {
             case 0 -> {
@@ -137,6 +189,16 @@ public class TalonFXConfig {
         return this;
     }
 
+    /**
+     * Modifies this configuration's static feedforward sign for the specified slot, which
+     * determines how the sign of the static feedforward gain (kS) is calculated during position
+     * closed-loop control.
+     *
+     * @param staticFeedforwardSign The method used to determine the sign of the static feedforward
+     *     gain (kS).
+     * @param slot Slot to apply the static feedforward sign to.
+     * @return This instance of the class, for method chaining.
+     */
     public TalonFXConfig withStaticFeedforwardSign(
             StaticFeedforwardSignValue staticFeedforwardSign, int slot) {
         switch (slot) {
@@ -157,6 +219,12 @@ public class TalonFXConfig {
         return this;
     }
 
+    /**
+     * Modifies this configuration's gravity type for all three slots.
+     *
+     * @param gravityType The type of gravity feedforward to apply.
+     * @return This instance of the class, for method chaining.
+     */
     public TalonFXConfig withGravityType(GravityTypeValue gravityType) {
         slot0Configs.withGravityType(gravityType);
         slot1Configs.withGravityType(gravityType);
@@ -220,6 +288,12 @@ public class TalonFXConfig {
 
     // MOTOR OUTPUT CONFIGS
 
+    /**
+     * Modifies this configuration's motor inversion.
+     *
+     * @param invertedValue The rotational direction considered positive motor output.
+     * @return This instance of the class, for method chaining.
+     */
     public TalonFXConfig withInvertedValue(InvertedValue invertedValue) {
         motorOutputConfigs.withInverted(invertedValue);
 
@@ -228,6 +302,12 @@ public class TalonFXConfig {
         return this;
     }
 
+    /**
+     * Modifies this configuration's neutral mode.
+     *
+     * @param neutralMode The behavior of the motor when no control requests are applied.
+     * @return This instance of the class, for method chaining.
+     */
     public TalonFXConfig withNeutralMode(NeutralModeValue neutralMode) {
         motorOutputConfigs.withNeutralMode(neutralMode);
 
@@ -583,6 +663,17 @@ public class TalonFXConfig {
 
     // FEEDBACK CONFIGS
 
+    /**
+     * Modifies this configuration's remote sensor settings.
+     *
+     * <p>The feedback sensor source determines which sensor is used to report position and velocity
+     * for use in the TalonFX motor controller in closed-loop control loops.
+     *
+     * @param ID CAN ID of the remote sensor.
+     * @param source The source of the feedback data used by the TalonFX.
+     * @param rotorToSensorRatio Ratio of the motor's rotor rotations to remote sensor rotations.
+     * @return This instance of the class, for method chaining.
+     */
     public TalonFXConfig withRemoteSensor(
             int ID, FeedbackSensorSourceValue source, double rotorToSensorRatio) {
         feedbackConfigs.withFeedbackRemoteSensorID(ID);
@@ -594,6 +685,16 @@ public class TalonFXConfig {
         return this;
     }
 
+    /**
+     * Modifies this configuration's sensor-to-mechanism ratio, which is the ratio of sensor
+     * rotations to mechanism rotations.
+     *
+     * <p>This is equivalent to the gear ratio of the mechanism in reference to the sensor.
+     *
+     * @param sensorToMechanismRatio Ratio of sensor rotations to mechanism rotations, or the gear
+     *     ratio.
+     * @return This instance of the class, for method chaining.
+     */
     public TalonFXConfig withSensorToMechanismRatio(double sensorToMechanismRatio) {
         feedbackConfigs.withSensorToMechanismRatio(sensorToMechanismRatio);
 
