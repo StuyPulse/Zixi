@@ -392,7 +392,7 @@ return this.withRampRate(rampRate.in(Seconds)));
      *
      * @param currentLimitAmps Amount of current in amperes allowed in the motor (motoring and regen
      *     current).
-     * @return Itself for method chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withStatorCurrentLimit(double currentLimitAmps) {
         currentLimitsConfigs.withStatorCurrentLimit(currentLimitAmps);
@@ -407,7 +407,7 @@ return this.withRampRate(rampRate.in(Seconds)));
      * Modifies this configuration's stator current limit and enables it.
      *
      * @param currentLimit Amount of current allowed in the motor (motoring and regen current).
-     * @return Itself for method chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withStatorCurrentLimit(Current currentLimit) {
         return this.withStatorCurrentLimit(currentLimit.in(Amps));
@@ -477,7 +477,7 @@ return this.withRampRate(rampRate.in(Seconds)));
      *
      * @param maxForwardVolts Maximum forward voltage output in volts.
      * @param maxReverseVolts Maximum reverse voltage output in volts.
-     * @return Itself for method chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withVoltageLimits(double maxForwardVolts, double maxReverseVolts) {
         return this.withVoltageLimits(Volts.of(maxForwardVolts), Volts.of(maxReverseVolts));
@@ -488,7 +488,7 @@ return this.withRampRate(rampRate.in(Seconds)));
      *
      * @param maxForwardVoltage Maximum forward voltage output.
      * @param maxReverseVoltage Maximum reverse voltage output.
-     * @return Itself for method chaining.
+     * @return This instance of the class, for method chaining.
      */
     public TalonFXConfig withVoltageLimits(Voltage maxForwardVoltage, Voltage maxReverseVoltage) {
         voltageConfigs.withPeakForwardVoltage(maxForwardVoltage);
