@@ -6,12 +6,7 @@ package com.stuypulse.robot.constants;
 
 /**
  * This file contains the different hardware ports of hardware not belonging to a particular
- * subsystem.
+ * subsystem. This typically includes the Systemcore's CAN ports.
  */
 public interface GlobalPorts {
-    public interface Gamepad {
-        int DRIVER = 0;
-        int OPERATOR = 1;
-        int DEBUGGER = 2;
-    }
 }
