@@ -12,7 +12,7 @@
 <script type="text/javascript" src="script-files/script.js"></script>
 <script type="text/javascript" src="script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1796580225526" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1796663568662" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
 <body class="index-page">
 <script type="text/javascript">const pathtoroot = "./";
 loadScripts(document, 'script');</script>
@@ -133,6 +133,19 @@ axis.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html#aprilTagWhitelist" class="member-name-link">aprilTagWhitelist</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOOutputs</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" class="type-name-link" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a> - Class in <a href="com/stuypulse/robot/util/package-summary.html">com.stuypulse.robot.util</a></dt>
+<dd>
+<div class="block">An assymetric debouncer for boolean streams that uses independent durations between rising (false
+-&gt; true) and falling edge (true -&gt; false) transitions.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#%3Cinit%3E(double,double)" class="member-name-link">AsymmetricDebouncer(double, double)</a> - Constructor for class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>
+<div class="block">Instantiates a DualDebouncer.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#%3Cinit%3E(org.wpilib.units.measure.Time,org.wpilib.units.measure.Time)" class="member-name-link">AsymmetricDebouncer(Time, Time)</a> - Constructor for class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>
+<div class="block">Instantiates a DualDebouncer.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#auto" class="member-name-link">auto</a> - Variable in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#auton" class="member-name-link">auton</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
@@ -184,6 +197,8 @@ axis.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html#BackRight" class="member-name-link">BackRight</a> - Static variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html" title="class in com.stuypulse.robot.subsystems.swerve">TunerConstants</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#baseline" class="member-name-link">baseline</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html#BLINE" class="member-name-link">BLINE</a> - Enum constant in enum class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html" title="enum class in com.stuypulse.robot.util.auton">AutonUtil.AutonType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html" class="type-name-link" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a> - Class in <a href="com/stuypulse/robot/commands/auton/package-summary.html">com.stuypulse.robot.commands.auton</a></dt>
@@ -229,6 +244,10 @@ axis.</div>
 </dl>
 <h2 class="title" id="I:C">C</h2>
 <dl class="index">
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#calculate(boolean)" class="member-name-link">calculate(boolean)</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>
+<div class="block">Applies the debouncer to the input stream.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html#camera" class="member-name-link">camera</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOLimelight</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html#camera" class="member-name-link">camera</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOPhoton</a></dt>
@@ -569,6 +588,8 @@ routines and subsystem exposed state commands.</div>
 </dl>
 <h2 class="title" id="I:F">F</h2>
 <dl class="index">
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#fallTime" class="member-name-link">fallTime</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#feedbackConfigs" class="member-name-link">feedbackConfigs</a> - Variable in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html#feedforwardCharacterization(com.stuypulse.robot.subsystems.swerve.Swerve)" class="member-name-link">feedforwardCharacterization(Swerve)</a> - Static method in interface com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html" title="interface in com.stuypulse.robot.commands.subsystems">DriveCommands</a></dt>
@@ -669,6 +690,10 @@ the value based on the provided default value.</div>
 <dd>
 <div class="block">Gets the file extension used by this autonomous format, without a leading dot.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#getFallingTime()" class="member-name-link">getFallingTime()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>
+<div class="block">Gets the time, in seconds, of the falling edge duration.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Module.html#getFFCharacterizationVelocity()" class="member-name-link">getFFCharacterizationVelocity()</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Module.html" title="class in com.stuypulse.robot.subsystems.swerve">Module</a></dt>
 <dd>
 <div class="block">Returns the module velocity in rotations/sec (Phoenix native units).</div>
@@ -748,6 +773,10 @@ the value based on the provided default value.</div>
 <dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#getRightX()" class="member-name-link">getRightX()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
 <dd>
 <div class="block">Read the raw joystick axis value for the right X axis and store it in <a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#processedAngularVelocity"><code>DriveTurnInputProcessor.processedAngularVelocity</code></a></div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#getRisingTime()" class="member-name-link">getRisingTime()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>
+<div class="block">Gets the time, in seconds, of the rising edge duration.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#getRobotToCamera()" class="member-name-link">getRobotToCamera()</a> - Method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
 <dd>&nbsp;</dd>
@@ -1431,6 +1460,8 @@ the value.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/sysid/SwerveSteerSysId.html#rest()" class="member-name-link">rest()</a> - Method in class com.stuypulse.robot.opmodes.sysid.<a href="com/stuypulse/robot/opmodes/sysid/SwerveSteerSysId.html" title="class in com.stuypulse.robot.opmodes.sysid">SwerveSteerSysId</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#riseTime" class="member-name-link">riseTime</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#robot" class="member-name-link">robot</a> - Variable in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/DefaultUtility.html#robot" class="member-name-link">robot</a> - Variable in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/DefaultUtility.html" title="class in com.stuypulse.robot.opmodes">DefaultUtility</a></dt>
@@ -1488,6 +1519,14 @@ the value.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#setAuto(com.stuypulse.robot.commands.auton.Auton)" class="member-name-link">setAuto(Auton)</a> - Method in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#setDebounceTime(double,double)" class="member-name-link">setDebounceTime(double, double)</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>
+<div class="block">Sets new durations, in seconds, of the debouncer.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#setDebounceTime(org.wpilib.units.measure.Time,org.wpilib.units.measure.Time)" class="member-name-link">setDebounceTime(Time, Time)</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>
+<div class="block">Sets new durations of the debouncer.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.html#setDriveOpenLoop(double)" class="member-name-link">setDriveOpenLoop(double)</a> - Method in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">ModuleIO</a></dt>
 <dd>
 <div class="block">Run the drive motor at the specified open loop value.</div>
@@ -1709,6 +1748,8 @@ as a robot visualizer or 3D simulator.</div>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html#temperature" class="member-name-link">temperature</a> - Variable in class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html" title="class in com.stuypulse.robot.util.talonfx.logged">LoggedTalonFX</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#temperature" class="member-name-link">temperature</a> - Variable in class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html" title="class in com.stuypulse.robot.util.talonfx.logged">TalonFXInputs</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#timer" class="member-name-link">timer</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html#timestamp" class="member-name-link">timestamp</a> - Variable in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.PoseObservation</a></dt>
 <dd>
