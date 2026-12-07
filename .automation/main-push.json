@@ -1,7 +1,7 @@
 {
-  "message": "chore: specify purpose of GlobalPorts -> remove dead Gamepad interface",
-  "hash": "b131ebfc41ac10263dc00fc116b169ddbc53e602",
-  "commitTimestamp": "2026-12-06T13:02:05-05:00",
-  "triggerTimestamp": "2026-12-06T18:02:08.354Z",
+  "message": "feat: asymmetrical debouncer (#53)\n\n* feat: dual debouncer\n\n* docs: document dual debouncer\n\n* feat(DualDebouncer): add time setters and getters for parity with WPILib Debouncer\n\n* refactor: rename DualDebouncer to AsymmetricDebouncer\n\n* style: spotless\n\n---------\n\nCo-authored-by: Faizaan J <125227430+Faizaan-J@users.noreply.github.com>",
+  "hash": "57dafd5a80802eee95bd632eb84afe78d1614b78",
+  "commitTimestamp": "2026-12-07T12:11:15-05:00",
+  "triggerTimestamp": "2026-12-07T17:11:18.214Z",
   "manuallyTriggered": false
 }
