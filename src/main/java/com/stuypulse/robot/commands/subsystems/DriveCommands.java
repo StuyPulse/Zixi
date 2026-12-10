@@ -31,7 +31,9 @@ import java.util.LinkedList;
 import java.util.List;
 import org.littletonrobotics.junction.Logger;
 
-public interface DriveCommands {
+public class DriveCommands {
+    private DriveCommands() {}
+
     public static Command resetPose(Swerve swerve, Pose2d pose) {
         return Command.noRequirements(
                         coroutine -> {
@@ -267,7 +269,7 @@ public interface DriveCommands {
                 .named("Wheel Radius Char");
     }
 
-    class WheelRadiusCharacterizationState {
+    static class WheelRadiusCharacterizationState {
         double[] positions = new double[4];
         Rotation2d lastAngle = new Rotation2d();
         double gyroDelta = 0.0;
