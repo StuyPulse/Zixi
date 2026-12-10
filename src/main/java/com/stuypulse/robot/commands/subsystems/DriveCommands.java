@@ -269,7 +269,7 @@ public class DriveCommands {
                 .named("Wheel Radius Char");
     }
 
-    class WheelRadiusCharacterizationState {
+    static class WheelRadiusCharacterizationState {
         double[] positions = new double[4];
         Rotation2d lastAngle = new Rotation2d();
         double gyroDelta = 0.0;
