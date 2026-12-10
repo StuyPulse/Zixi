@@ -31,7 +31,9 @@ import java.util.LinkedList;
 import java.util.List;
 import org.littletonrobotics.junction.Logger;
 
-public interface DriveCommands {
+public class DriveCommands {
+    private DriveCommands() {}
+
     public static Command resetPose(Swerve swerve, Pose2d pose) {
         return Command.noRequirements(
                         coroutine -> {
