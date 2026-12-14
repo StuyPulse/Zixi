@@ -1,7 +1,7 @@
 {
-  "message": "feat: assert absolute path for wpilogs (#56)",
-  "hash": "a0291274f7bf1b911cc7b0c03926423e54190656",
-  "commitTimestamp": "2026-12-13T22:03:09-05:00",
-  "triggerTimestamp": "2026-12-14T03:03:12.467Z",
+  "message": "fix: make log path use default",
+  "hash": "67e722550534b4dd024b700ae634e71d1cddf15c",
+  "commitTimestamp": "2026-12-13T23:55:29-05:00",
+  "triggerTimestamp": "2026-12-14T04:55:32.391Z",
   "manuallyTriggered": false
 }
