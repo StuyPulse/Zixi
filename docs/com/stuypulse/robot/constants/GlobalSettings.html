@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../betterjdocs.css"><link rel="icon" href="../../../../favicon.svg?t=1796663568645" type="image/x-icon"><script defer type="module" src="../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../shared/svgs.js"></script><script defer type="module" src="../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../shared/theme.js"></script><script defer type="module" src="../../../../shared/utils.js"></script><script defer type="module" src="../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../betterjdocs.css"><link rel="icon" href="../../../../favicon.svg?t=1797217481913" type="image/x-icon"><script defer type="module" src="../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../shared/svgs.js"></script><script defer type="module" src="../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../shared/theme.js"></script><script defer type="module" src="../../../../shared/utils.js"></script><script defer type="module" src="../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../";
 loadScripts(document, 'script');</script>
@@ -60,6 +60,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#DT" tabindex="0">DT</a></li>
 <li><a href="#SIM_MODE" tabindex="0">SIM_MODE</a></li>
 <li><a href="#CURRENT_MODE" tabindex="0">CURRENT_MODE</a></li>
+<li><a href="#LOG_PATH" tabindex="0">LOG_PATH</a></li>
 </ol>
 </li>
 </ol>
@@ -114,9 +115,14 @@ functionality from external dashboards.</div>
 <div class="col-first odd-row-color"><code>static final org.wpilib.units.measure.Time</code></div>
 <div class="col-second odd-row-color"><code><a href="#DT" class="member-name-link">DT</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static final <a href="GlobalSettings.RobotMode.html" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a></code></div>
-<div class="col-second even-row-color"><code><a href="#SIM_MODE" class="member-name-link">SIM_MODE</a></code></div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#LOG_PATH" class="member-name-link">LOG_PATH</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">File path for WPILOGs on a real robot.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="GlobalSettings.RobotMode.html" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#SIM_MODE" class="member-name-link">SIM_MODE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">What mode the robot is in when running a simulation.</div>
 </div>
 </div>
@@ -153,6 +159,24 @@ functionality from external dashboards.</div>
 <h3>CURRENT_MODE</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="GlobalSettings.RobotMode.html" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/GlobalSettings.html#line-32">CURRENT_MODE</a></span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="LOG_PATH">
+<h3>LOG_PATH</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/GlobalSettings.html#line-49">LOG_PATH</a></span></div>
+<div class="block">File path for WPILOGs on a real robot. If empty, will use AdvantageKit's default log path for
+WPILOGs.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../constant-values.html#com.stuypulse.robot.constants.GlobalSettings.LOG_PATH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
 </div>
 </section>
 </li>
