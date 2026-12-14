@@ -182,10 +182,18 @@ public class Robot extends LoggedOpModeRobot {
                 });
 
         // Log setup
+        if (!GlobalSettings.LOG_PATH.isBlank()) {
+            // done without checking mode so that bad paths are caught before deploy
+            assert GlobalSettings.LOG_PATH.startsWith("/")
+                    : "Logs must be written to an absolute path: " + GlobalSettings.LOG_PATH;
+        }
         switch (GlobalSettings.CURRENT_MODE) {
             case REAL -> {
-                // Running on a real robot, log to a USB stick ("/U/logs")
-                Logger.addDataReceiver(new WPILOGWriter());
+                // Running on a real robot, log to a USB stick ("/U/logs") if LOG_PATH is null
+                Logger.addDataReceiver(
+                        GlobalSettings.LOG_PATH.isBlank()
+                                ? new WPILOGWriter()
+                                : new WPILOGWriter(GlobalSettings.LOG_PATH));
                 Logger.addDataReceiver(new NT4Publisher());
             }
 
