@@ -1,7 +1,7 @@
 {
-  "message": "feat: asymmetrical debouncer (#53)\n\n* feat: dual debouncer\n\n* docs: document dual debouncer\n\n* feat(DualDebouncer): add time setters and getters for parity with WPILib Debouncer\n\n* refactor: rename DualDebouncer to AsymmetricDebouncer\n\n* style: spotless\n\n---------\n\nCo-authored-by: Faizaan J <125227430+Faizaan-J@users.noreply.github.com>",
-  "hash": "57dafd5a80802eee95bd632eb84afe78d1614b78",
-  "commitTimestamp": "2026-12-07T12:11:15-05:00",
-  "triggerTimestamp": "2026-12-07T17:11:18.214Z",
+  "message": "feat: assert absolute path for wpilogs (#56)",
+  "hash": "a0291274f7bf1b911cc7b0c03926423e54190656",
+  "commitTimestamp": "2026-12-13T22:03:09-05:00",
+  "triggerTimestamp": "2026-12-14T03:03:12.467Z",
   "manuallyTriggered": false
 }
