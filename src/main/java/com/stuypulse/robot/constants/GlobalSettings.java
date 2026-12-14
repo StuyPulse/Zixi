@@ -46,5 +46,5 @@ public interface GlobalSettings {
      * File path for WPILOGs on a real robot. If empty, will use AdvantageKit's default log path for
      * WPILOGs.
      */
-    String LOG_PATH = "/";
+    String LOG_PATH = "";
 }
