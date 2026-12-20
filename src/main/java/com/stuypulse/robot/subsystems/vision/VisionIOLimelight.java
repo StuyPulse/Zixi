@@ -34,21 +34,13 @@ public class VisionIOLimelight implements VisionIO {
 
         megaTagMode = MegaTagMode.MEGATAG_1;
 
-        camera.setCameraPose_RobotSpaceOverride(
-                new Pose3d(robotToCamera.getTranslation(), robotToCamera.getRotation()), false);
+        camera.setCameraPoseRobotSpaceOverride(
+                new Pose3d(robotToCamera.getTranslation(), robotToCamera.getRotation()));
     }
 
     @Override
     public void updateInputs(VisionIOInputs inputs) {
         inputs.connected = camera.isConnected();
-
-        inputs.currentPipeline = camera.getCurrentPipelineIndex();
-
-        // Update target observation
-        inputs.latestTargetObservation =
-                new TargetObservation(
-                        Rotation2d.fromDegrees(camera.getTXDegrees()),
-                        Rotation2d.fromDegrees(camera.getTYDegrees()));
 
         // Read new pose observations from NetworkTables
         Set<Integer> tagIds = new HashSet<>();
@@ -88,6 +80,17 @@ public class VisionIOLimelight implements VisionIO {
                             megaTagMode == MegaTagMode.MEGATAG_1
                                     ? PoseObservationType.MEGATAG_1
                                     : PoseObservationType.MEGATAG_2));
+
+            // queue is oldest first, so these end up holding the newest stuff
+
+            // Update target observation
+            inputs.latestTargetObservation =
+                    new TargetObservation(
+                            Rotation2d.fromDegrees(rawSample.txDegrees),
+                            Rotation2d.fromDegrees(rawSample.tyDegrees));
+
+            inputs.currentPipeline =
+                    (int) rawSample.pipelineIndex; // why is it stored as a double what
         }
 
         // Save pose observations to inputs object
@@ -110,7 +113,7 @@ public class VisionIOLimelight implements VisionIO {
 
         this.megaTagMode = outputs.megaTagMode;
 
-        camera.setFiducialIDFiltersOverride(outputs.aprilTagWhitelist);
+        camera.setFiducialIdFiltersOverride(outputs.aprilTagWhitelist);
         camera.setIMUMode(outputs.imuMode);
     }
 }
