@@ -1,12 +1,12 @@
 import org.wpilib.deployutils.deploy.artifact.FileTreeArtifact
-import org.wpilib.gradlerio.deploy.systemcore.SystemCore
+import org.wpilib.gradlerio.deploy.systemcore.Systemcore
 import org.wpilib.gradlerio.deploy.systemcore.WPILibJavaArtifact
 import org.wpilib.toolchain.NativePlatforms
 
 plugins {
     id("java")
     id("application")
-    id("org.wpilib.GradleRIO").version("2027.0.0-alpha-8")
+    id("org.wpilib.GradleRIO").version("2027.1-1.0-beta")
     id("com.peterabeles.gversion").version("1.10")
     id("com.diffplug.spotless").version("8.9.0")
 }
@@ -23,7 +23,7 @@ java {
 /*
  * Deploy
  */
-deploy.targets.register<SystemCore>("systemcore") {
+deploy.targets.register<Systemcore>("systemcore") {
     team = wpilib.getTeamNumber()
     useDefaultSystemcoreHostName()
     debug = wpilib.getDebugOrDefault(false)
@@ -123,7 +123,7 @@ spotless {
                 .matching(Action<PatternFilterable> { include("**/*.java") })
                 .filter(Spec<File> { file -> isFullyCommented(file) })
         )
-        
+
         // Update this license header to match the robot project
         licenseHeader("""/************************ PROJECT ZIXI ************************/
 /* Copyright (c) 2026 StuyPulse Robotics. All rights reserved.*/
@@ -132,18 +132,18 @@ spotless {
 """).updateYearWithLatest(false)
 
         googleJavaFormat().aosp()
-        
+
         trimTrailingWhitespace()
         endWithNewline()
 
         importOrder(
-            "com.stuypulse.constants", 
-            "com.stuypulse.subsystems", 
-            "com.stuypulse.commands", 
-            "com.stuypulse.commands.auton", 
-            "com.stuypulse.util", 
-            "com.stuypulse", 
-            "org.wpilib", 
+            "com.stuypulse.constants",
+            "com.stuypulse.subsystems",
+            "com.stuypulse.commands",
+            "com.stuypulse.commands.auton",
+            "com.stuypulse.util",
+            "com.stuypulse",
+            "org.wpilib",
             "com.ctre",
             "com.revrobotics"
         )

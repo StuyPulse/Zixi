@@ -5,7 +5,6 @@
 package com.stuypulse.robot.util.talonfx.logged;
 
 import org.wpilib.units.Measure;
-import org.wpilib.util.Color;
 import org.wpilib.util.WPISerializable;
 import org.wpilib.util.struct.StructSerializable;
 
@@ -45,7 +44,6 @@ public final class LogTableUtil {
             case Object _ when value.getClass().isArray() -> putArray(table, key, value);
             case Measure<?> measure -> table.putMeasure(key, measure);
             case WPISerializable serializable -> table.put(key, serializable);
-            case Color color -> table.put(key, color);
             case Boolean b -> table.put(key, b);
             case Double d -> table.put(key, d);
             case Integer i -> table.put(key, i);
@@ -108,7 +106,6 @@ public final class LogTableUtil {
                             getArray(table, key, defaultValue);
                     case Measure<?> measure -> table.getMeasure(key, measure);
                     case WPISerializable serializable -> table.get(key, serializable);
-                    case Color color -> table.get(key, color);
                     case Boolean b -> Boolean.valueOf(table.get(key, b));
                     case Double d -> Double.valueOf(table.get(key, d));
                     case Integer i -> Integer.valueOf(table.get(key, i));
@@ -187,7 +184,6 @@ public final class LogTableUtil {
         return switch (value) {
             case Measure<?> _ -> true;
             case WPISerializable _ -> true;
-            case Color _ -> true;
             case Boolean _ -> true;
             case Double _ -> true;
             case Integer _ -> true;
