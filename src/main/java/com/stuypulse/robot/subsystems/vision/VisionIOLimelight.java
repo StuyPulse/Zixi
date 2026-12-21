@@ -12,8 +12,9 @@ import com.limelightvision.FiducialTarget;
 import com.limelightvision.Limelight;
 import com.limelightvision.LimelightResults;
 import com.limelightvision.PoseEstimateType;
+
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
@@ -52,7 +53,7 @@ public class VisionIOLimelight implements VisionIO {
 
         // Read new pose observations from NetworkTables
         Set<Integer> tagIds = new HashSet<>();
-        List<PoseObservation> poseObservations = new LinkedList<>();
+        List<PoseObservation> poseObservations = new ArrayList<>();
 
         for (LimelightResults rawSample : camera.readResultsQueue()) {
             if (!rawSample.valid) { // ignore invalid results obv

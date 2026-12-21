@@ -28,9 +28,10 @@ import org.wpilib.util.Alert;
 
 import com.limelightvision.IMUMode;
 import com.limelightvision.Limelight;
+
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.Iterator;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
@@ -126,10 +127,10 @@ public class Vision extends PeriodicSubsystem {
         }
 
         // Initialize logging values
-        List<Pose3d> allTagPoses = new LinkedList<>();
-        List<Pose3d> allRobotPoses = new LinkedList<>();
-        List<Pose3d> allRobotPosesAccepted = new LinkedList<>();
-        List<Pose3d> allRobotPosesRejected = new LinkedList<>();
+        List<Pose3d> allTagPoses = new ArrayList<>();
+        List<Pose3d> allRobotPoses = new ArrayList<>();
+        List<Pose3d> allRobotPosesAccepted = new ArrayList<>();
+        List<Pose3d> allRobotPosesRejected = new ArrayList<>();
 
         // Loop over cameras
         for (Entry<Camera, VisionIO> entry : io.entrySet()) {
@@ -140,10 +141,10 @@ public class Vision extends PeriodicSubsystem {
             disconnectedAlerts.get(currentCamera).set(!currentInputs.connected);
 
             // Initialize logging values
-            List<Pose3d> tagPoses = new LinkedList<>();
-            List<Pose3d> robotPoses = new LinkedList<>();
-            List<Pose3d> robotPosesAccepted = new LinkedList<>();
-            List<Pose3d> robotPosesRejected = new LinkedList<>();
+            List<Pose3d> tagPoses = new ArrayList<>();
+            List<Pose3d> robotPoses = new ArrayList<>();
+            List<Pose3d> robotPosesAccepted = new ArrayList<>();
+            List<Pose3d> robotPosesRejected = new ArrayList<>();
 
             // Add tag poses
             for (int tagId : currentInputs.tagIds) {
@@ -286,7 +287,7 @@ public class Vision extends PeriodicSubsystem {
         return run(coroutine -> {
                     this.disable();
                 })
-                .named("Vision Set Enabled");
+                .named("Vision Set Disabled");
     }
 
     public Command setAprilTagWhitelist(int[] whitelist) {
