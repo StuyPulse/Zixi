@@ -1,7 +1,7 @@
 {
-  "message": "fix: make log path use default",
-  "hash": "67e722550534b4dd024b700ae634e71d1cddf15c",
-  "commitTimestamp": "2026-12-13T23:55:29-05:00",
-  "triggerTimestamp": "2026-12-14T04:55:32.391Z",
+  "message": "perf: convert all LinkedLists to ArrayLists (#60)",
+  "hash": "acfaaf7b7bd6f5ce396ce35697aa6d4aeaab3e62",
+  "commitTimestamp": "2026-12-20T22:08:17-05:00",
+  "triggerTimestamp": "2026-12-21T03:08:20.336Z",
   "manuallyTriggered": false
 }
