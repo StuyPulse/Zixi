@@ -287,7 +287,7 @@ public class Vision extends PeriodicSubsystem {
         return run(coroutine -> {
                     this.disable();
                 })
-                .named("Vision Set Enabled");
+                .named("Vision Set Disabled");
     }
 
     public Command setAprilTagWhitelist(int[] whitelist) {
