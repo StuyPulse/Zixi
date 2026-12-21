@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.commands.subsystems, interface: DriveCommands, class: WheelRadiusCharacterizationState">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1797224224474" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1797822581564" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -40,7 +40,7 @@
 <span class="source-line-no">027</span><span id="line-27">import org.wpilib.system.Timer;</span>
 <span class="source-line-no">028</span><span id="line-28">import org.wpilib.units.measure.AngularVelocity;</span>
 <span class="source-line-no">029</span><span id="line-29"></span>
-<span class="source-line-no">030</span><span id="line-30">import java.util.LinkedList;</span>
+<span class="source-line-no">030</span><span id="line-30">import java.util.ArrayList;</span>
 <span class="source-line-no">031</span><span id="line-31">import java.util.List;</span>
 <span class="source-line-no">032</span><span id="line-32">import org.littletonrobotics.junction.Logger;</span>
 <span class="source-line-no">033</span><span id="line-33"></span>
@@ -117,8 +117,8 @@
 <span class="source-line-no">104</span><span id="line-104">     * &lt;p&gt;This command should only be used in voltage control mode.</span>
 <span class="source-line-no">105</span><span id="line-105">     */</span>
 <span class="source-line-no">106</span><span id="line-106">    public static Command feedforwardCharacterization(Swerve drive) {</span>
-<span class="source-line-no">107</span><span id="line-107">        List&lt;Double&gt; velocitySamples = new LinkedList&lt;&gt;();</span>
-<span class="source-line-no">108</span><span id="line-108">        List&lt;Double&gt; voltageSamples = new LinkedList&lt;&gt;();</span>
+<span class="source-line-no">107</span><span id="line-107">        List&lt;Double&gt; velocitySamples = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">108</span><span id="line-108">        List&lt;Double&gt; voltageSamples = new ArrayList&lt;&gt;();</span>
 <span class="source-line-no">109</span><span id="line-109">        Timer timer = new Timer();</span>
 <span class="source-line-no">110</span><span id="line-110"></span>
 <span class="source-line-no">111</span><span id="line-111">        Command resetData =</span>

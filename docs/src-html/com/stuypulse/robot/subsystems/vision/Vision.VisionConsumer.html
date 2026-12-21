@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.vision, class: Vision, interface: VisionConsumer">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1797224224504" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1797822581575" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -41,9 +41,9 @@
 <span class="source-line-no">028</span><span id="line-28"></span>
 <span class="source-line-no">029</span><span id="line-29">import com.limelightvision.IMUMode;</span>
 <span class="source-line-no">030</span><span id="line-30">import com.limelightvision.Limelight;</span>
-<span class="source-line-no">031</span><span id="line-31">import java.util.EnumMap;</span>
-<span class="source-line-no">032</span><span id="line-32">import java.util.Iterator;</span>
-<span class="source-line-no">033</span><span id="line-33">import java.util.LinkedList;</span>
+<span class="source-line-no">031</span><span id="line-31">import java.util.ArrayList;</span>
+<span class="source-line-no">032</span><span id="line-32">import java.util.EnumMap;</span>
+<span class="source-line-no">033</span><span id="line-33">import java.util.Iterator;</span>
 <span class="source-line-no">034</span><span id="line-34">import java.util.List;</span>
 <span class="source-line-no">035</span><span id="line-35">import java.util.Map.Entry;</span>
 <span class="source-line-no">036</span><span id="line-36">import java.util.Optional;</span>
@@ -139,10 +139,10 @@
 <span class="source-line-no">126</span><span id="line-126">        }</span>
 <span class="source-line-no">127</span><span id="line-127"></span>
 <span class="source-line-no">128</span><span id="line-128">        // Initialize logging values</span>
-<span class="source-line-no">129</span><span id="line-129">        List&lt;Pose3d&gt; allTagPoses = new LinkedList&lt;&gt;();</span>
-<span class="source-line-no">130</span><span id="line-130">        List&lt;Pose3d&gt; allRobotPoses = new LinkedList&lt;&gt;();</span>
-<span class="source-line-no">131</span><span id="line-131">        List&lt;Pose3d&gt; allRobotPosesAccepted = new LinkedList&lt;&gt;();</span>
-<span class="source-line-no">132</span><span id="line-132">        List&lt;Pose3d&gt; allRobotPosesRejected = new LinkedList&lt;&gt;();</span>
+<span class="source-line-no">129</span><span id="line-129">        List&lt;Pose3d&gt; allTagPoses = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">130</span><span id="line-130">        List&lt;Pose3d&gt; allRobotPoses = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">131</span><span id="line-131">        List&lt;Pose3d&gt; allRobotPosesAccepted = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">132</span><span id="line-132">        List&lt;Pose3d&gt; allRobotPosesRejected = new ArrayList&lt;&gt;();</span>
 <span class="source-line-no">133</span><span id="line-133"></span>
 <span class="source-line-no">134</span><span id="line-134">        // Loop over cameras</span>
 <span class="source-line-no">135</span><span id="line-135">        for (Entry&lt;Camera, VisionIO&gt; entry : io.entrySet()) {</span>
@@ -153,10 +153,10 @@
 <span class="source-line-no">140</span><span id="line-140">            disconnectedAlerts.get(currentCamera).set(!currentInputs.connected);</span>
 <span class="source-line-no">141</span><span id="line-141"></span>
 <span class="source-line-no">142</span><span id="line-142">            // Initialize logging values</span>
-<span class="source-line-no">143</span><span id="line-143">            List&lt;Pose3d&gt; tagPoses = new LinkedList&lt;&gt;();</span>
-<span class="source-line-no">144</span><span id="line-144">            List&lt;Pose3d&gt; robotPoses = new LinkedList&lt;&gt;();</span>
-<span class="source-line-no">145</span><span id="line-145">            List&lt;Pose3d&gt; robotPosesAccepted = new LinkedList&lt;&gt;();</span>
-<span class="source-line-no">146</span><span id="line-146">            List&lt;Pose3d&gt; robotPosesRejected = new LinkedList&lt;&gt;();</span>
+<span class="source-line-no">143</span><span id="line-143">            List&lt;Pose3d&gt; tagPoses = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">144</span><span id="line-144">            List&lt;Pose3d&gt; robotPoses = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">145</span><span id="line-145">            List&lt;Pose3d&gt; robotPosesAccepted = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">146</span><span id="line-146">            List&lt;Pose3d&gt; robotPosesRejected = new ArrayList&lt;&gt;();</span>
 <span class="source-line-no">147</span><span id="line-147"></span>
 <span class="source-line-no">148</span><span id="line-148">            // Add tag poses</span>
 <span class="source-line-no">149</span><span id="line-149">            for (int tagId : currentInputs.tagIds) {</span>
@@ -299,7 +299,7 @@
 <span class="source-line-no">286</span><span id="line-286">        return run(coroutine -&gt; {</span>
 <span class="source-line-no">287</span><span id="line-287">                    this.disable();</span>
 <span class="source-line-no">288</span><span id="line-288">                })</span>
-<span class="source-line-no">289</span><span id="line-289">                .named("Vision Set Enabled");</span>
+<span class="source-line-no">289</span><span id="line-289">                .named("Vision Set Disabled");</span>
 <span class="source-line-no">290</span><span id="line-290">    }</span>
 <span class="source-line-no">291</span><span id="line-291"></span>
 <span class="source-line-no">292</span><span id="line-292">    public Command setAprilTagWhitelist(int[] whitelist) {</span>
