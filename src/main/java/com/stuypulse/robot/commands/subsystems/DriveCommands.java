@@ -27,7 +27,7 @@ import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.system.Timer;
 import org.wpilib.units.measure.AngularVelocity;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 import org.littletonrobotics.junction.Logger;
 
@@ -104,8 +104,8 @@ public interface DriveCommands {
      * <p>This command should only be used in voltage control mode.
      */
     public static Command feedforwardCharacterization(Swerve drive) {
-        List<Double> velocitySamples = new LinkedList<>();
-        List<Double> voltageSamples = new LinkedList<>();
+        List<Double> velocitySamples = new ArrayList<>();
+        List<Double> voltageSamples = new ArrayList<>();
         Timer timer = new Timer();
 
         Command resetData =
