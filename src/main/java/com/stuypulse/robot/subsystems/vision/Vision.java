@@ -107,7 +107,7 @@ public class Vision extends PeriodicSubsystem {
     /**
      * Returns the pipeline, which may or may not be present.
      *
-     * @return Pipeline index as an {@link #Option}.
+     * @return Pipeline index as an {@link Option}.
      */
     public Option<Integer> getPipeline() {
         Iterator<CameraEntry> iterator = cameras.values().iterator();
@@ -372,7 +372,7 @@ public class Vision extends PeriodicSubsystem {
     /**
      * Sets the IMU mode for all cameras via a command.
      *
-     * @param allowlist Inertial measurement unit (IMU) mode.
+     * @param imuMode Inertial measurement unit (IMU) mode.
      * @see IMUMode
      * @param name Name for the command
      * @return Comamnd that sets the IMU mode.
@@ -389,7 +389,7 @@ public class Vision extends PeriodicSubsystem {
     /**
      * Sets the IMU mode for all cameras via a command.
      *
-     * @param allowlist Inertial measurement unit (IMU) mode.
+     * @param imuMode Inertial measurement unit (IMU) mode.
      * @see IMUMode
      * @return Comamnd that sets the IMU mode.
      */
