@@ -12,7 +12,6 @@ import com.limelightvision.FiducialTarget;
 import com.limelightvision.Limelight;
 import com.limelightvision.LimelightResults;
 import com.limelightvision.PoseEstimateType;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
