@@ -1,7 +1,7 @@
 {
-  "message": "perf: convert all LinkedLists to ArrayLists (#60)",
-  "hash": "acfaaf7b7bd6f5ce396ce35697aa6d4aeaab3e62",
-  "commitTimestamp": "2026-12-20T22:08:17-05:00",
-  "triggerTimestamp": "2026-12-21T03:08:20.336Z",
+  "message": "perf: collapse all vision enum maps into one (#61)\n\n* perf: collapse all vision enum maps into one\n\n* fix: initialize cameras enum map",
+  "hash": "b14417ecb185157456e15a7212c63b88d17f0cc7",
+  "commitTimestamp": "2026-12-21T20:32:25-05:00",
+  "triggerTimestamp": "2026-12-22T01:32:28.279Z",
   "manuallyTriggered": false
 }
