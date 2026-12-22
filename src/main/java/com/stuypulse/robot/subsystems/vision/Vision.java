@@ -46,6 +46,14 @@ public class Vision extends PeriodicSubsystem {
                     "Not every camera instance has the same pipeline input value.",
                     Alert.Level.LOW);
 
+    /**
+     * CameraEntry enforces coexistence of each camera's IO object, inputs, outputs, and alert.
+     *
+     * @param io IO handler for the camera
+     * @param inputs Inputs buffer for the camera
+     * @param outputs Outputs buffer for the camera
+     * @param disconnectedAlerts Alert instance for the camera being disconnected
+     */
     private static record CameraEntry(
             VisionIO io,
             VisionIOInputsAutoLogged inputs,
@@ -99,7 +107,7 @@ public class Vision extends PeriodicSubsystem {
     /**
      * Returns the pipeline, which may or may not be present.
      *
-     * @return Pipeline index as an {@link #Option}
+     * @return Pipeline index as an {@link #Option}.
      */
     public Option<Integer> getPipeline() {
         Iterator<CameraEntry> iterator = cameras.values().iterator();
@@ -267,22 +275,37 @@ public class Vision extends PeriodicSubsystem {
         }
     }
 
+    /** Represents a class that accepts pose estimation results. */
     @FunctionalInterface
     public static interface VisionConsumer {
+        /**
+         * Take a timestamped pose estimate.
+         *
+         * @param visionRobotPose Estimated robot pose.
+         * @param timestampSeconds Timestamp in seconds.
+         * @param visionMeasurementStdDevs Standard deviations of the measurement.
+         */
         public void accept(
-                Pose2d visionRobotPoseMeters,
+                Pose2d visionRobotPose,
                 double timestampSeconds,
                 Matrix<N3, N1> visionMeasurementStdDevs);
     }
 
+    /** Enables vision via the global {@link GlobalSettings.EnabledSubsystems} entry. */
     public void enable() {
         GlobalSettings.EnabledSubsystems.VISION.set(true);
     }
 
+    /** Disables vision via the global {@link GlobalSettings.EnabledSubsystems} entry. */
     public void disable() {
         GlobalSettings.EnabledSubsystems.VISION.set(false);
     }
 
+    /**
+     * Sets the next pipeline for all cameras.
+     *
+     * @param pipeline Next pipeline.
+     */
     public Command setPipeline(int pipeline) {
         return run(coroutine -> {
                     for (CameraEntry entry : cameras.values()) {
@@ -292,6 +315,12 @@ public class Vision extends PeriodicSubsystem {
                 .named("Vision Set Pipeline");
     }
 
+    /**
+     * Sets the {@link MegaTagMode} for all cameras, wrapped as a command.
+     *
+     * @param mode New megatag mode.
+     * @return Command that sets the megatag mode when run.
+     */
     public Command setMegaTagMode(MegaTagMode mode) {
         return run(coroutine -> {
                     for (CameraEntry entry : cameras.values()) {
@@ -301,6 +330,11 @@ public class Vision extends PeriodicSubsystem {
                 .named("Vision Set MegaTag Mode");
     }
 
+    /**
+     * Commands vision enabling via the global {@link GlobalSettings.EnabledSubsystems} entry.
+     *
+     * @return Command that enables via EnabledSubsystems.
+     */
     public Command setVisionEnabled() {
         return run(coroutine -> {
                     this.enable();
@@ -308,6 +342,11 @@ public class Vision extends PeriodicSubsystem {
                 .named("Vision Set Enabled");
     }
 
+    /**
+     * Commands vision disabling via the global {@link GlobalSettings.EnabledSubsystems} entry.
+     *
+     * @return Command that disables via EnabledSubsystems.
+     */
     public Command setVisionDisabled() {
         return run(coroutine -> {
                     this.disable();
@@ -315,15 +354,29 @@ public class Vision extends PeriodicSubsystem {
                 .named("Vision Set Disabled");
     }
 
-    public Command setAprilTagWhitelist(int[] whitelist) {
+    /**
+     * Sets the AprilTag allowlist for all cameras via a command.
+     *
+     * @param allowlist Fiducial IDs for all allowed AprilTags.
+     * @return Comamnd that sets the allowlist.
+     */
+    public Command setAprilTagAllowlist(int[] allowlist) {
         return run(coroutine -> {
                     for (CameraEntry entry : cameras.values()) {
-                        entry.outputs().aprilTagWhitelist = whitelist.clone();
+                        entry.outputs().aprilTagAllowlist = allowlist.clone();
                     }
                 })
-                .named("Vision Set April Tag Whitelist");
+                .named("Vision Set AprilTag Allowlist");
     }
 
+    /**
+     * Sets the IMU mode for all cameras via a command.
+     *
+     * @param allowlist Inertial measurement unit (IMU) mode.
+     * @see IMUMode
+     * @param name Name for the command
+     * @return Comamnd that sets the IMU mode.
+     */
     private Command setIMUMode(IMUMode imuMode, String name) {
         return run(coroutine -> {
                     for (CameraEntry entry : cameras.values()) {
@@ -333,10 +386,23 @@ public class Vision extends PeriodicSubsystem {
                 .named(name);
     }
 
+    /**
+     * Sets the IMU mode for all cameras via a command.
+     *
+     * @param allowlist Inertial measurement unit (IMU) mode.
+     * @see IMUMode
+     * @return Comamnd that sets the IMU mode.
+     */
     public Command setIMUMode(IMUMode imuMode) {
         return setIMUMode(imuMode, "Vision Set IMU Mode");
     }
 
+    /**
+     * Resets the IMU mode to the default for all cameras via a command.
+     *
+     * @see VisionSettings
+     * @return Comamnd that resets the IMU mode.
+     */
     public Command resetIMU() {
         return setIMUMode(VisionSettings.RESET_IMU_MODE, "Vision Reset IMU");
     }
