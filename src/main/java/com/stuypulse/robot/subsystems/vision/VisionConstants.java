@@ -16,6 +16,12 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
 
 public interface VisionConstants {
     public interface VisionSettings {
+        /**
+         * Boolean field that is toggleable via NetworkTables that determines whether HDR pipeline
+         * switching is utilized. HDR allows cameras to function effectively in a greater range of
+         * lighting by switching rapidly between a variety of low, medium, and high lighting
+         * pipelines.
+         */
         LoggedNetworkBoolean HDR_ENABLED =
                 new LoggedNetworkBoolean("/Tuning/Vision/HDR Enabled", false);
 
@@ -49,6 +55,7 @@ public interface VisionConstants {
      */
     public enum Camera {
         ;
+
         private final String name;
         private final Transform3d robotToCamera;
         private final double stdDevFactor;
@@ -118,6 +125,6 @@ public interface VisionConstants {
         /** Limelight lib backend using {@link VisionIOLimelight} */
         LIMELIGHT,
         /** Photon lib backend using {@link VisionIOPhoton} */
-        PHOTONVISION
+        PHOTONVISION,
     }
 }
