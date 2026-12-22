@@ -25,6 +25,8 @@ import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
 import org.wpilib.system.Timer;
 import org.wpilib.util.Alert;
+import org.wpilib.util.option.Option;
+import org.wpilib.util.option.Some;
 
 import com.limelightvision.IMUMode;
 import com.limelightvision.Limelight;
@@ -39,12 +41,21 @@ import java.util.function.Supplier;
 import org.littletonrobotics.junction.Logger;
 
 public class Vision extends PeriodicSubsystem {
+    private static final Alert pipelineDesync = new Alert("VisionPipelineDesync", "Not every camera instance has the same pipeline input value.", Alert.Level.LOW);
+    private static record CameraEntry(VisionIO io, VisionIOInputsAutoLogged inputs, VisionIOOutputs outputs, Alert disconnectedAlerts) {
+        public CameraEntry(VisionIO io, String name) {
+            this(
+                io,
+                new VisionIOInputsAutoLogged(),
+                new VisionIOOutputs(),
+                new Alert("Camera" + name + "Disconnect",
+                    "Vision camera " + name + " is disconnected.",
+                    Alert.Level.MEDIUM));
+        }
+    }
     private final VisionConsumer consumer;
-    private final EnumMap<Camera, VisionIO> io;
+    private final EnumMap<Camera, CameraEntry> cameras;
     private final Supplier<Rotation2d> rotationSupplier;
-    private final EnumMap<Camera, VisionIOInputsAutoLogged> inputs;
-    private final EnumMap<Camera, VisionIOOutputs> outputs;
-    private final EnumMap<Camera, Alert> disconnectedAlerts;
 
     private final Timer hdrTimer;
 
@@ -54,28 +65,12 @@ public class Vision extends PeriodicSubsystem {
             Supplier<Rotation2d> rotationSupplier) {
         this.consumer = consumer;
 
-        this.io = new EnumMap<>(cameraIOMap);
-
         this.rotationSupplier = rotationSupplier;
 
-        // Initialize inputs
-        this.inputs = new EnumMap<>(Camera.class);
-        this.outputs = new EnumMap<>(Camera.class);
-
-        // Initialize disconnected alerts
-        this.disconnectedAlerts = new EnumMap<>(Camera.class);
-
         this.hdrTimer = new Timer();
-        for (Camera camera : io.keySet()) {
-            inputs.put(camera, new VisionIOInputsAutoLogged());
-            outputs.put(camera, new VisionIOOutputs());
-            disconnectedAlerts.put(
-                    camera,
-                    new Alert(
-                            "Camera" + camera.getName() + "Disconnect",
-                            "Vision camera " + camera.getName() + " is disconnected.",
-                            Alert.Level.MEDIUM));
-        }
+
+        // fill out the cameras with blank inputs & outputs
+        cameraIOMap.forEach((camera, io) -> cameras.put(camera, new CameraEntry(io, camera.getName())));
 
         hdrTimer.start();
     }
@@ -86,19 +81,32 @@ public class Vision extends PeriodicSubsystem {
      * @param camera The camera to use
      */
     public Rotation2d getTargetX(Camera camera) {
-        return inputs.get(camera).latestTargetObservation.tx();
+        return cameras.get(camera).inputs().latestTargetObservation.tx();
     }
 
-    public Optional<Integer> getPipeline() {
-        Iterator<VisionIOInputsAutoLogged> iterator = inputs.values().iterator();
-        return iterator.hasNext() ? Optional.of(iterator.next().currentPipeline) : Optional.empty();
+    /**
+    * Returns the pipeline, which may or may not be present.
+    * @return Pipeline index as an {@link #Option}
+ */
+    public Option<Integer> getPipeline() {
+        Iterator<CameraEntry> iterator = cameras.values().iterator();
+        if (!iterator.hasNext()) { // if there are no cameras, there are no pipelines
+            return Option.none();
+        }
+        // find the first pipeline
+        int first = iterator.next().inputs().currentPipeline;
+        // check against first pipeline
+        boolean pipelinesAllSame = cameras.values().stream().allMatch(i -> i.inputs().currentPipeline == first);
+        pipelineDesync.set(!pipelinesAllSame); // set the alert to the opposite of whether all the pipelines are the same
+        // return the first pipeline regardless if all pipelines are the same, not too strict about it
+        return Option.some(first);
     }
 
     @Override
     public void periodic() {
-        for (Entry<Camera, VisionIO> entry : io.entrySet()) {
-            VisionIO currentIO = entry.getValue();
-            VisionIOInputsAutoLogged currentInputs = inputs.get(entry.getKey());
+        for (Entry<Camera, CameraEntry> entry : cameras.entrySet()) {
+            VisionIO currentIO = entry.getValue().io();
+            VisionIOInputsAutoLogged currentInputs = entry.getValue().inputs();
             currentIO.updateInputs(currentInputs);
             Logger.processInputs("Vision/" + entry.getKey().getName(), currentInputs);
         }
@@ -109,18 +117,18 @@ public class Vision extends PeriodicSubsystem {
             return;
         }
 
-        Optional<Integer> pipeline = getPipeline();
+        Option<Integer> pipelineOption = getPipeline();
 
         if (hdrTimer.hasElapsed(VisionConstants.VisionSettings.HDR_SWITCHING_INTERVAL)
                 && VisionConstants.VisionSettings.HDR_ENABLED.get()
-                && pipeline.isPresent()) {
+                && pipelineOption instanceof Some(Integer pipeline)) {
             int nextPipeline =
-                    pipeline.get() == Pipeline.HIGH_SUN.getIndex()
+                    pipeline == Pipeline.HIGH_SUN.getIndex()
                             ? Pipeline.LOW_SUN.getIndex()
                             : Pipeline.HIGH_SUN.getIndex();
 
-            for (VisionIOOutputs outputs : outputs.values()) {
-                outputs.pipeline = nextPipeline;
+            for (CameraEntry entry : cameras.values()) {
+                entry.outputs().pipeline = nextPipeline;
             }
 
             hdrTimer.reset();
@@ -133,12 +141,12 @@ public class Vision extends PeriodicSubsystem {
         List<Pose3d> allRobotPosesRejected = new ArrayList<>();
 
         // Loop over cameras
-        for (Entry<Camera, VisionIO> entry : io.entrySet()) {
+        for (Entry<Camera, CameraEntry> entry : cameras.entrySet()) {
             Camera currentCamera = entry.getKey();
-            VisionIOInputsAutoLogged currentInputs = inputs.get(currentCamera);
+            VisionIOInputsAutoLogged currentInputs = entry.getValue().inputs();
 
             // Update disconnected alert
-            disconnectedAlerts.get(currentCamera).set(!currentInputs.connected);
+            entry.getValue().disconnectedAlerts().set(!currentInputs.connected);
 
             // Initialize logging values
             List<Pose3d> tagPoses = new ArrayList<>();
@@ -237,8 +245,8 @@ public class Vision extends PeriodicSubsystem {
 
     @Override
     public void periodicAfterScheduler() {
-        for (Entry<Camera, VisionIO> entry : io.entrySet()) {
-            entry.getValue().applyOutputs(outputs.get(entry.getKey()));
+        for (CameraEntry entry : cameras.values()) {
+            entry.io().applyOutputs(entry.outputs());
         }
     }
 
@@ -260,8 +268,8 @@ public class Vision extends PeriodicSubsystem {
 
     public Command setPipeline(int pipeline) {
         return run(coroutine -> {
-                    for (VisionIOOutputs output : outputs.values()) {
-                        output.pipeline = pipeline;
+                    for (CameraEntry entry : cameras.values()) {
+                        entry.outputs().pipeline = pipeline;
                     }
                 })
                 .named("Vision Set Pipeline");
@@ -269,8 +277,8 @@ public class Vision extends PeriodicSubsystem {
 
     public Command setMegaTagMode(MegaTagMode mode) {
         return run(coroutine -> {
-                    for (VisionIOOutputs output : outputs.values()) {
-                        output.megaTagMode = mode;
+                    for (CameraEntry entry : cameras.values()) {
+                        entry.outputs().megaTagMode = mode;
                     }
                 })
                 .named("Vision Set MegaTag Mode");
@@ -292,8 +300,8 @@ public class Vision extends PeriodicSubsystem {
 
     public Command setAprilTagWhitelist(int[] whitelist) {
         return run(coroutine -> {
-                    for (VisionIOOutputs output : outputs.values()) {
-                        output.aprilTagWhitelist = whitelist.clone();
+                    for (CameraEntry entry : cameras.values()) {
+                        entry.outputs().aprilTagWhitelist = whitelist.clone();
                     }
                 })
                 .named("Vision Set April Tag Whitelist");
@@ -301,8 +309,8 @@ public class Vision extends PeriodicSubsystem {
 
     private Command setIMUMode(IMUMode imuMode, String name) {
         return run(coroutine -> {
-                    for (VisionIOOutputs output : outputs.values()) {
-                        output.imuMode = imuMode;
+                    for (CameraEntry entry : cameras.values()) {
+                        entry.outputs().imuMode = imuMode;
                     }
                 })
                 .named(name);

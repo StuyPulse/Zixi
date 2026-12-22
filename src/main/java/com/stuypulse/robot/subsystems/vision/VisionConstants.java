@@ -6,9 +6,11 @@ package com.stuypulse.robot.subsystems.vision;
 
 import static org.wpilib.units.Units.Seconds;
 
+import org.eclipse.jgit.annotations.Nullable;
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.units.measure.Time;
+import org.wpilib.util.option.Option;
 
 import com.limelightvision.IMUMode;
 import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
@@ -98,6 +100,16 @@ public interface VisionConstants {
 
         public int getIndex() {
             return index;
+        }
+
+        private static final Pipeline[] CACHED_VALS = values();
+        public static Option<Pipeline> fromIndex(int index) {
+            for (Pipeline pipeline : CACHED_VALS) {
+                if (pipeline.getIndex() == index) {
+                    return Option.some(pipeline);
+                }
+            }
+            return Option.none();
         }
     }
 
