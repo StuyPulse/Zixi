@@ -30,7 +30,6 @@ import org.wpilib.util.option.Some;
 
 import com.limelightvision.IMUMode;
 import com.limelightvision.Limelight;
-
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.Iterator;
@@ -41,18 +40,29 @@ import java.util.function.Supplier;
 import org.littletonrobotics.junction.Logger;
 
 public class Vision extends PeriodicSubsystem {
-    private static final Alert pipelineDesync = new Alert("VisionPipelineDesync", "Not every camera instance has the same pipeline input value.", Alert.Level.LOW);
-    private static record CameraEntry(VisionIO io, VisionIOInputsAutoLogged inputs, VisionIOOutputs outputs, Alert disconnectedAlerts) {
+    private static final Alert pipelineDesync =
+            new Alert(
+                    "VisionPipelineDesync",
+                    "Not every camera instance has the same pipeline input value.",
+                    Alert.Level.LOW);
+
+    private static record CameraEntry(
+            VisionIO io,
+            VisionIOInputsAutoLogged inputs,
+            VisionIOOutputs outputs,
+            Alert disconnectedAlerts) {
         public CameraEntry(VisionIO io, String name) {
             this(
-                io,
-                new VisionIOInputsAutoLogged(),
-                new VisionIOOutputs(),
-                new Alert("Camera" + name + "Disconnect",
-                    "Vision camera " + name + " is disconnected.",
-                    Alert.Level.MEDIUM));
+                    io,
+                    new VisionIOInputsAutoLogged(),
+                    new VisionIOOutputs(),
+                    new Alert(
+                            "Camera" + name + "Disconnect",
+                            "Vision camera " + name + " is disconnected.",
+                            Alert.Level.MEDIUM));
         }
     }
+
     private final VisionConsumer consumer;
     private final EnumMap<Camera, CameraEntry> cameras;
     private final Supplier<Rotation2d> rotationSupplier;
@@ -69,8 +79,10 @@ public class Vision extends PeriodicSubsystem {
 
         this.hdrTimer = new Timer();
 
+        this.cameras = new EnumMap<>(Camera.class);
         // fill out the cameras with blank inputs & outputs
-        cameraIOMap.forEach((camera, io) -> cameras.put(camera, new CameraEntry(io, camera.getName())));
+        cameraIOMap.forEach(
+                (camera, io) -> cameras.put(camera, new CameraEntry(io, camera.getName())));
 
         hdrTimer.start();
     }
@@ -85,9 +97,10 @@ public class Vision extends PeriodicSubsystem {
     }
 
     /**
-    * Returns the pipeline, which may or may not be present.
-    * @return Pipeline index as an {@link #Option}
- */
+     * Returns the pipeline, which may or may not be present.
+     *
+     * @return Pipeline index as an {@link #Option}
+     */
     public Option<Integer> getPipeline() {
         Iterator<CameraEntry> iterator = cameras.values().iterator();
         if (!iterator.hasNext()) { // if there are no cameras, there are no pipelines
@@ -96,9 +109,13 @@ public class Vision extends PeriodicSubsystem {
         // find the first pipeline
         int first = iterator.next().inputs().currentPipeline;
         // check against first pipeline
-        boolean pipelinesAllSame = cameras.values().stream().allMatch(i -> i.inputs().currentPipeline == first);
-        pipelineDesync.set(!pipelinesAllSame); // set the alert to the opposite of whether all the pipelines are the same
-        // return the first pipeline regardless if all pipelines are the same, not too strict about it
+        boolean pipelinesAllSame =
+                cameras.values().stream().allMatch(i -> i.inputs().currentPipeline == first);
+        pipelineDesync.set(
+                !pipelinesAllSame); // set the alert to the opposite of whether all the pipelines
+        // are the same
+        // return the first pipeline regardless if all pipelines are the same, not too strict about
+        // it
         return Option.some(first);
     }
 
