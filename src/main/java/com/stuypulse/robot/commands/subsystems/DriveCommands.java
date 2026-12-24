@@ -31,7 +31,12 @@ import java.util.ArrayList;
 import java.util.List;
 import org.littletonrobotics.junction.Logger;
 
-public interface DriveCommands {
+public final class DriveCommands {
+
+    private DriveCommands() {
+        throw new UnsupportedOperationException("This class cannot be instantiated");
+    }
+
     public static Command resetPose(Swerve swerve, Pose2d pose) {
         return Command.noRequirements(
                         coroutine -> {
@@ -267,7 +272,7 @@ public interface DriveCommands {
                 .named("Wheel Radius Char");
     }
 
-    class WheelRadiusCharacterizationState {
+    public static class WheelRadiusCharacterizationState {
         double[] positions = new double[4];
         Rotation2d lastAngle = new Rotation2d();
         double gyroDelta = 0.0;

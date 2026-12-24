@@ -53,8 +53,7 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  */
 public final class BLineUtil {
     private BLineUtil() {
-        throw new UnsupportedOperationException(
-                "This class cannot be instantiated");
+        throw new UnsupportedOperationException("This class cannot be instantiated");
     }
 
     /**

@@ -26,8 +26,7 @@ import java.util.List;
  */
 public final class AutonUtil {
     private AutonUtil() {
-        throw new UnsupportedOperationException(
-                "This class cannot be instantiated");
+        throw new UnsupportedOperationException("This class cannot be instantiated");
     }
 
     /** Represents a supported autonomous path format and its location in the deploy directory. */
