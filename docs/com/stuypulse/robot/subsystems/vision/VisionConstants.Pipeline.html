@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1797822581527" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798109387535" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -68,6 +68,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
 <li><a href="#index" tabindex="0">index</a></li>
+<li><a href="#CACHED_VALS" tabindex="0">CACHED_VALS</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -80,6 +81,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#values()" tabindex="0">values()</a></li>
 <li><a href="#valueOf(java.lang.String)" tabindex="0">valueOf(String)</a></li>
 <li><a href="#getIndex()" tabindex="0">getIndex()</a></li>
+<li><a href="#fromIndex(int)" tabindex="0">fromIndex(int)</a></li>
 </ol>
 </li>
 </ol>
@@ -105,7 +107,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.html#line-89">VisionConstants.Pipeline</a></span>
+<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.html#line-97">VisionConstants.Pipeline</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a>&gt;</span></div>
 </div>
 </section>
@@ -144,9 +146,12 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private final int</code></div>
-<div class="col-second even-row-color"><code><a href="#index" class="member-name-link">index</a></code></div>
+<div class="col-first even-row-color"><code>private static final <a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a>[]</code></div>
+<div class="col-second even-row-color"><code><a href="#CACHED_VALS" class="member-name-link">CACHED_VALS</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#index" class="member-name-link">index</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -176,17 +181,20 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIndex()" class="member-name-link">getIndex</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static org.wpilib.util.option.Option<wbr>&lt;<a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fromIndex(int)" class="member-name-link">fromIndex</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIndex()" class="member-name-link">getIndex</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a>[]</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a>[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </div>
@@ -214,7 +222,7 @@ the order they are declared.</div>
 <section class="detail" id="HIGH_SUN">
 <h3>HIGH_SUN</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-90">HIGH_SUN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-98">HIGH_SUN</a></span></div>
 </div>
 </section>
 </li>
@@ -222,7 +230,7 @@ the order they are declared.</div>
 <section class="detail" id="LOW_SUN">
 <h3>LOW_SUN</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-91">LOW_SUN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-99">LOW_SUN</a></span></div>
 </div>
 </section>
 </li>
@@ -238,7 +246,15 @@ the order they are declared.</div>
 <section class="detail" id="index">
 <h3>index</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-93">index</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-101">index</a></span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="CACHED_VALS">
+<h3>CACHED_VALS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-111">CACHED_VALS</a></span></div>
 </div>
 </section>
 </li>
@@ -254,7 +270,7 @@ the order they are declared.</div>
 <section class="detail" id="&lt;init&gt;(int)">
 <h3>Pipeline</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-95">Pipeline</a></span><wbr><span class="parameters">(int&nbsp;index)</span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-103">Pipeline</a></span><wbr><span class="parameters">(int&nbsp;index)</span></div>
 </div>
 </section>
 </li>
@@ -270,7 +286,7 @@ the order they are declared.</div>
 <section class="detail" id="values()">
 <h3>values</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-89">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-97">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -284,7 +300,7 @@ the order they are declared.</div>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-89">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-97">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -305,7 +321,15 @@ not permitted.)</div>
 <section class="detail" id="getIndex()">
 <h3>getIndex</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-99">getIndex</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-107">getIndex</a></span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="fromIndex(int)">
+<h3>fromIndex</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">org.wpilib.util.option.Option&lt;<a href="VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#line-113">fromIndex</a></span><wbr><span class="parameters">(int&nbsp;index)</span></div>
 </div>
 </section>
 </li>
