@@ -110,7 +110,7 @@ public class VisionIOLimelight implements VisionIO {
 
         this.megaTagMode = outputs.megaTagMode;
 
-        camera.setFiducialIDFiltersOverride(outputs.aprilTagWhitelist);
+        camera.setFiducialIDFiltersOverride(outputs.aprilTagAllowlist);
         camera.setIMUMode(outputs.imuMode);
     }
 }
