@@ -239,6 +239,64 @@ html[data-theme="dark"] .theme-toggle-wrapper.is-vertical.is-open .theme-button:
   transform: translateY(-50%) translateY(0rem);
 }
 
+.copy-link-button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--secondary-color);
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  vertical-align: middle;
+  padding: 0;
+}
+
+.copy-link-button svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 90%;
+  height: 90%;
+  pointer-events: none;
+}
+
+.copy-link-button .line path {
+  d: path("M9 15 L15 9 M15 9 L15 9");
+  stroke-linejoin: round;
+  transition: d 250ms ease-in-out;
+}
+
+.copy-link-button[data-state="success"] .line path {
+  d: path("M9 12 L11 14 M11 14 L15 10");
+}
+
+.copy-link-button[data-state="failure"] .line path {
+  d: path("M10 10 L14 14 M14 10 L10 14");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-link-button .line path {
+    transition: none;
+  }
+}
+
+/*
+ * Styles for header/section anchor links
+ */
+button.anchor-link {
+    opacity: 0;
+    transition: opacity 0.1s 0.1s;
+}
+:hover > button.anchor-link {
+    opacity: 90%;
+}
+button.anchor-link:hover,
+button.anchor-link:focus-visible,
+button.anchor-link.visible {
+    opacity: 100%;
+}
+
 .package-index-page .title {
   position: relative;
   display: flex;

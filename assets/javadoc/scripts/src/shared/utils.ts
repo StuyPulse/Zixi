@@ -42,4 +42,12 @@ const getSafeHashSelector = (hash: string = window.location.hash) => {
     return id;
 };
 
-export { scrollBehavior, isSourcePage, isClassDeclarationPage, getElementFromHash, getSafeHashSelector };
+const onPageLoad = (callback: (...args: any[]) => any) => {
+    if (document.readyState === "complete") {
+        callback();
+    } else {
+        window.addEventListener("load", callback, { once: true });
+    }
+}
+
+export { scrollBehavior, isSourcePage, isClassDeclarationPage, getElementFromHash, getSafeHashSelector, onPageLoad };

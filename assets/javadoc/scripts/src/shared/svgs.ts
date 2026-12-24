@@ -45,6 +45,26 @@ const getLightThemeIcon = (): SVGSVGElement => {
     return lightThemeIcon;
 }
 
+const getLinkBaseIcon = (): SVGSVGElement => {
+    const icon = constructSvgRoot();
+    icon.setAttribute("stroke-width", "2");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("stroke-linejoin", "round");
+    icon.innerHTML = `
+        <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/>
+        <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/>
+    `;
+    return icon;
+}
+
+const getLinkLineIcon = (): SVGSVGElement => {
+    const icon = constructSvgRoot();
+    icon.setAttribute("stroke-width", "2");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.innerHTML = `<path d="m9 15 6-6"/>`;
+    return icon;
+}
+
 const getSvgFromName = (name: SVGName): SVGSVGElement => {
     const svg = themeIcons[name];
     if (!svg) {
@@ -62,5 +82,12 @@ const themeIcons = {
 
 type SVGName = keyof typeof themeIcons;
 
-export { getSystemThemeIcon, getDarkThemeIcon, getLightThemeIcon, getSvgFromName };
+export {
+    getSystemThemeIcon,
+    getDarkThemeIcon,
+    getLightThemeIcon,
+    getSvgFromName,
+    getLinkBaseIcon,
+    getLinkLineIcon
+};
 export type { SVGName };
