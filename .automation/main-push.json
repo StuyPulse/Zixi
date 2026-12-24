@@ -1,7 +1,7 @@
 {
   "message": "Optometrist (#62)\n\n* docs: document vision methods\n\n* docs: io and constants\n\n* fix: missing refs",
   "hash": "4ce1ee9dbb9d6f30b45b654106fa8de94e81913e",
-  "commitTimestamp": "2026-12-24T05:47:57-05:00",
-  "triggerTimestamp": "2026-12-24T10:48:00.457Z",
-  "manuallyTriggered": false
+  "commitTimestamp": "2026-12-24T10:47:57Z",
+  "triggerTimestamp": "2026-12-24T11:48:04.136Z",
+  "manuallyTriggered": true
 }
