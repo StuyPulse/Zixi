@@ -177,6 +177,35 @@ const addJavadocAssets = () => {
     }
 }
 
+/**
+ * This is straight SLOP 
+ * 
+ * Adjusts the default javadoc styles from docs/resource-files/stylesheet.css
+ *
+ * Removes the extra detail padding that can shift the layout when navigating
+ * to an entire section. Hash navigation uses .hash-target in place of :target, 
+ * so all of them should be replaced.
+ *
+ * This also means that normally static elements can gain another class. Class
+ * checks therefore look for the "-summary" or "-details" name anywhere in the
+ * class string instead of just the end.
+ */
+const patchDefaultStylesheet = () => {
+    const stylesheetPath = path.join(javadocDirectory, "resource-files", "stylesheet.css");
+    if (!fs.existsSync(stylesheetPath)) return;
+
+    const stylesheet = fs.readFileSync(stylesheetPath, "utf-8");
+    const patched = stylesheet
+        .replace(/section\[class\$="-details"\] \.detail > div\s*\{\s*padding-left:\s*8px;\s*\}/g, "")
+        .replace(/\[class\$="-(summary|details)"\]/g,
+            (_, suffix: string) => `:is([class$="-${suffix}"], [class*="-${suffix} "])`)
+        .replace(/:target(?![\w-])/g, ".hash-target");
+    if (patched !== stylesheet) {
+        fs.writeFileSync(stylesheetPath, patched, "utf-8");
+        log("Patched default stylesheet");
+    }
+}
+
 const checkpointFile = path.join(javadocDirectory, ".patched");
 
 if (fs.existsSync(checkpointFile)) {
@@ -185,6 +214,7 @@ if (fs.existsSync(checkpointFile)) {
     moveCompiledDistToJavadoc();
     addJavadocAssets();
     fileWalker(javadocDirectory);
+    patchDefaultStylesheet();
 
     log("Patcher complete", "green");
     fs.writeFileSync(checkpointFile, "done", "utf-8");

@@ -8,6 +8,11 @@ const HASH_TARGET_CLASS = "hash-target";
 const handleHashNavigation = () => {
     const hash = window.location.hash;
 
+    if (currentTarget) {
+        currentTarget.classList.remove(HASH_TARGET_CLASS);
+        currentTarget = null;
+    }
+
     if (hash === "#" || hash === "") {
         window.scrollTo({ top: 0, behavior: scrollBehavior() });
         return;
@@ -16,9 +21,6 @@ const handleHashNavigation = () => {
     const element = getElementFromHash();
     if (!element) return;
 
-    if (currentTarget) {
-        currentTarget.classList.remove(HASH_TARGET_CLASS);
-    }
     element.classList.add(HASH_TARGET_CLASS);
     currentTarget = element;
 

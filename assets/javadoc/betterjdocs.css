@@ -1409,7 +1409,7 @@ ul.ui-autocomplete li {
   font-style: italic;
   font-size: 12px;
 }
-.search-tag-result:target {
+.search-tag-result.hash-target {
   background-color: yellow;
 }
 .module-graph span {
@@ -1435,8 +1435,8 @@ section.class-description {
 section.class-description > hr {
   display: none;
 }
-.summary section[class$="-summary"],
-.details section[class$="-details"],
+.summary section:is([class$="-summary"], [class*="-summary "]),
+.details section:is([class$="-details"], [class*="-details "]),
 .class-uses .detail,
 .serialized-class-details {
   padding: 0px 10px 0.7rem 10px;
@@ -1446,7 +1446,7 @@ section.class-description > hr {
   border-radius: 5px;
 }
 .inherited-list,
-section[class$="-details"] .detail {
+section:is([class$="-details"], [class*="-details "]) .detail {
   padding: 0 0 5px 8px;
   background-color: var(--bg-600-color);
   border: solid 1px transparent;
@@ -1630,8 +1630,8 @@ table.striped > tbody > tr > th {
   main {
     padding: 10px;
   }
-  .summary section[class$="-summary"],
-  .details section[class$="-details"],
+  .summary section:is([class$="-summary"], [class*="-summary "]),
+  .details section:is([class$="-details"], [class*="-details "]),
   .class-uses .detail,
   .serialized-class-details {
     padding: 0 8px 5px 8px;
@@ -1830,15 +1830,15 @@ input#reset-search {
 }
 
 .class-description,
-.summary section[class$="-summary"],
-.details section[class$="-details"],
+.summary section:is([class$="-summary"], [class*="-summary "]),
+.details section:is([class$="-details"], [class*="-details "]),
 .class-uses .detail,
 .serialized-class-details {
   background-color: var(--bg-900-color);
 }
 
 .inherited-list,
-section[class$="-details"] .detail {
+section:is([class$="-details"], [class*="-details "]) .detail {
   background-color: var(--bg-600-color);
 }
 
@@ -1875,12 +1875,6 @@ section[class$="-details"] .detail {
   color: var(--secondary-color);
   background-color: var(--bg-700-color);
   border-color: rgba(148, 148, 148, 0.2);
-}
-
-.class-declaration-page section.detail:target > h3,
-.class-declaration-page section.detail > h3:target {
-  background-color: var(--primary-color);
-  color: var(--secondary-color);
 }
 
 .type-signature,
