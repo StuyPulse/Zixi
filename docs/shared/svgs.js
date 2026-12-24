@@ -38,6 +38,24 @@ const getLightThemeIcon = () => {
     `;
     return lightThemeIcon;
 };
+const getLinkBaseIcon = () => {
+    const icon = constructSvgRoot();
+    icon.setAttribute("stroke-width", "2");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("stroke-linejoin", "round");
+    icon.innerHTML = `
+        <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/>
+        <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/>
+    `;
+    return icon;
+};
+const getLinkLineIcon = () => {
+    const icon = constructSvgRoot();
+    icon.setAttribute("stroke-width", "2");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.innerHTML = `<path d="m9 15 6-6"/>`;
+    return icon;
+};
 const getSvgFromName = (name) => {
     const svg = themeIcons[name];
     if (!svg) {
@@ -50,4 +68,4 @@ const themeIcons = {
     dark: getDarkThemeIcon,
     light: getLightThemeIcon,
 };
-export { getSystemThemeIcon, getDarkThemeIcon, getLightThemeIcon, getSvgFromName };
+export { getSystemThemeIcon, getDarkThemeIcon, getLightThemeIcon, getSvgFromName, getLinkBaseIcon, getLinkLineIcon };

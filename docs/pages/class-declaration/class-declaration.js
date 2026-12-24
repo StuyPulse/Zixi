@@ -1,3 +1,4 @@
+import { onPageLoad } from "../../shared/utils.js";
 import { scrollBehavior, getSafeHashSelector } from "../../shared/utils.js";
 import { onHashNavigate } from "../../shared/hash-navigation.js";
 let targetElementInView = null;
@@ -40,5 +41,15 @@ const initialTarget = initialSelector
     ? document.querySelector(initialSelector)
     : null;
 if (initialTarget) {
-    handleSectionNavigation(initialTarget);
+    const initialHash = window.location.hash;
+    const centerInitialTarget = () => {
+        requestAnimationFrame(() => {
+            if (window.location.hash !== initialHash)
+                return;
+            if (!initialTarget.matches("section.detail"))
+                return;
+            handleSectionNavigation(initialTarget);
+        });
+    };
+    onPageLoad(centerInitialTarget);
 }
