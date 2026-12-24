@@ -26,9 +26,9 @@ import org.littletonrobotics.junction.inputs.LoggableInputs;
  *
  * <pre>{@code
  * @AutoLog
- * public static class IntakeIOInputs {
- *     public TalonFXInputsAutoLogged pivotSignals = new TalonFXInputsAutoLogged();
- *     public TalonFXInputsAutoLogged rollerSignals = new TalonFXInputsAutoLogged();
+ * class IntakeIOInputs {
+ *     public TalonFXInputs pivotSignals = new TalonFXInputs();
+ *     public TalonFXInputs rollerSignals = new TalonFXInputs();
  * }
  * }</pre>
  *

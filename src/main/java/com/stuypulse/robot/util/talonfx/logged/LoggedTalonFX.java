@@ -31,9 +31,9 @@ import java.util.List;
  *
  * <pre>{@code
  * @AutoLog
- * public static class IntakeIOInputs {
+ * class IntakeIOInputs {
  *     public TalonFXInputs pivotInputs = new TalonFXInputs();
- *     public TalonFXInputsAutoLogged rollerInputs = new TalonFXInputs();
+ *     public TalonFXInputs rollerInputs = new TalonFXInputs();
  * }
  * }</pre>
  *

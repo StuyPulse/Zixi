@@ -52,9 +52,11 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 /**
  * Robot Class
  *
- * <p>This is the main class for robot code, instantiated in {@link com.stuypulse.robot.Main} It
- * extends TimedRobot, meaning that the methods in this class are called automatically during
- * specific states of the robot.
+ * <p>This is the main class for robot code, instantiated in {@link com.stuypulse.robot.Main}. It 
+ * extends LoggedOpModeRobot, which automatically manages OpMode selection, initialization, and 
+ * lifecycle. OpModes are constructed when selected on the Driver Station and started when enabled. 
+ * {@link #robotPeriodic()} runs every loop, regardless of robot state or selected OpMode. Mode-specific
+ * periodic logic should be handled within the respective OpMode class.
  */
 public class Robot extends LoggedOpModeRobot {
     private static final Alert allianceMissing =

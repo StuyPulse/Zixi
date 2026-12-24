@@ -52,7 +52,7 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 public final class PathPlannerUtil {
     private PathPlannerUtil() {
         throw new UnsupportedOperationException(
-                "This is a utility class and cannot be instantiated");
+                "This class cannot be instantiated");
     }
 
     /**
