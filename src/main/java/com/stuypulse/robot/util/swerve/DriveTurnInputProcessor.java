@@ -7,6 +7,7 @@ package com.stuypulse.robot.util.swerve;
 import static org.wpilib.units.Units.RadiansPerSecond;
 import static org.wpilib.units.Units.Seconds;
 
+import com.stuypulse.robot.constants.DriverConstants;
 import com.stuypulse.robot.constants.GlobalSettings;
 
 import org.wpilib.command3.button.CommandGamepad;
@@ -80,6 +81,20 @@ public class DriveTurnInputProcessor {
         this.lowPassFilter = LinearFilter.singlePoleIIR(rc, GlobalSettings.DT.in(Seconds));
 
         this.processedAngularVelocity = 0;
+    }
+
+    /**
+     * Constructs a default DriveTurnInputProcessor based on {@link com.stuypulse.robot.constants.DriverConstants} settings.
+     * @param controller Controller to read input from
+     * @return a DriveTurnInputProcessor with default settings
+     */
+    public static DriveTurnInputProcessor getDefaultProcessor(CommandGamepad controller) {
+        return new DriveTurnInputProcessor(
+            controller, 
+            DriverConstants.Driver.Turn.DEADBAND, 
+            DriverConstants.Driver.Turn.POWER,
+            DriverConstants.DriveConstraints.MAX_ANGULAR_VEL,
+            DriverConstants.Driver.Turn.RC);
     }
 
     /**

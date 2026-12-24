@@ -8,6 +8,7 @@ import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.MetersPerSecondPerSecond;
 import static org.wpilib.units.Units.Seconds;
 
+import com.stuypulse.robot.constants.DriverConstants;
 import com.stuypulse.robot.constants.GlobalSettings;
 
 import org.wpilib.command3.button.CommandGamepad;
@@ -95,6 +96,20 @@ public class DriveInputProcessor {
         this.yLowPassFilter = LinearFilter.singlePoleIIR(rc, GlobalSettings.DT.in(Seconds));
 
         this.processedSpeed = Translation2d.ZERO;
+    }
+
+    /**
+     * Constructs a default DriveInputProcessor based on {@link com.stuypulse.robot.constants.DriverConstants} settings.
+     * @param controller Controller to read input from
+     * @return a DriveInputProcessor with default settings
+     */
+    public static DriveInputProcessor getDefaultProcessor(CommandGamepad controller) {
+        return new DriveInputProcessor(controller, 
+            DriverConstants.Driver.Drive.DEADBAND,
+            DriverConstants.Driver.Drive.POWER,
+            DriverConstants.DriveConstraints.MAX_VELOCITY,
+            DriverConstants.DriveConstraints.MAX_ACCEL,
+            DriverConstants.Driver.Drive.RC);
     }
 
     /**
