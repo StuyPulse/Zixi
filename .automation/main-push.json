@@ -1,7 +1,7 @@
 {
-  "message": "perf: collapse all vision enum maps into one (#61)\n\n* perf: collapse all vision enum maps into one\n\n* fix: initialize cameras enum map",
-  "hash": "b14417ecb185157456e15a7212c63b88d17f0cc7",
-  "commitTimestamp": "2026-12-21T20:32:25-05:00",
-  "triggerTimestamp": "2026-12-22T01:32:28.279Z",
+  "message": "Optometrist (#62)\n\n* docs: document vision methods\n\n* docs: io and constants\n\n* fix: missing refs",
+  "hash": "4ce1ee9dbb9d6f30b45b654106fa8de94e81913e",
+  "commitTimestamp": "2026-12-24T05:47:57-05:00",
+  "triggerTimestamp": "2026-12-24T10:48:00.457Z",
   "manuallyTriggered": false
 }
