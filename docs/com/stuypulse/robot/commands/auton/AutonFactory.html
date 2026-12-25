@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798198842744" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798243073743" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -52,7 +52,13 @@ loadScripts(document, 'script');</script>
 <nav role="navigation" class="toc" aria-label="Table of contents">
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
-<li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#" tabindex="0">Description</a>
+<ol class="toc-list">
+<li><a href="#example--heading" tabindex="0">Example:</a></li>
+<li><a href="#pathplanner-example--heading" tabindex="0">PathPlanner example:</a></li>
+<li><a href="#bline-example--heading" tabindex="0">BLine example:</a></li>
+</ol>
+</li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
@@ -85,9 +91,70 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/AutonFactory.html#line-11">AutonFactory</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/AutonFactory.html#line-79">AutonFactory</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Class that stores all auton commands</div>
+<div class="block">Class that stores all auton commands.
+
+<p>Every auton in this class should be a method that returns a <code>Command</code>.
+
+<p>To make a auton without paths like characterization routines, such as SysId, make a method
+that accepts no parameters.
+
+<h2 id="example--heading">Example:</h2>
+
+<pre><code>public Command doNothingAuton() {
+    return Command.sequence().named("Do Nothing");
+}
+</code></pre>
+
+<p>To make a method with paths, make a method that accepts either an array of <code>PathPlannerPath</code>s or an array of <code>Path</code>s depending on the library the auton is using.
+
+<h2 id="pathplanner-example--heading">PathPlanner example:</h2>
+
+Note that swerve does not actually have a "followPath" method, its just an example. The method
+you use will depend on what library you are using. For the time being, swerve has none, since
+PathPlanner still doesn't support Commands v3.
+
+<pre><code>public Command threePath(PathPlannerPath[] paths) {
+    return Command.sequence(
+        swerve.followPath(paths[0]),
+        Command.waitFor(Seconds.of(0.5)),
+        swerve.followPath(paths[1]),
+        swerve.followPath(paths[2])
+    ).named("Three Path");
+}
+</code></pre>
+
+<h2 id="bline-example--heading">BLine example:</h2>
+
+<pre><code>public Command threePath(Path[] paths) {
+    return Command.sequence(
+            swerve.followPath(paths[0]),
+            Command.waitFor(Seconds.of(0.25)),
+            Command.parallel(
+                    swerve.followPath(paths[1]),
+                    Command.waitFor(Seconds.of(0.5))
+            ),
+            Command.waitFor(Seconds.of(0.1)),
+            swerve.followPath(paths[2])
+    ).named("Three Path");
+}
+</code></pre>
+
+<p>For auton registration and scheduling, see <a href="Auton.html" title="class in com.stuypulse.robot.commands.auton"><code>Auton</code></a> and <a href="../../opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes"><code>AutonOpMode</code></a>.
+
+<p>For path loading, command construction, and path displaying, see <a href="BLineAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>BLineAuton</code></a> and <a href="PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>PathPlannerAuton</code></a>.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="Auton.html" title="class in com.stuypulse.robot.commands.auton"><code>Auton</code></a></li>
+<li><a href="BLineAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>BLineAuton</code></a></li>
+<li><a href="PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>PathPlannerAuton</code></a></li>
+<li><a href="../../opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes"><code>AutonOpMode</code></a></li>
+</ul>
+</dd>
+</dl>
 </div>
 </section>
 <section class="summary">
@@ -104,7 +171,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>private final <a href="../../subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></code></div>
 <div class="col-second even-row-color"><code><a href="#swerve" class="member-name-link">swerve</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Add robot subsystems into this constructor for easy access when making autons</div>
+<div class="block">Inject robot subsystems into this constructor for access when making autons</div>
 </div>
 <div class="col-first odd-row-color"><code>private final <a href="../../subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#vision" class="member-name-link">vision</a></code></div>
@@ -137,9 +204,11 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.command3.Command</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#doNothingAuton()" class="member-name-link">doNothingAuton</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">This command does a whole load of nothing...</div>
+</div>
 </div>
 </div>
 </div>
@@ -161,8 +230,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="swerve">
 <h3>swerve</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../../subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/AutonFactory.html#line-13">swerve</a></span></div>
-<div class="block">Add robot subsystems into this constructor for easy access when making autons</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../../subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/AutonFactory.html#line-81">swerve</a></span></div>
+<div class="block">Inject robot subsystems into this constructor for access when making autons</div>
 </div>
 </section>
 </li>
@@ -170,7 +239,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="vision">
 <h3>vision</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../../subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/AutonFactory.html#line-15">vision</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../../subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/AutonFactory.html#line-83">vision</a></span></div>
 </div>
 </section>
 </li>
@@ -186,7 +255,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(com.stuypulse.robot.subsystems.swerve.Swerve,com.stuypulse.robot.subsystems.vision.Vision)">
 <h3>AutonFactory</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/AutonFactory.html#line-17">AutonFactory</a></span><wbr><span class="parameters">(<a href="../../subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a>&nbsp;swerve,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/AutonFactory.html#line-85">AutonFactory</a></span><wbr><span class="parameters">(<a href="../../subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a>&nbsp;swerve,
  <a href="../../subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a>&nbsp;vision)</span></div>
 </div>
 </section>
@@ -203,7 +272,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="doNothingAuton()">
 <h3>doNothingAuton</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/AutonFactory.html#line-22">doNothingAuton</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/AutonFactory.html#line-95">doNothingAuton</a></span>()</div>
+<div class="block">This command does a whole load of nothing... -Ivan Chen</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>A command that does nothing</dd>
+</dl>
 </div>
 </section>
 </li>

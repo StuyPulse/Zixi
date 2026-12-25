@@ -12,7 +12,7 @@
 <script type="text/javascript" src="script-files/script.js"></script>
 <script type="text/javascript" src="script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798198842794" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798243073787" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
 <body class="index-page">
 <script type="text/javascript">const pathtoroot = "./";
 loadScripts(document, 'script');</script>
@@ -150,17 +150,19 @@ axis.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#auto" class="member-name-link">auto</a> - Variable in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#auton" class="member-name-link">auton</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#auton" class="member-name-link">auton</a> - Variable in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#auton" class="member-name-link">auton</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/auton/Auton.html" class="type-name-link" title="interface in com.stuypulse.robot.commands.auton">Auton</a> - Interface in <a href="com/stuypulse/robot/commands/auton/package-summary.html">com.stuypulse.robot.commands.auton</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html" class="type-name-link" title="class in com.stuypulse.robot.commands.auton">Auton</a> - Class in <a href="com/stuypulse/robot/commands/auton/package-summary.html">com.stuypulse.robot.commands.auton</a></dt>
 <dd>
-<div class="block">An autonomous routine that can display its selected paths in a <code>Field2d</code>.</div>
+<div class="block">A named autonomous routine containing a <code>Command</code>.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#%3Cinit%3E(java.lang.String,org.wpilib.command3.Command)" class="member-name-link">Auton(String, Command)</a> - Constructor for class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
+<dd>
+<div class="block">Creates a named auton from a command.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/commands/auton/AutonFactory.html" class="type-name-link" title="class in com.stuypulse.robot.commands.auton">AutonFactory</a> - Class in <a href="com/stuypulse/robot/commands/auton/package-summary.html">com.stuypulse.robot.commands.auton</a></dt>
 <dd>
-<div class="block">Class that stores all auton commands</div>
+<div class="block">Class that stores all auton commands.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/commands/auton/AutonFactory.html#%3Cinit%3E(com.stuypulse.robot.subsystems.swerve.Swerve,com.stuypulse.robot.subsystems.vision.Vision)" class="member-name-link">AutonFactory(Swerve, Vision)</a> - Constructor for class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/AutonFactory.html" title="class in com.stuypulse.robot.commands.auton">AutonFactory</a></dt>
 <dd>&nbsp;</dd>
@@ -201,35 +203,20 @@ axis.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html" class="type-name-link" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a> - Class in <a href="com/stuypulse/robot/commands/auton/package-summary.html">com.stuypulse.robot.commands.auton</a></dt>
 <dd>
-<div class="block">Implementation of <a href="com/stuypulse/robot/commands/auton/Auton.html" title="interface in com.stuypulse.robot.commands.auton"><code>Auton</code></a> using BLine paths</div>
+<div class="block">An <a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton"><code>Auton</code></a> that loads and displays BLine paths.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html#%3Cinit%3E(bline.path.Path%5B%5D,java.lang.String,org.wpilib.command3.Command...)" class="member-name-link">BLineAuton(Path[], String, Command...)</a> - Constructor for class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html#%3Cinit%3E(java.lang.String,java.util.function.Function,java.lang.String...)" class="member-name-link">BLineAuton(String, Function, String...)</a> - Constructor for class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a></dt>
 <dd>
-<div class="block">Creates an auton that previews the given paths and runs the given commands</div>
+<div class="block">Loads BLine paths and passes them to the command factory in the order specified.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#%3Cinit%3E(java.lang.String,java.util.function.Function,java.lang.String...)" class="member-name-link">BLineConfig(String, Function, String...)</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
-<dd>
-<div class="block">Constructs the config for a BLineAuton.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">BLineUtil</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
-<dd>
-<div class="block">Utility methods for loading BLine paths and registering autonomous routines.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.html#%3Cinit%3E()" class="member-name-link">BLineUtil()</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.html" title="class in com.stuypulse.robot.util.auton">BLineUtil</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/AutonFactory.html#bline-example--heading" class="search-tag-link">BLine example:</a> - Section in class com.stuypulse.robot.commands.auton.AutonFactory</dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
+<dt><a href="com/stuypulse/robot/util/auton/BLinePathLoader.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">BLinePathLoader</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
 <dd>
-<div class="block">Associates an autonomous routine name and BLine path names with a factory method that creates
-the corresponding <a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>BLineAuton</code></a>.</div>
+<div class="block">Utility methods for loading BLine paths.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#buildBLineAuton()" class="member-name-link">buildBLineAuton()</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
-<dd>
-<div class="block">Loads the configured paths and passes them to the routine factory.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#buildPathPlannerAuton()" class="member-name-link">buildPathPlannerAuton()</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
-<dd>
-<div class="block">Loads the configured paths and passes them to the routine factory.</div>
-</dd>
+<dt><a href="com/stuypulse/robot/util/auton/BLinePathLoader.html#%3Cinit%3E()" class="member-name-link">BLinePathLoader()</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLinePathLoader.html" title="class in com.stuypulse.robot.util.auton">BLinePathLoader</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#BUZZ_DEBOUNCE" class="member-name-link">BUZZ_DEBOUNCE</a> - Static variable in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionSettings</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.html#BUZZ_INTENSITY" class="member-name-link">BUZZ_INTENSITY</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver</a></dt>
@@ -277,14 +264,18 @@ the corresponding <a href="com/stuypulse/robot/commands/auton/BLineAuton.html" t
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#chooser" class="member-name-link">chooser</a> - Static variable in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#clearPaths()" class="member-name-link">clearPaths()</a> - Method in interface com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#clearPaths()" class="member-name-link">clearPaths()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
 <dd>
-<div class="block">Clear auton path trajectories from elastic</div>
+<div class="block">Clear the auton's path trajectories onm the field, <a href="com/stuypulse/robot/constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a>.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html#clearPaths()" class="member-name-link">clearPaths()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Clear the auton's path trajectories onm the field, <a href="com/stuypulse/robot/constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a>.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html#clearPaths()" class="member-name-link">clearPaths()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Clear the auton's path trajectories onm the field, <a href="com/stuypulse/robot/constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a>.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#clone()" class="member-name-link">clone()</a> - Method in class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html" title="class in com.stuypulse.robot.util.talonfx.logged">TalonFXInputs</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#close()" class="member-name-link">close()</a> - Method in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
@@ -330,10 +321,6 @@ the corresponding <a href="com/stuypulse/robot/commands/auton/BLineAuton.html" t
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/package-summary.html">com.stuypulse.robot.util.talonfx.logged</a> - package com.stuypulse.robot.util.talonfx.logged</dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/package-summary.html">com.stuypulse.robot.util.talonfx.sim</a> - package com.stuypulse.robot.util.talonfx.sim</dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html#command" class="member-name-link">command</a> - Variable in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html#command" class="member-name-link">command</a> - Variable in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/characterization/SwerveFFCharacterization.html#command" class="member-name-link">command</a> - Variable in class com.stuypulse.robot.opmodes.characterization.<a href="com/stuypulse/robot/opmodes/characterization/SwerveFFCharacterization.html" title="class in com.stuypulse.robot.opmodes.characterization">SwerveFFCharacterization</a></dt>
 <dd>&nbsp;</dd>
@@ -425,16 +412,22 @@ routines and subsystem exposed state commands.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./com/stuypulse/robot/subsystems/vision/Vision.CameraEntry.html#param-disconnectedAlerts"><code>disconnectedAlerts</code></a> record component.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#displayPaths()" class="member-name-link">displayPaths()</a> - Method in interface com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#displayPaths()" class="member-name-link">displayPaths()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
 <dd>
-<div class="block">Display auton path trajectories on elastic</div>
+<div class="block">Display the auton's path trajectories on the field, <a href="com/stuypulse/robot/constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a> for previewing the auton.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html#displayPaths()" class="member-name-link">displayPaths()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Display the auton's path trajectories on the field, <a href="com/stuypulse/robot/constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a> for previewing the auton.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html#displayPaths()" class="member-name-link">displayPaths()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Display the auton's path trajectories on the field, <a href="com/stuypulse/robot/constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a> for previewing the auton.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/AutonFactory.html#doNothingAuton()" class="member-name-link">doNothingAuton()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/AutonFactory.html" title="class in com.stuypulse.robot.commands.auton">AutonFactory</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">This command does a whole load of nothing...</div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Swerve.html#DRIVE_BASE_RADIUS" class="member-name-link">DRIVE_BASE_RADIUS</a> - Static variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOSim.html#DRIVE_GEARBOX" class="member-name-link">DRIVE_GEARBOX</a> - Static variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOSim.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOSim</a></dt>
@@ -566,11 +559,23 @@ routines and subsystem exposed state commands.</div>
 <dd>
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#example-heading" class="search-tag-link">Example</a> - Section in class com.stuypulse.robot.commands.auton.Auton</dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html#example-heading" class="search-tag-link">Example</a> - Section in class com.stuypulse.robot.commands.auton.BLineAuton</dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html#example-heading" class="search-tag-link">Example</a> - Section in class com.stuypulse.robot.commands.auton.PathPlannerAuton</dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/commands/auton/AutonFactory.html#example--heading" class="search-tag-link">Example:</a> - Section in class com.stuypulse.robot.commands.auton.AutonFactory</dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html#extension" class="member-name-link">extension</a> - Variable in enum class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html" title="enum class in com.stuypulse.robot.util.auton">AutonUtil.AutonType</a></dt>
 <dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:F">F</h2>
 <dl class="index">
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#failedAutonAlerts" class="member-name-link">failedAutonAlerts</a> - Static variable in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
+<dd>
+<div class="block">Prevent resource leak warnings</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#fallTimeSeconds" class="member-name-link">fallTimeSeconds</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#feedbackConfigs" class="member-name-link">feedbackConfigs</a> - Variable in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
@@ -645,11 +650,7 @@ the value based on the provided default value.</div>
 <dd>
 <div class="block">Returns the measured chassis speeds of the robot.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#getCommand()" class="member-name-link">getCommand()</a> - Method in interface com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html#getCommand()" class="member-name-link">getCommand()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html#getCommand()" class="member-name-link">getCommand()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#getCommand()" class="member-name-link">getCommand()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#getConfiguration()" class="member-name-link">getConfiguration()</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></dt>
 <dd>
@@ -743,6 +744,8 @@ the value based on the provided default value.</div>
 <dd>
 <div class="block">Returns the module states (turn angles and drive velocities) for all of the modules.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#getName()" class="member-name-link">getName()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#getName()" class="member-name-link">getName()</a> - Method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/PeriodicSubsystem.html#getName()" class="member-name-link">getName()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/PeriodicSubsystem.html" title="class in com.stuypulse.robot.util">PeriodicSubsystem</a></dt>
@@ -1081,19 +1084,19 @@ the first string into the second one, in order to check how similar a string is 
 <div class="block">Call once AFTER configuring the motors to link the orientation of this motor to a reference
 motor.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.html#load(java.lang.String)" class="member-name-link">load(String)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.html" title="class in com.stuypulse.robot.util.auton">BLineUtil</a></dt>
+<dt><a href="com/stuypulse/robot/util/auton/BLinePathLoader.html#load(java.lang.String)" class="member-name-link">load(String)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLinePathLoader.html" title="class in com.stuypulse.robot.util.auton">BLinePathLoader</a></dt>
 <dd>
 <div class="block">Loads a BLine path by name.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html#load(java.lang.String)" class="member-name-link">load(String)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil</a></dt>
+<dt><a href="com/stuypulse/robot/util/auton/PathPlannerPathLoader.html#load(java.lang.String)" class="member-name-link">load(String)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerPathLoader.html" title="class in com.stuypulse.robot.util.auton">PathPlannerPathLoader</a></dt>
 <dd>
 <div class="block">Loads a PathPlanner path by name.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.html#loadPaths(java.lang.String...)" class="member-name-link">loadPaths(String...)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.html" title="class in com.stuypulse.robot.util.auton">BLineUtil</a></dt>
+<dt><a href="com/stuypulse/robot/util/auton/BLinePathLoader.html#loadPaths(java.lang.String...)" class="member-name-link">loadPaths(String...)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLinePathLoader.html" title="class in com.stuypulse.robot.util.auton">BLinePathLoader</a></dt>
 <dd>
 <div class="block">Loads multiple BLine paths in the order given.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html#loadPaths(java.lang.String...)" class="member-name-link">loadPaths(String...)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil</a></dt>
+<dt><a href="com/stuypulse/robot/util/auton/PathPlannerPathLoader.html#loadPaths(java.lang.String...)" class="member-name-link">loadPaths(String...)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerPathLoader.html" title="class in com.stuypulse.robot.util.auton">PathPlannerPathLoader</a></dt>
 <dd>
 <div class="block">Loads multiple PathPlanner paths in the order given.</div>
 </dd>
@@ -1213,18 +1216,12 @@ and CANdi (PWM 1).</div>
 </dl>
 <h2 class="title" id="I:N">N</h2>
 <dl class="index">
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#name" class="member-name-link">name</a> - Variable in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#name" class="member-name-link">name</a> - Variable in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#name" class="member-name-link">name</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#name" class="member-name-link">name</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/PeriodicSubsystem.html#name" class="member-name-link">name</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/PeriodicSubsystem.html" title="class in com.stuypulse.robot.util">PeriodicSubsystem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#noPaths(org.wpilib.command3.Command)" class="member-name-link">noPaths(Command)</a> - Static method in interface com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></dt>
-<dd>
-<div class="block">Used to construct autons with no paths such as sysid characterization routines</div>
-</dd>
 </dl>
 <h2 class="title" id="I:O">O</h2>
 <dl class="index">
@@ -1281,34 +1278,23 @@ and CANdi (PWM 1).</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" class="type-name-link" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a> - Class in <a href="com/stuypulse/robot/commands/auton/package-summary.html">com.stuypulse.robot.commands.auton</a></dt>
 <dd>
-<div class="block">Implementation of <a href="com/stuypulse/robot/commands/auton/Auton.html" title="interface in com.stuypulse.robot.commands.auton"><code>Auton</code></a> using PathPlanner paths</div>
+<div class="block">An <a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton"><code>Auton</code></a> that loads and displays PathPlanner paths.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html#%3Cinit%3E(com.pathplanner.lib.path.PathPlannerPath%5B%5D,java.lang.String,org.wpilib.command3.Command...)" class="member-name-link">PathPlannerAuton(PathPlannerPath[], String, Command...)</a> - Constructor for class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html#%3Cinit%3E(java.lang.String,java.util.function.Function,java.lang.String...)" class="member-name-link">PathPlannerAuton(String, Function, String...)</a> - Constructor for class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></dt>
 <dd>
-<div class="block">Creates an auton that previews the given paths and runs the given commands</div>
+<div class="block">Loads PathPlanner paths and passes them to the command factory in the order specified.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#%3Cinit%3E(java.lang.String,java.util.function.Function,java.lang.String...)" class="member-name-link">PathPlannerConfig(String, Function, String...)</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
-<dd>
-<div class="block">Constructs the config for a PathPlannerAuton.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
-<dd>
-<div class="block">Utility methods for loading PathPlanner paths and registering autonomous routines.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html#%3Cinit%3E()" class="member-name-link">PathPlannerUtil()</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/AutonFactory.html#pathplanner-example--heading" class="search-tag-link">PathPlanner example:</a> - Section in class com.stuypulse.robot.commands.auton.AutonFactory</dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
+<dt><a href="com/stuypulse/robot/util/auton/PathPlannerPathLoader.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">PathPlannerPathLoader</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
 <dd>
-<div class="block">Associates an autonomous routine name and PathPlanner path names with a factory method that
-creates the corresponding <a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>PathPlannerAuton</code></a>.</div>
+<div class="block">Utility methods for loading PathPlanner paths.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/util/auton/PathPlannerPathLoader.html#%3Cinit%3E()" class="member-name-link">PathPlannerPathLoader()</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerPathLoader.html" title="class in com.stuypulse.robot.util.auton">PathPlannerPathLoader</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html#paths" class="member-name-link">paths</a> - Variable in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html#paths" class="member-name-link">paths</a> - Variable in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#paths" class="member-name-link">paths</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#paths" class="member-name-link">paths</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Module.html#periodic()" class="member-name-link">periodic()</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Module.html" title="class in com.stuypulse.robot.subsystems.swerve">Module</a></dt>
 <dd>&nbsp;</dd>
@@ -1454,35 +1440,19 @@ the value.</div>
 <dd>
 <div class="block">Refeshes the simulation state of the motor.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#register()" class="member-name-link">register()</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#register()" class="member-name-link">register()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
 <dd>
 <div class="block">Registers this routine with <a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes"><code>AutonOpMode</code></a>'s internal chooser.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#register()" class="member-name-link">register()</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#register(org.littletonrobotics.junction.networktables.LoggedNetworkChooser)" class="member-name-link">register(LoggedNetworkChooser)</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
 <dd>
-<div class="block">Registers this routine with <a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes"><code>AutonOpMode</code></a>'s internal chooser.</div>
+<div class="block">Adds this routine to a <code>LoggedNetworkChooser</code>.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#register(org.littletonrobotics.junction.networktables.LoggedNetworkChooser)" class="member-name-link">register(LoggedNetworkChooser)</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
-<dd>
-<div class="block">Adds this routine to a <code>LoggedNetworkChooser</code> under the configured name.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#register(org.littletonrobotics.junction.networktables.LoggedNetworkChooser)" class="member-name-link">register(LoggedNetworkChooser)</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
-<dd>
-<div class="block">Adds this routine to a <code>LoggedNetworkChooser</code> under the configured name.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#registerDefault()" class="member-name-link">registerDefault()</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#registerDefault()" class="member-name-link">registerDefault()</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
 <dd>
 <div class="block">Registers this routine as the default with <a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes"><code>AutonOpMode</code></a>'s internal chooser.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#registerDefault()" class="member-name-link">registerDefault()</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
-<dd>
-<div class="block">Registers this routine as the default with <a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes"><code>AutonOpMode</code></a>'s internal chooser.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#registerDefault(org.littletonrobotics.junction.networktables.LoggedNetworkChooser)" class="member-name-link">registerDefault(LoggedNetworkChooser)</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
-<dd>
-<div class="block">Adds this routine as the default option in a <code>LoggedNetworkChooser</code>.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#registerDefault(org.littletonrobotics.junction.networktables.LoggedNetworkChooser)" class="member-name-link">registerDefault(LoggedNetworkChooser)</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#registerDefault(org.littletonrobotics.junction.networktables.LoggedNetworkChooser)" class="member-name-link">registerDefault(LoggedNetworkChooser)</a> - Method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
 <dd>
 <div class="block">Adds this routine to a <code>LoggedNetworkChooser</code> as its default option.</div>
 </dd>
@@ -1734,7 +1704,7 @@ as a robot visualizer or 3D simulator.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/AutonFactory.html#swerve" class="member-name-link">swerve</a> - Variable in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/AutonFactory.html" title="class in com.stuypulse.robot.commands.auton">AutonFactory</a></dt>
 <dd>
-<div class="block">Add robot subsystems into this constructor for easy access when making autons</div>
+<div class="block">Inject robot subsystems into this constructor for access when making autons</div>
 </dd>
 <dt><a href="com/stuypulse/robot/opmodes/characterization/SwerveFFCharacterization.html#swerve" class="member-name-link">swerve</a> - Variable in class com.stuypulse.robot.opmodes.characterization.<a href="com/stuypulse/robot/opmodes/characterization/SwerveFFCharacterization.html" title="class in com.stuypulse.robot.opmodes.characterization">SwerveFFCharacterization</a></dt>
 <dd>&nbsp;</dd>
@@ -2057,15 +2027,15 @@ last update.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html#updating-inputs-heading" class="search-tag-link">Updating Inputs</a> - Section in class com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX</dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.html#usage-heading" class="search-tag-link">Usage</a> - Section in class com.stuypulse.robot.util.auton.BLineUtil</dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html#usage-heading" class="search-tag-link">Usage</a> - Section in class com.stuypulse.robot.util.auton.PathPlannerUtil</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html#usage-heading" class="search-tag-link">Usage</a> - Section in class com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX</dt>
 <dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:V">V</h2>
 <dl class="index">
+<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#validatePaths(java.lang.String,T%5B%5D,java.lang.String%5B%5D)" class="member-name-link">validatePaths(String, T[], String[])</a> - Static method in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></dt>
+<dd>
+<div class="block">Checks loaded paths and alerts the driver station if any failed to load.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>

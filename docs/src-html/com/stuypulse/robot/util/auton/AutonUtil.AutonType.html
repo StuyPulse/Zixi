@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.util.auton, class: AutonUtil, enum: AutonType">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798198842821" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798243073807" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -121,34 +121,36 @@
 <span class="source-line-no">108</span><span id="line-108">     * @param first The first string</span>
 <span class="source-line-no">109</span><span id="line-109">     * @param second The second string</span>
 <span class="source-line-no">110</span><span id="line-110">     * @return The Levenshtein distance</span>
-<span class="source-line-no">111</span><span id="line-111">     * @see &lt;a href="https://en.wikipedia.org/wiki/Levenshtein_distance"&gt;&lt;/a&gt;</span>
-<span class="source-line-no">112</span><span id="line-112">     * @see &lt;a</span>
-<span class="source-line-no">113</span><span id="line-113">     *     href="https://medium.com/@erayaraz10/the-levenshtein-distance-algorithm-cf6407d25d16"&gt;&lt;/a&gt;</span>
-<span class="source-line-no">114</span><span id="line-114">     */</span>
-<span class="source-line-no">115</span><span id="line-115">    private static int levenshteinDistance(String first, String second) {</span>
-<span class="source-line-no">116</span><span id="line-116">        int[] previous = new int[second.length() + 1];</span>
-<span class="source-line-no">117</span><span id="line-117">        int[] current = new int[second.length() + 1];</span>
-<span class="source-line-no">118</span><span id="line-118">        for (int secondIndex = 0; secondIndex &lt;= second.length(); secondIndex++) {</span>
-<span class="source-line-no">119</span><span id="line-119">            previous[secondIndex] = secondIndex;</span>
-<span class="source-line-no">120</span><span id="line-120">        }</span>
-<span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">        for (int firstIndex = 1; firstIndex &lt;= first.length(); firstIndex++) {</span>
-<span class="source-line-no">123</span><span id="line-123">            current[0] = firstIndex;</span>
-<span class="source-line-no">124</span><span id="line-124">            for (int secondIndex = 1; secondIndex &lt;= second.length(); secondIndex++) {</span>
-<span class="source-line-no">125</span><span id="line-125">                int substitutionCost =</span>
-<span class="source-line-no">126</span><span id="line-126">                        first.charAt(firstIndex - 1) == second.charAt(secondIndex - 1) ? 0 : 1;</span>
-<span class="source-line-no">127</span><span id="line-127">                current[secondIndex] =</span>
-<span class="source-line-no">128</span><span id="line-128">                        Math.min(</span>
-<span class="source-line-no">129</span><span id="line-129">                                Math.min(previous[secondIndex] + 1, current[secondIndex - 1] + 1),</span>
-<span class="source-line-no">130</span><span id="line-130">                                previous[secondIndex - 1] + substitutionCost);</span>
-<span class="source-line-no">131</span><span id="line-131">            }</span>
-<span class="source-line-no">132</span><span id="line-132">            int[] swap = previous;</span>
-<span class="source-line-no">133</span><span id="line-133">            previous = current;</span>
-<span class="source-line-no">134</span><span id="line-134">            current = swap;</span>
-<span class="source-line-no">135</span><span id="line-135">        }</span>
-<span class="source-line-no">136</span><span id="line-136">        return previous[second.length()];</span>
-<span class="source-line-no">137</span><span id="line-137">    }</span>
-<span class="source-line-no">138</span><span id="line-138">}</span>
+<span class="source-line-no">111</span><span id="line-111">     * @see &lt;a href="https://en.wikipedia.org/wiki/Levenshtein_distance"&gt;Levenshtein Distance -</span>
+<span class="source-line-no">112</span><span id="line-112">     *     Wikipedia&lt;/a&gt;</span>
+<span class="source-line-no">113</span><span id="line-113">     * @see &lt;a</span>
+<span class="source-line-no">114</span><span id="line-114">     *     href="https://medium.com/@erayaraz10/the-levenshtein-distance-algorithm-cf6407d25d16"&gt;The</span>
+<span class="source-line-no">115</span><span id="line-115">     *     Levenshtein Distance Algorithm - Medium&lt;/a&gt;</span>
+<span class="source-line-no">116</span><span id="line-116">     */</span>
+<span class="source-line-no">117</span><span id="line-117">    private static int levenshteinDistance(String first, String second) {</span>
+<span class="source-line-no">118</span><span id="line-118">        int[] previous = new int[second.length() + 1];</span>
+<span class="source-line-no">119</span><span id="line-119">        int[] current = new int[second.length() + 1];</span>
+<span class="source-line-no">120</span><span id="line-120">        for (int secondIndex = 0; secondIndex &lt;= second.length(); secondIndex++) {</span>
+<span class="source-line-no">121</span><span id="line-121">            previous[secondIndex] = secondIndex;</span>
+<span class="source-line-no">122</span><span id="line-122">        }</span>
+<span class="source-line-no">123</span><span id="line-123"></span>
+<span class="source-line-no">124</span><span id="line-124">        for (int firstIndex = 1; firstIndex &lt;= first.length(); firstIndex++) {</span>
+<span class="source-line-no">125</span><span id="line-125">            current[0] = firstIndex;</span>
+<span class="source-line-no">126</span><span id="line-126">            for (int secondIndex = 1; secondIndex &lt;= second.length(); secondIndex++) {</span>
+<span class="source-line-no">127</span><span id="line-127">                int substitutionCost =</span>
+<span class="source-line-no">128</span><span id="line-128">                        first.charAt(firstIndex - 1) == second.charAt(secondIndex - 1) ? 0 : 1;</span>
+<span class="source-line-no">129</span><span id="line-129">                current[secondIndex] =</span>
+<span class="source-line-no">130</span><span id="line-130">                        Math.min(</span>
+<span class="source-line-no">131</span><span id="line-131">                                Math.min(previous[secondIndex] + 1, current[secondIndex - 1] + 1),</span>
+<span class="source-line-no">132</span><span id="line-132">                                previous[secondIndex - 1] + substitutionCost);</span>
+<span class="source-line-no">133</span><span id="line-133">            }</span>
+<span class="source-line-no">134</span><span id="line-134">            int[] swap = previous;</span>
+<span class="source-line-no">135</span><span id="line-135">            previous = current;</span>
+<span class="source-line-no">136</span><span id="line-136">            current = swap;</span>
+<span class="source-line-no">137</span><span id="line-137">        }</span>
+<span class="source-line-no">138</span><span id="line-138">        return previous[second.length()];</span>
+<span class="source-line-no">139</span><span id="line-139">    }</span>
+<span class="source-line-no">140</span><span id="line-140">}</span>
 
 
 

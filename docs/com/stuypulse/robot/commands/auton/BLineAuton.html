@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798198842744" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798243073744" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -52,26 +52,28 @@ loadScripts(document, 'script');</script>
 <nav role="navigation" class="toc" aria-label="Table of contents">
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
-<li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#" tabindex="0">Description</a>
+<ol class="toc-list">
+<li><a href="#example-heading" tabindex="0">Example</a></li>
+</ol>
+</li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
 <li><a href="#paths" tabindex="0">paths</a></li>
-<li><a href="#command" tabindex="0">command</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(bline.path.Path%5B%5D,java.lang.String,org.wpilib.command3.Command...)" tabindex="0">BLineAuton(Path[], String, Command...)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,java.util.function.Function,java.lang.String...)" tabindex="0">BLineAuton(String, Function, String...)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#displayPaths()" tabindex="0">displayPaths()</a></li>
 <li><a href="#clearPaths()" tabindex="0">clearPaths()</a></li>
-<li><a href="#getCommand()" tabindex="0">getCommand()</a></li>
 </ol>
 </li>
 </ol>
@@ -82,19 +84,45 @@ loadScripts(document, 'script');</script>
 <h1 title="Class BLineAuton" class="title">Class BLineAuton</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="Auton.html" title="class in com.stuypulse.robot.commands.auton">com.stuypulse.robot.commands.auton.Auton</a>
 <div class="inheritance">com.stuypulse.robot.commands.auton.BLineAuton</div>
 </div>
+</div>
 <section class="class-description" id="class-description">
-<dl class="notes">
-<dt>All Implemented Interfaces:</dt>
-<dd><code><a href="Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></code></dd>
-</dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-22">BLineAuton</a></span>
-<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
-implements <a href="Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></span></div>
-<div class="block">Implementation of <a href="Auton.html" title="interface in com.stuypulse.robot.commands.auton"><code>Auton</code></a> using BLine paths</div>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-46">BLineAuton</a></span>
+<span class="extends-implements">extends <a href="Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></span></div>
+<div class="block">An <a href="Auton.html" title="class in com.stuypulse.robot.commands.auton"><code>Auton</code></a> that loads and displays BLine paths.
+
+<p>Construct this auton in <code>Robot.configureAutons()</code> with a name, a command factory method,
+and the path names in the order the factory expects. The constructor loads the BLine paths and
+passes the resulting <code>Path</code> array to the factory method.
+
+<p>The auton stores the loaded paths for field visualization and the generated command for
+autonomous execution. Register it using the methods inherited from <a href="Auton.html" title="class in com.stuypulse.robot.commands.auton"><code>Auton</code></a>.
+
+<h2 id="example-heading">Example</h2>
+
+<pre><code>AutonFactory factory = new AutonFactory(swerve, vision);
+
+BLineAuton threePathBLine = new BLineAuton("Three Path BLine", factory::threePath, "Start", "Middle", "End");
+threePathBLine.register();
+</code></pre>
+
+<p>This class loads BLine paths by name and passes them to auton factory methods, which construct
+the corresponding <code>Command</code>. When an auton is selected, the loaded paths are used to
+display a field preview on <a href="../../constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a>, which
+can be viewed on any dashboard.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="AutonFactory.html" title="class in com.stuypulse.robot.commands.auton"><code>AutonFactory</code></a></li>
+<li><a href="../../util/auton/BLinePathLoader.html" title="class in com.stuypulse.robot.util.auton"><code>BLinePathLoader</code></a></li>
+</ul>
+</dd>
+</dl>
 </div>
 </section>
 <section class="summary">
@@ -108,13 +136,13 @@ implements <a href="Auton.html" title="interface in com.stuypulse.robot.commands
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private final org.wpilib.command3.Command</code></div>
-<div class="col-second even-row-color"><code><a href="#command" class="member-name-link">command</a></code></div>
+<div class="col-first even-row-color"><code>private final bline.path.Path[]</code></div>
+<div class="col-second even-row-color"><code><a href="#paths" class="member-name-link">paths</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;bline.path.Path&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#paths" class="member-name-link">paths</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
 </div>
+<div class="inherited-list">
+<h3 id="fields-inherited-from-class-com.stuypulse.robot.commands.auton.Auton">Fields inherited from class&nbsp;<a href="Auton.html#field-summary" title="class in com.stuypulse.robot.commands.auton">Auton</a></h3>
+<code><a href="Auton.html#name">name</a></code></div>
 </section>
 </li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
@@ -125,11 +153,11 @@ implements <a href="Auton.html" title="interface in com.stuypulse.robot.commands
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(bline.path.Path%5B%5D,java.lang.String,org.wpilib.command3.Command...)" class="member-name-link">BLineAuton</a><wbr>(bline.path.Path[]&nbsp;paths,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- org.wpilib.command3.Command...&nbsp;commands)</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,java.util.function.Function,java.lang.String...)" class="member-name-link">BLineAuton</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;bline.path.Path[], org.wpilib.command3.Command&gt;&nbsp;commandFactory,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;paths)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an auton that previews the given paths and runs the given commands</div>
+<div class="block">Loads BLine paths and passes them to the command factory in the order specified.</div>
 </div>
 </div>
 </section>
@@ -148,19 +176,19 @@ implements <a href="Auton.html" title="interface in com.stuypulse.robot.commands
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearPaths()" class="member-name-link">clearPaths</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Clear auton path trajectories from elastic</div>
+<div class="block">Clear the auton's path trajectories onm the field, <a href="../../constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#displayPaths()" class="member-name-link">displayPaths</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Display auton path trajectories on elastic</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.command3.Command</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCommand()" class="member-name-link">getCommand</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="block">Display the auton's path trajectories on the field, <a href="../../constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a> for previewing the auton.</div>
 </div>
 </div>
 </div>
+</div>
+<div class="inherited-list">
+<h3 id="methods-inherited-from-class-com.stuypulse.robot.commands.auton.Auton">Methods inherited from class&nbsp;<a href="Auton.html#method-summary" title="class in com.stuypulse.robot.commands.auton">Auton</a></h3>
+<code><a href="Auton.html#getCommand()" title="getCommand()">getCommand</a>, <a href="Auton.html#getName()" title="getName()">getName</a>, <a href="Auton.html#register()" title="register()">register</a>, <a href="Auton.html#register(org.littletonrobotics.junction.networktables.LoggedNetworkChooser)" title="register(LoggedNetworkChooser)">register</a>, <a href="Auton.html#registerDefault()" title="registerDefault()">registerDefault</a>, <a href="Auton.html#registerDefault(org.littletonrobotics.junction.networktables.LoggedNetworkChooser)" title="registerDefault(LoggedNetworkChooser)">registerDefault</a>, <a href="Auton.html#validatePaths(java.lang.String,T%5B%5D,java.lang.String%5B%5D)" title="validatePaths(String, T[], String[])">validatePaths</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -179,15 +207,7 @@ implements <a href="Auton.html" title="interface in com.stuypulse.robot.commands
 <section class="detail" id="paths">
 <h3>paths</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;bline.path.Path&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-23">paths</a></span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="command">
-<h3>command</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-25">command</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">bline.path.Path[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-47">paths</a></span></div>
 </div>
 </section>
 </li>
@@ -200,18 +220,18 @@ implements <a href="Auton.html" title="interface in com.stuypulse.robot.commands
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(bline.path.Path[],java.lang.String,org.wpilib.command3.Command...)">
+<section class="detail" id="&lt;init&gt;(java.lang.String,java.util.function.Function,java.lang.String...)">
 <h3>BLineAuton</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-34">BLineAuton</a></span><wbr><span class="parameters">(bline.path.Path[]&nbsp;paths,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- org.wpilib.command3.Command...&nbsp;commands)</span></div>
-<div class="block">Creates an auton that previews the given paths and runs the given commands</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-56">BLineAuton</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;bline.path.Path[], org.wpilib.command3.Command&gt;&nbsp;commandFactory,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;paths)</span></div>
+<div class="block">Loads BLine paths and passes them to the command factory in the order specified.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>paths</code> - Paths to preview</dd>
-<dd><code>name</code> - Name of auton command given to scheduler</dd>
-<dd><code>commands</code> - Auton command seqeunce</dd>
+<dd><code>name</code> - The name of the command, which will be passed in the auton chooser</dd>
+<dd><code>commandFactory</code> - A function that builds the <code>Command</code> from the loaded paths</dd>
+<dd><code>paths</code> - The names of the BLine paths used in the auton command</dd>
 </dl>
 </div>
 </section>
@@ -228,12 +248,11 @@ implements <a href="Auton.html" title="interface in com.stuypulse.robot.commands
 <section class="detail" id="displayPaths()">
 <h3>displayPaths</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-42">displayPaths</a></span>()</div>
-<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="Auton.html#displayPaths()">Auton</a></code></span></div>
-<div class="block">Display auton path trajectories on elastic</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-66">displayPaths</a></span>()</div>
+<div class="block">Display the auton's path trajectories on the field, <a href="../../constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a> for previewing the auton.</div>
 <dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="Auton.html#displayPaths()">displayPaths</a></code>&nbsp;in interface&nbsp;<code><a href="Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></code></dd>
+<dt>Overrides:</dt>
+<dd><code><a href="Auton.html#displayPaths()">displayPaths</a></code>&nbsp;in class&nbsp;<code><a href="Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></code></dd>
 </dl>
 </div>
 </section>
@@ -242,26 +261,11 @@ implements <a href="Auton.html" title="interface in com.stuypulse.robot.commands
 <section class="detail" id="clearPaths()">
 <h3>clearPaths</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-50">clearPaths</a></span>()</div>
-<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="Auton.html#clearPaths()">Auton</a></code></span></div>
-<div class="block">Clear auton path trajectories from elastic</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-76">clearPaths</a></span>()</div>
+<div class="block">Clear the auton's path trajectories onm the field, <a href="../../constants/FieldConstants.html#FIELD_2D"><code>FieldConstants.FIELD_2D</code></a>.</div>
 <dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="Auton.html#clearPaths()">clearPaths</a></code>&nbsp;in interface&nbsp;<code><a href="Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></code></dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getCommand()">
-<h3>getCommand</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/BLineAuton.html#line-59">getCommand</a></span>()</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="Auton.html#getCommand()">getCommand</a></code>&nbsp;in interface&nbsp;<code><a href="Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></code></dd>
-<dt>Returns:</dt>
-<dd>The auton command to be scheduled</dd>
+<dt>Overrides:</dt>
+<dd><code><a href="Auton.html#clearPaths()">clearPaths</a></code>&nbsp;in class&nbsp;<code><a href="Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></code></dd>
 </dl>
 </div>
 </section>

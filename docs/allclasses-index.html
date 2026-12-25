@@ -12,7 +12,7 @@
 <script type="text/javascript" src="script-files/script.js"></script>
 <script type="text/javascript" src="script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798198842739" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798243073740" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
 <body class="all-classes-index-page">
 <script type="text/javascript">const pathtoroot = "./";
 loadScripts(document, 'script');</script>
@@ -60,13 +60,13 @@ loadScripts(document, 'script');</script>
 <div class="block">An asymmetric debouncer for boolean streams that uses independent durations between rising edge
 (false -&gt; true) and falling edge (true -&gt; false) transitions.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/commands/auton/Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">An autonomous routine that can display its selected paths in a <code>Field2d</code>.</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton">Auton</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A named autonomous routine containing a <code>Command</code>.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/commands/auton/AutonFactory.html" title="class in com.stuypulse.robot.commands.auton">AutonFactory</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Class that stores all auton commands</div>
+<div class="block">Class that stores all auton commands.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
@@ -80,114 +80,104 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Implementation of <a href="com/stuypulse/robot/commands/auton/Auton.html" title="interface in com.stuypulse.robot.commands.auton"><code>Auton</code></a> using BLine paths</div>
+<div class="block">An <a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton"><code>Auton</code></a> that loads and displays BLine paths.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/auton/BLineUtil.html" title="class in com.stuypulse.robot.util.auton">BLineUtil</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/auton/BLinePathLoader.html" title="class in com.stuypulse.robot.util.auton">BLinePathLoader</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Utility methods for loading BLine paths and registering autonomous routines.</div>
+<div class="block">Utility methods for loading BLine paths.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Associates an autonomous routine name and BLine path names with a factory method that creates
-the corresponding <a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>BLineAuton</code></a>.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Wrapper class for configuring CANCoder encoders</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/commands/CompoundCommands.html" title="interface in com.stuypulse.robot.commands">CompoundCommands</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/commands/CompoundCommands.html" title="interface in com.stuypulse.robot.commands">CompoundCommands</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">Interface for all the command routines that utilize some combination of subsystem command
 routines and subsystem exposed state commands.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/opmodes/DefaultUtility.html" title="class in com.stuypulse.robot.opmodes">DefaultUtility</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/DriverConstants.html" title="interface in com.stuypulse.robot.constants">DriverConstants</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/DriverConstants.DriveConstraints.html" title="interface in com.stuypulse.robot.constants">DriverConstants.DriveConstraints</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/opmodes/DefaultUtility.html" title="class in com.stuypulse.robot.opmodes">DefaultUtility</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/DriverConstants.html" title="interface in com.stuypulse.robot.constants">DriverConstants</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/DriverConstants.Driver.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/DriverConstants.DriveConstraints.html" title="interface in com.stuypulse.robot.constants">DriverConstants.DriveConstraints</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Rotation.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Rotation</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/DriverConstants.Driver.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Rotation.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Rotation</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">Default settings for <a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve"><code>SwerveRotationInputProcessor</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Translation.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Translation</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Translation.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Translation</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">Default settings for <a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve"><code>SwerveTranslationInputProcessor</code></a>.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/opmodes/DriverTeleop.html" title="class in com.stuypulse.robot.opmodes">DriverTeleop</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/FieldConstants.html" title="interface in com.stuypulse.robot.constants">FieldConstants</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/GlobalPorts.html" title="interface in com.stuypulse.robot.constants">GlobalPorts</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/opmodes/DriverTeleop.html" title="class in com.stuypulse.robot.opmodes">DriverTeleop</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/FieldConstants.html" title="interface in com.stuypulse.robot.constants">FieldConstants</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/GlobalPorts.html" title="interface in com.stuypulse.robot.constants">GlobalPorts</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">This file contains the different hardware ports of hardware not belonging to a particular
 subsystem.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/GlobalSettings.html" title="interface in com.stuypulse.robot.constants">GlobalSettings</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/GlobalSettings.html" title="interface in com.stuypulse.robot.constants">GlobalSettings</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">File containing non-subsystem settings for the robot.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/GlobalSettings.EnabledSubsystems.html" title="interface in com.stuypulse.robot.constants">GlobalSettings.EnabledSubsystems</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/constants/GlobalSettings.EnabledSubsystems.html" title="interface in com.stuypulse.robot.constants">GlobalSettings.EnabledSubsystems</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">Uses a <code>LoggedNetworkBoolean</code> for each subsystem to add subsystem toggling
 functionality from external dashboards.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/subsystems/swerve/GyroIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">GyroIO</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/GyroIO.GyroIOInputs.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIO.GyroIOInputs</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">&nbsp;</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/subsystems/swerve/GyroIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">GyroIO</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/GyroIO.GyroIOInputs.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIO.GyroIOInputs</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">IO implementation for Pigeon 2.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html" title="class in com.stuypulse.robot.util.talonfx.logged">LoggedTalonFX</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html" title="class in com.stuypulse.robot.util.talonfx.logged">LoggedTalonFX</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">A <code>TalonFX</code> motor controller with built-in signal logging for AdvantageKit.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html" title="class in com.stuypulse.robot.util.talonfx.logged">LogTableUtil</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html" title="class in com.stuypulse.robot.util.talonfx.logged">LogTableUtil</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Contains utility methods for reading and writing dynamically typed values to and from a <code>LogTable</code>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/Main.html" title="class in com.stuypulse.robot">Main</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/Main.html" title="class in com.stuypulse.robot">Main</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Main Class</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/Module.html" title="class in com.stuypulse.robot.subsystems.swerve">Module</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">ModuleIO</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.ModuleIOInputs.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIO.ModuleIOInputs</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOSim.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOSim</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/Module.html" title="class in com.stuypulse.robot.subsystems.swerve">Module</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">ModuleIO</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.ModuleIOInputs.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIO.ModuleIOInputs</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOSim.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOSim</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Physics sim implementation of module IO.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFX</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFX</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Module IO implementation for Talon FX drive motor controller, Talon FX turn motor controller, and
 CANcoder.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFXS</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFXS</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Module IO implementation for Talon FXS drive motor controller, Talon FXS turn motor controller,
 and CANdi (PWM 1).</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Implementation of <a href="com/stuypulse/robot/commands/auton/Auton.html" title="interface in com.stuypulse.robot.commands.auton"><code>Auton</code></a> using PathPlanner paths</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Utility methods for loading PathPlanner paths and registering autonomous routines.</div>
+<div class="block">An <a href="com/stuypulse/robot/commands/auton/Auton.html" title="class in com.stuypulse.robot.commands.auton"><code>Auton</code></a> that loads and displays PathPlanner paths.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/auton/PathPlannerPathLoader.html" title="class in com.stuypulse.robot.util.auton">PathPlannerPathLoader</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Associates an autonomous routine name and PathPlanner path names with a factory method that
-creates the corresponding <a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>PathPlannerAuton</code></a>.</div>
+<div class="block">Utility methods for loading PathPlanner paths.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/stuypulse/robot/util/PeriodicSubsystem.html" title="class in com.stuypulse.robot.util">PeriodicSubsystem</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
