@@ -68,7 +68,7 @@ public class DriveInputProcessor {
      *     input to
      * @param maxAccelerationMetersPerSecondSquared The maximum acceleration, in meters per second
      *     squared, to apply to the input
-     * @param rcSeconds The time constant, in seconds, for the low pass filter
+     * @param lowPassTimeConstantSeconds The time constant, in seconds, for the low pass filter
      */
     public DriveInputProcessor(
             CommandGamepad controller,
@@ -76,7 +76,7 @@ public class DriveInputProcessor {
             double power,
             double maxVelocityMetersPerSecond,
             double maxAccelerationMetersPerSecondSquared,
-            double rcSeconds) {
+            double lowPassTimeConstantSeconds) {
         this.controller = controller;
         this.deadband = deadband;
         this.power = power;
@@ -84,8 +84,12 @@ public class DriveInputProcessor {
 
         this.xRateLimiter = new SlewRateLimiter(maxAccelerationMetersPerSecondSquared);
         this.yRateLimiter = new SlewRateLimiter(maxAccelerationMetersPerSecondSquared);
-        this.xLowPassFilter = LinearFilter.singlePoleIIR(rcSeconds, GlobalSettings.DT.in(Seconds));
-        this.yLowPassFilter = LinearFilter.singlePoleIIR(rcSeconds, GlobalSettings.DT.in(Seconds));
+        this.xLowPassFilter =
+                LinearFilter.singlePoleIIR(
+                        lowPassTimeConstantSeconds, GlobalSettings.DT.in(Seconds));
+        this.yLowPassFilter =
+                LinearFilter.singlePoleIIR(
+                        lowPassTimeConstantSeconds, GlobalSettings.DT.in(Seconds));
 
         this.processedSpeed = Translation2d.ZERO;
     }
@@ -98,7 +102,7 @@ public class DriveInputProcessor {
      * @param power The power to apply to the input
      * @param maxVelocity The maximum linear velocity to scale the input to
      * @param maxAcceleration The maximum acceleration on each axis
-     * @param rc The time constant for the low-pass filter
+     * @param lowPassTimeConstant The time constant for the low-pass filter
      */
     public DriveInputProcessor(
             CommandGamepad controller,
@@ -106,14 +110,14 @@ public class DriveInputProcessor {
             double power,
             LinearVelocity maxVelocity,
             LinearAcceleration maxAcceleration,
-            Time rc) {
+            Time lowPassTimeConstant) {
         this(
                 controller,
                 deadband,
                 power,
                 maxVelocity.in(MetersPerSecond),
                 maxAcceleration.in(MetersPerSecondPerSecond),
-                rc.in(Seconds));
+                lowPassTimeConstant.in(Seconds));
     }
 
     /**
@@ -130,7 +134,7 @@ public class DriveInputProcessor {
                 DriverConstants.Driver.Drive.POWER,
                 DriverConstants.DriveConstraints.MAX_VELOCITY,
                 DriverConstants.DriveConstraints.MAX_ACCEL,
-                DriverConstants.Driver.Drive.RC);
+                DriverConstants.Driver.Drive.LOW_PASS_TIME_CONSTANT);
     }
 
     /**

@@ -23,13 +23,13 @@ public interface DriverConstants {
 
         public interface Drive {
             double DEADBAND = 0.05;
-            Time RC = Seconds.of(0.05);
+            Time LOW_PASS_TIME_CONSTANT = Seconds.of(0.05);
             int POWER = 2;
         }
 
         public interface Turn {
             double DEADBAND = 0.05;
-            Time RC = Seconds.of(0.05);
+            Time LOW_PASS_TIME_CONSTANT = Seconds.of(0.05);
             int POWER = 2;
         }
     }

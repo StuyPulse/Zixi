@@ -56,20 +56,22 @@ public class DriveTurnInputProcessor {
      * @param power The power to apply to the input
      * @param maxAngularVelocityRadiansPerSecond The maximum angular velocity, in radians per
      *     second, to scale the input
-     * @param rcSeconds The time constant, in seconds, for the low pass filter
+     * @param lowPassTimeConstantSeconds The time constant, in seconds, for the low pass filter
      */
     public DriveTurnInputProcessor(
             CommandGamepad controller,
             double deadband,
             double power,
             double maxAngularVelocityRadiansPerSecond,
-            double rcSeconds) {
+            double lowPassTimeConstantSeconds) {
         this.controller = controller;
         this.deadband = deadband;
         this.power = power;
         this.maxAngularVelocityRadiansPerSecond = maxAngularVelocityRadiansPerSecond;
 
-        this.lowPassFilter = LinearFilter.singlePoleIIR(rcSeconds, GlobalSettings.DT.in(Seconds));
+        this.lowPassFilter =
+                LinearFilter.singlePoleIIR(
+                        lowPassTimeConstantSeconds, GlobalSettings.DT.in(Seconds));
 
         this.processedAngularVelocity = 0;
     }
@@ -81,15 +83,20 @@ public class DriveTurnInputProcessor {
      * @param deadband The deadband to apply to the input (0-1)
      * @param power The power to apply to the input
      * @param maxAngularVelocity The maximum angular velocity to scale the input to
-     * @param rc The time constant for the low-pass filter
+     * @param lowPassTimeConstant The time constant for the low-pass filter
      */
     public DriveTurnInputProcessor(
             CommandGamepad controller,
             double deadband,
             double power,
             AngularVelocity maxAngularVelocity,
-            Time rc) {
-        this(controller, deadband, power, maxAngularVelocity.in(RadiansPerSecond), rc.in(Seconds));
+            Time lowPassTimeConstant) {
+        this(
+                controller,
+                deadband,
+                power,
+                maxAngularVelocity.in(RadiansPerSecond),
+                lowPassTimeConstant.in(Seconds));
     }
 
     /**
@@ -105,7 +112,7 @@ public class DriveTurnInputProcessor {
                 DriverConstants.Driver.Turn.DEADBAND,
                 DriverConstants.Driver.Turn.POWER,
                 DriverConstants.DriveConstraints.MAX_ANGULAR_VEL,
-                DriverConstants.Driver.Turn.RC);
+                DriverConstants.Driver.Turn.LOW_PASS_TIME_CONSTANT);
     }
 
     /**
