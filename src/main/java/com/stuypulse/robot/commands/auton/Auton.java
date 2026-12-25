@@ -11,7 +11,6 @@ import org.wpilib.util.Alert;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.IntStream;
 import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 
 /**
@@ -66,37 +65,33 @@ public class Auton {
     /**
      * Checks loaded paths and alerts the driver station if any failed to load.
      *
+     * @param <T> The type of path, whether its a BLine {@link bline.path.Path} or a PathPlanner {@link com.pathplanner.lib.path.PathPlannerPath}. 
      * @param name The auton name
      * @param paths The loaded paths
      * @param names The requested path names
      * @return Whether every path loaded successfully
      */
-    protected static boolean validatePaths(String name, Object[] paths, String[] names) {
-        List<String> failed =
-                IntStream.range(0, paths.length)
-                        .filter(i -> paths[i] == null)
-                        .mapToObj(i -> names[i])
-                        .toList();
+    protected static <T> boolean validatePaths(String name, T[] paths, String[] names) {
+        int pathFailureCount = 0;
+        for (int i = 0; i < paths.length; i++) {
+            T path = paths[i];
+            if (path == null) {
+                pathFailureCount++;
+                String pathName = names[i];
+                
+                Alert alert = new Alert(
+                    "Failed to load auton " + name,
+                    "Path \""
+                    + pathName
+                    + "\" failed to load.",
+                    Alert.Level.HIGH
+                );
+                alert.set(true);
+                failedAutonAlerts.add(alert);
+            }
+        }
 
-        if (failed.isEmpty()) return true;
-
-        String message =
-                switch (failed.size()) {
-                    case 1 -> failed.get(0);
-                    case 2 -> String.join(" and ", failed);
-                    default ->
-                            String.join(", ", failed.subList(0, failed.size() - 1))
-                                    + ", and "
-                                    + failed.getLast();
-                };
-
-        Alert alert =
-                new Alert(
-                        "Failed to load auton " + name,
-                        "Auton \"" + name + "\" can not be registered. Failed paths: " + message,
-                        Alert.Level.HIGH);
-        failedAutonAlerts.add(alert);
-        alert.set(true);
+        if (pathFailureCount == 0) return true;
         return false;
     }
 
