@@ -41,6 +41,7 @@ import java.util.function.Function;
  * @see AutonFactory
  * @see BLineUtil
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
+ * @author Faizaan (https://github.com/Faizaan-J)
  */
 public class BLineAuton extends Auton {
     private final Path[] paths;
@@ -57,9 +58,7 @@ public class BLineAuton extends Auton {
 
         boolean allPathsSuccessful = validatePaths(name, loadedPaths, paths);
         Command auton = allPathsSuccessful ? commandFactory.apply(loadedPaths) : null;
-        super(
-                name,
-                auton);
+        super(name, auton);
         this.paths = loadedPaths;
     }
 

@@ -40,6 +40,7 @@ import java.util.function.Function;
  * @see AutonFactory
  * @see PathPlannerUtil
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
+ * @author Faizaan (https://github.com/Faizaan-J)
  */
 public class PathPlannerAuton extends Auton {
     private final PathPlannerPath[] paths;
@@ -54,12 +55,10 @@ public class PathPlannerAuton extends Auton {
     public PathPlannerAuton(
             String name, Function<PathPlannerPath[], Command> commandFactory, String... paths) {
         PathPlannerPath[] loadedPaths = PathPlannerUtil.loadPaths(paths);
-        
+
         boolean allPathsSuccessful = validatePaths(name, loadedPaths, paths);
         Command auton = allPathsSuccessful ? commandFactory.apply(loadedPaths) : null;
-        super(
-                name,
-                auton);
+        super(name, auton);
         this.paths = loadedPaths;
     }
 

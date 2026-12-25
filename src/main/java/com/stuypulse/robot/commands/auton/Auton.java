@@ -43,6 +43,7 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  * @see AutonFactory
  * @see AutonOpMode
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
+ * @author Faizaan (https://github.com/Faizaan-J)
  */
 public class Auton {
     /** Prevent resource leak warnings */
@@ -65,7 +66,8 @@ public class Auton {
     /**
      * Checks loaded paths and alerts the driver station if any failed to load.
      *
-     * @param <T> The type of path, whether its a BLine {@link bline.path.Path} or a PathPlanner {@link com.pathplanner.lib.path.PathPlannerPath}. 
+     * @param <T> The type of path, whether its a BLine {@link bline.path.Path} or a PathPlanner
+     *     {@link com.pathplanner.lib.path.PathPlannerPath}.
      * @param name The auton name
      * @param paths The loaded paths
      * @param names The requested path names
@@ -78,14 +80,12 @@ public class Auton {
             if (path == null) {
                 pathFailureCount++;
                 String pathName = names[i];
-                
-                Alert alert = new Alert(
-                    "Failed to load auton " + name,
-                    "Path \""
-                    + pathName
-                    + "\" failed to load.",
-                    Alert.Level.HIGH
-                );
+
+                Alert alert =
+                        new Alert(
+                                "Failed to load auton " + name,
+                                "Path \"" + pathName + "\" failed to load.",
+                                Alert.Level.HIGH);
                 alert.set(true);
                 failedAutonAlerts.add(alert);
             }
