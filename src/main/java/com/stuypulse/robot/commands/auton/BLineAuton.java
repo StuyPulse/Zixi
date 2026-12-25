@@ -49,7 +49,7 @@ public class BLineAuton extends Auton {
      * Loads BLine paths and passes them to the command factory in the order specified.
      *
      * @param name The name of the command, which will be passed in the auton chooser
-     * @param commandFactory A function that builds the command from the loaded paths
+     * @param commandFactory A function that builds the {@link Command} from the loaded paths
      * @param paths The names of the BLine paths used in the auton command
      */
     public BLineAuton(String name, Function<Path[], Command> commandFactory, String... paths) {
