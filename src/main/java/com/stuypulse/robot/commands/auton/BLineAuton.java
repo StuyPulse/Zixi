@@ -41,6 +41,7 @@ import java.util.function.Function;
  * @see AutonFactory
  * @see BLinePathLoader
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
+ * @author Faizaan (https://github.com/Faizaan-J)
  */
 public class BLineAuton extends Auton {
     private final Path[] paths;
@@ -53,14 +54,18 @@ public class BLineAuton extends Auton {
      * @param paths The names of the BLine paths used in the auton command
      */
     public BLineAuton(String name, Function<Path[], Command> commandFactory, String... paths) {
-        Path[] blinePaths = BLinePathLoader.loadPaths(paths);
-        super(name, commandFactory.apply(blinePaths));
-        this.paths = blinePaths;
+        Path[] loadedPaths = BLinePathLoader.loadPaths(paths);
+
+        boolean allPathsSuccessful = validatePaths(name, loadedPaths, paths);
+        Command auton = allPathsSuccessful ? commandFactory.apply(loadedPaths) : null;
+        super(name, auton);
+        this.paths = loadedPaths;
     }
 
     /** {@inheritDoc} */
     @Override
     public void displayPaths() {
+        if (getCommand() == null) return;
         for (Path path : paths) {
             path.setFlipped(!Robot.isBlue());
             BLineField.drawPath(FieldConstants.FIELD_2D, path);
@@ -70,6 +75,7 @@ public class BLineAuton extends Auton {
     /** {@inheritDoc} */
     @Override
     public void clearPaths() {
+        if (getCommand() == null) return;
         for (Path path : paths) {
             FieldConstants.FIELD_2D
                     .getObject(BLineField.drawPath(FieldConstants.FIELD_2D, path))

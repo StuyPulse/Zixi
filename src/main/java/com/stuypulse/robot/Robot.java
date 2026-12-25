@@ -230,8 +230,7 @@ public class Robot extends LoggedOpModeRobot {
     private void configureAutons() {
         AutonFactory autonFactory = new AutonFactory(swerve, vision);
 
-        Auton doNothingAuton = new Auton("Do Nothing", autonFactory.doNothingAuton());
-        doNothingAuton.register();
+        new Auton("Do Nothing", autonFactory.doNothingAuton()).register();
 
         addOpMode(RobotMode.AUTONOMOUS, "Chooser Auton", () -> new AutonOpMode(this));
     }

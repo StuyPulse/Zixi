@@ -7,7 +7,10 @@ package com.stuypulse.robot.commands.auton;
 import com.stuypulse.robot.opmodes.AutonOpMode;
 
 import org.wpilib.command3.Command;
+import org.wpilib.util.Alert;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 
 /**
@@ -40,9 +43,13 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  * @see AutonFactory
  * @see AutonOpMode
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
+ * @author Faizaan (https://github.com/Faizaan-J)
  */
 public class Auton {
-    private final String name;
+    /** Prevent resource leak warnings */
+    private static final List<Alert> failedAutonAlerts = new ArrayList<>();
+
+    public final String name;
     private final Command auton;
 
     /**
@@ -54,6 +61,38 @@ public class Auton {
     public Auton(String name, Command auton) {
         this.name = name;
         this.auton = auton;
+    }
+
+    /**
+     * Checks loaded paths and alerts the driver station if any failed to load.
+     *
+     * @param <T> The type of path, whether its a BLine {@link bline.path.Path} or a PathPlanner
+     *     {@link com.pathplanner.lib.path.PathPlannerPath}.
+     * @param name The auton name
+     * @param paths The loaded paths
+     * @param names The requested path names
+     * @return Whether every path loaded successfully
+     */
+    protected static <T> boolean validatePaths(String name, T[] paths, String[] names) {
+        int pathFailureCount = 0;
+        for (int i = 0; i < paths.length; i++) {
+            T path = paths[i];
+            if (path == null) {
+                pathFailureCount++;
+                String pathName = names[i];
+
+                Alert alert =
+                        new Alert(
+                                "Failed to load auton " + name,
+                                "Path \"" + pathName + "\" failed to load.",
+                                Alert.Level.HIGH);
+                alert.set(true);
+                failedAutonAlerts.add(alert);
+            }
+        }
+
+        if (pathFailureCount == 0) return true;
+        return false;
     }
 
     /**
@@ -70,7 +109,7 @@ public class Auton {
 
     /** Registers this routine with {@link AutonOpMode}'s internal chooser. */
     public final void register() {
-        AutonOpMode.addAuton(name, this);
+        if (auton != null) AutonOpMode.addAuton(name, this);
     }
 
     /**
@@ -79,12 +118,12 @@ public class Auton {
      * @param chooser The chooser that will display this routine
      */
     public final void register(LoggedNetworkChooser<Auton> chooser) {
-        chooser.add(name, this);
+        if (auton != null) chooser.add(name, this);
     }
 
     /** Registers this routine as the default with {@link AutonOpMode}'s internal chooser. */
     public final void registerDefault() {
-        AutonOpMode.addDefaultAuton(name, this);
+        if (auton != null) AutonOpMode.addDefaultAuton(name, this);
     }
 
     /**
@@ -93,7 +132,7 @@ public class Auton {
      * @param chooser The chooser that will display this routine
      */
     public final void registerDefault(LoggedNetworkChooser<Auton> chooser) {
-        chooser.addDefault(name, this);
+        if (auton != null) chooser.addDefault(name, this);
     }
 
     /**

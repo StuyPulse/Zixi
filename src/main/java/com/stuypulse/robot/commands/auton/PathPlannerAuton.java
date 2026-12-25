@@ -40,6 +40,7 @@ import java.util.function.Function;
  * @see AutonFactory
  * @see PathPlannerPathLoader
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
+ * @author Faizaan (https://github.com/Faizaan-J)
  */
 public class PathPlannerAuton extends Auton {
     private final PathPlannerPath[] paths;
@@ -53,14 +54,18 @@ public class PathPlannerAuton extends Auton {
      */
     public PathPlannerAuton(
             String name, Function<PathPlannerPath[], Command> commandFactory, String... paths) {
-        PathPlannerPath[] pathPlannerPaths = PathPlannerPathLoader.loadPaths(paths);
-        super(name, commandFactory.apply(pathPlannerPaths));
-        this.paths = pathPlannerPaths;
+        PathPlannerPath[] loadedPaths = PathPlannerPathLoader.loadPaths(paths);
+
+        boolean allPathsSuccessful = validatePaths(name, loadedPaths, paths);
+        Command auton = allPathsSuccessful ? commandFactory.apply(loadedPaths) : null;
+        super(name, auton);
+        this.paths = loadedPaths;
     }
 
     /** {@inheritDoc} */
     @Override
     public void displayPaths() {
+        if (getCommand() == null) return;
         for (PathPlannerPath path : paths) {
             FieldConstants.FIELD_2D
                     .getObject("path: " + path.name)
@@ -75,6 +80,7 @@ public class PathPlannerAuton extends Auton {
     /** {@inheritDoc} */
     @Override
     public void clearPaths() {
+        if (getCommand() == null) return;
         for (PathPlannerPath path : paths) {
             FieldConstants.FIELD_2D.getObject("path: " + path.name).setPoses();
         }
