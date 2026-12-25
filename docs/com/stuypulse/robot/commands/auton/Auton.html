@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798125740198" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798198842743" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -52,11 +52,7 @@ loadScripts(document, 'script');</script>
 <nav role="navigation" class="toc" aria-label="Table of contents">
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
-<li><a href="#" tabindex="0">Description</a>
-<ol class="toc-list">
-<li><a href="#auton-heading" tabindex="0">Auton</a></li>
-</ol>
-</li>
+<li><a href="#" tabindex="0">Description</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
@@ -80,10 +76,8 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/Auton.html#line-28">Auton</a></span></div>
-<div class="block"><h2 id="auton-heading">Auton </h2>
-
-<p>Used for previewing the selected auton's paths in elastic
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/Auton.html#line-25">Auton</a></span></div>
+<div class="block">An autonomous routine that can display its selected paths in a <code>Field2d</code>.
 
 <p>The selected path disappears when a different auton is selected or when the robot is enabled
 
@@ -143,7 +137,7 @@ example auton in <a href="../../Robot.html" title="class in com.stuypulse.robot"
 <section class="detail" id="displayPaths()">
 <h3>displayPaths</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/Auton.html#line-30">displayPaths</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/Auton.html#line-27">displayPaths</a></span>()</div>
 <div class="block">Display auton path trajectories on elastic</div>
 </div>
 </section>
@@ -152,7 +146,7 @@ example auton in <a href="../../Robot.html" title="class in com.stuypulse.robot"
 <section class="detail" id="clearPaths()">
 <h3>clearPaths</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/Auton.html#line-33">clearPaths</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/Auton.html#line-30">clearPaths</a></span>()</div>
 <div class="block">Clear auton path trajectories from elastic</div>
 </div>
 </section>
@@ -161,7 +155,7 @@ example auton in <a href="../../Robot.html" title="class in com.stuypulse.robot"
 <section class="detail" id="getCommand()">
 <h3>getCommand</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/Auton.html#line-38">getCommand</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/Auton.html#line-35">getCommand</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The auton command to be scheduled</dd>
@@ -173,7 +167,7 @@ example auton in <a href="../../Robot.html" title="class in com.stuypulse.robot"
 <section class="detail" id="noPaths(org.wpilib.command3.Command)">
 <h3>noPaths</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/Auton.html#line-47">noPaths</a></span><wbr><span class="parameters">(org.wpilib.command3.Command&nbsp;command)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Auton.html" title="interface in com.stuypulse.robot.commands.auton">Auton</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/auton/Auton.html#line-44">noPaths</a></span><wbr><span class="parameters">(org.wpilib.command3.Command&nbsp;command)</span></div>
 <div class="block">Used to construct autons with no paths such as sysid characterization routines</div>
 <dl class="notes">
 <dt>Parameters:</dt>

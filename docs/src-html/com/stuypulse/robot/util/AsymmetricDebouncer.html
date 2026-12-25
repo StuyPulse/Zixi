@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.util, class: AsymmetricDebouncer">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798125740265" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798198842820" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -23,21 +23,21 @@
 <span class="source-line-no">010</span><span id="line-10">import org.wpilib.units.measure.Time;</span>
 <span class="source-line-no">011</span><span id="line-11"></span>
 <span class="source-line-no">012</span><span id="line-12">/**</span>
-<span class="source-line-no">013</span><span id="line-13"> * An assymetric debouncer for boolean streams that uses independent durations between rising (false</span>
-<span class="source-line-no">014</span><span id="line-14"> * -&gt; true) and falling edge (true -&gt; false) transitions.</span>
+<span class="source-line-no">013</span><span id="line-13"> * An asymmetric debouncer for boolean streams that uses independent durations between rising edge</span>
+<span class="source-line-no">014</span><span id="line-14"> * (false -&gt; true) and falling edge (true -&gt; false) transitions.</span>
 <span class="source-line-no">015</span><span id="line-15"> *</span>
 <span class="source-line-no">016</span><span id="line-16"> * &lt;p&gt;Similar to {@link org.wpilib.math.filter.Debouncer} with {@link</span>
 <span class="source-line-no">017</span><span id="line-17"> * org.wpilib.math.filter.Debouncer.DebounceType#BOTH}, that allows rising and falling edge</span>
 <span class="source-line-no">018</span><span id="line-18"> * transitions to be evaluated against different time thresholds.</span>
 <span class="source-line-no">019</span><span id="line-19"> */</span>
 <span class="source-line-no">020</span><span id="line-20">public class AsymmetricDebouncer {</span>
-<span class="source-line-no">021</span><span id="line-21">    private double riseTime;</span>
-<span class="source-line-no">022</span><span id="line-22">    private double fallTime;</span>
+<span class="source-line-no">021</span><span id="line-21">    private double riseTimeSeconds;</span>
+<span class="source-line-no">022</span><span id="line-22">    private double fallTimeSeconds;</span>
 <span class="source-line-no">023</span><span id="line-23">    private final Timer timer = new Timer();</span>
 <span class="source-line-no">024</span><span id="line-24">    private boolean baseline = false;</span>
 <span class="source-line-no">025</span><span id="line-25"></span>
 <span class="source-line-no">026</span><span id="line-26">    /**</span>
-<span class="source-line-no">027</span><span id="line-27">     * Instantiates a DualDebouncer.</span>
+<span class="source-line-no">027</span><span id="line-27">     * Constructs an AsymmetricDebouncer.</span>
 <span class="source-line-no">028</span><span id="line-28">     *</span>
 <span class="source-line-no">029</span><span id="line-29">     * @param riseSeconds The time, in seconds, that the input must remain true to transition to</span>
 <span class="source-line-no">030</span><span id="line-30">     *     true</span>
@@ -45,13 +45,13 @@
 <span class="source-line-no">032</span><span id="line-32">     *     false</span>
 <span class="source-line-no">033</span><span id="line-33">     */</span>
 <span class="source-line-no">034</span><span id="line-34">    public AsymmetricDebouncer(double riseSeconds, double fallSeconds) {</span>
-<span class="source-line-no">035</span><span id="line-35">        riseTime = riseSeconds;</span>
-<span class="source-line-no">036</span><span id="line-36">        fallTime = fallSeconds;</span>
+<span class="source-line-no">035</span><span id="line-35">        riseTimeSeconds = riseSeconds;</span>
+<span class="source-line-no">036</span><span id="line-36">        fallTimeSeconds = fallSeconds;</span>
 <span class="source-line-no">037</span><span id="line-37">        timer.start();</span>
 <span class="source-line-no">038</span><span id="line-38">    }</span>
 <span class="source-line-no">039</span><span id="line-39"></span>
 <span class="source-line-no">040</span><span id="line-40">    /**</span>
-<span class="source-line-no">041</span><span id="line-41">     * Instantiates a DualDebouncer.</span>
+<span class="source-line-no">041</span><span id="line-41">     * Constructs an AsymmetricDebouncer.</span>
 <span class="source-line-no">042</span><span id="line-42">     *</span>
 <span class="source-line-no">043</span><span id="line-43">     * @param riseTime The time that the input must remain true to transition to true</span>
 <span class="source-line-no">044</span><span id="line-44">     * @param fallTime The time that the input must remain false to transition to false</span>
@@ -71,7 +71,7 @@
 <span class="source-line-no">058</span><span id="line-58">            // no change from current output, reset the timer</span>
 <span class="source-line-no">059</span><span id="line-59">            timer.reset();</span>
 <span class="source-line-no">060</span><span id="line-60">        } else {</span>
-<span class="source-line-no">061</span><span id="line-61">            double requiredTime = input ? riseTime : fallTime;</span>
+<span class="source-line-no">061</span><span id="line-61">            double requiredTime = input ? riseTimeSeconds : fallTimeSeconds;</span>
 <span class="source-line-no">062</span><span id="line-62">            if (timer.hasElapsed(requiredTime)) {</span>
 <span class="source-line-no">063</span><span id="line-63">                baseline = input;</span>
 <span class="source-line-no">064</span><span id="line-64">                timer.reset();</span>
@@ -83,22 +83,22 @@
 <span class="source-line-no">070</span><span id="line-70">    /**</span>
 <span class="source-line-no">071</span><span id="line-71">     * Sets new durations, in seconds, of the debouncer.</span>
 <span class="source-line-no">072</span><span id="line-72">     *</span>
-<span class="source-line-no">073</span><span id="line-73">     * @param riseSeconds The time, in seconds, the value must change from baseline for the filtered</span>
-<span class="source-line-no">074</span><span id="line-74">     *     value to change from false to true</span>
-<span class="source-line-no">075</span><span id="line-75">     * @param fallSeconds The time, in seconds, the value must change from the baseline for the</span>
+<span class="source-line-no">073</span><span id="line-73">     * @param riseTimeSeconds The time, in seconds, the value must differ from baseline for the</span>
+<span class="source-line-no">074</span><span id="line-74">     *     filtered value to change from false to true</span>
+<span class="source-line-no">075</span><span id="line-75">     * @param fallTimeSeconds The time, in seconds, the value must differ from the baseline for the</span>
 <span class="source-line-no">076</span><span id="line-76">     *     filtered value to change from true to false</span>
 <span class="source-line-no">077</span><span id="line-77">     */</span>
-<span class="source-line-no">078</span><span id="line-78">    public void setDebounceTime(double riseSeconds, double fallSeconds) {</span>
-<span class="source-line-no">079</span><span id="line-79">        this.riseTime = riseSeconds;</span>
-<span class="source-line-no">080</span><span id="line-80">        this.fallTime = fallSeconds;</span>
+<span class="source-line-no">078</span><span id="line-78">    public void setDebounceTime(double riseTimeSeconds, double fallTimeSeconds) {</span>
+<span class="source-line-no">079</span><span id="line-79">        this.riseTimeSeconds = riseTimeSeconds;</span>
+<span class="source-line-no">080</span><span id="line-80">        this.fallTimeSeconds = fallTimeSeconds;</span>
 <span class="source-line-no">081</span><span id="line-81">    }</span>
 <span class="source-line-no">082</span><span id="line-82"></span>
 <span class="source-line-no">083</span><span id="line-83">    /**</span>
 <span class="source-line-no">084</span><span id="line-84">     * Sets new durations of the debouncer.</span>
 <span class="source-line-no">085</span><span id="line-85">     *</span>
-<span class="source-line-no">086</span><span id="line-86">     * @param riseTime The time the value must change from baseline for the filtered value to change</span>
+<span class="source-line-no">086</span><span id="line-86">     * @param riseTime The time the value must differ from baseline for the filtered value to change</span>
 <span class="source-line-no">087</span><span id="line-87">     *     from false to true</span>
-<span class="source-line-no">088</span><span id="line-88">     * @param fallTime The time the value must change from the baseline for the filtered value to</span>
+<span class="source-line-no">088</span><span id="line-88">     * @param fallTime The time the value must differ from the baseline for the filtered value to</span>
 <span class="source-line-no">089</span><span id="line-89">     *     change from true to false</span>
 <span class="source-line-no">090</span><span id="line-90">     */</span>
 <span class="source-line-no">091</span><span id="line-91">    public void setDebounceTime(Time riseTime, Time fallTime) {</span>
@@ -111,20 +111,40 @@
 <span class="source-line-no">098</span><span id="line-98">     * @return The number of seconds the value must change from baseline for the filtered value to</span>
 <span class="source-line-no">099</span><span id="line-99">     *     change from false to true</span>
 <span class="source-line-no">100</span><span id="line-100">     */</span>
-<span class="source-line-no">101</span><span id="line-101">    public double getRisingTime() {</span>
-<span class="source-line-no">102</span><span id="line-102">        return this.riseTime;</span>
+<span class="source-line-no">101</span><span id="line-101">    public double getRiseTimeSeconds() {</span>
+<span class="source-line-no">102</span><span id="line-102">        return this.riseTimeSeconds;</span>
 <span class="source-line-no">103</span><span id="line-103">    }</span>
 <span class="source-line-no">104</span><span id="line-104"></span>
 <span class="source-line-no">105</span><span id="line-105">    /**</span>
-<span class="source-line-no">106</span><span id="line-106">     * Gets the time, in seconds, of the falling edge duration.</span>
+<span class="source-line-no">106</span><span id="line-106">     * Gets the time of the rising edge duration.</span>
 <span class="source-line-no">107</span><span id="line-107">     *</span>
-<span class="source-line-no">108</span><span id="line-108">     * @return The number of seconds the value must change from baseline for the filtered value to</span>
-<span class="source-line-no">109</span><span id="line-109">     *     change from true to false</span>
+<span class="source-line-no">108</span><span id="line-108">     * @return The time the value must change from baseline for the filtered value to change from</span>
+<span class="source-line-no">109</span><span id="line-109">     *     false to true</span>
 <span class="source-line-no">110</span><span id="line-110">     */</span>
-<span class="source-line-no">111</span><span id="line-111">    public double getFallingTime() {</span>
-<span class="source-line-no">112</span><span id="line-112">        return this.fallTime;</span>
+<span class="source-line-no">111</span><span id="line-111">    public Time getRiseTime() {</span>
+<span class="source-line-no">112</span><span id="line-112">        return Seconds.of(riseTimeSeconds);</span>
 <span class="source-line-no">113</span><span id="line-113">    }</span>
-<span class="source-line-no">114</span><span id="line-114">}</span>
+<span class="source-line-no">114</span><span id="line-114"></span>
+<span class="source-line-no">115</span><span id="line-115">    /**</span>
+<span class="source-line-no">116</span><span id="line-116">     * Gets the time, in seconds, of the falling edge duration.</span>
+<span class="source-line-no">117</span><span id="line-117">     *</span>
+<span class="source-line-no">118</span><span id="line-118">     * @return The number of seconds the value must change from baseline for the filtered value to</span>
+<span class="source-line-no">119</span><span id="line-119">     *     change from true to false</span>
+<span class="source-line-no">120</span><span id="line-120">     */</span>
+<span class="source-line-no">121</span><span id="line-121">    public double getFallTimeSeconds() {</span>
+<span class="source-line-no">122</span><span id="line-122">        return this.fallTimeSeconds;</span>
+<span class="source-line-no">123</span><span id="line-123">    }</span>
+<span class="source-line-no">124</span><span id="line-124"></span>
+<span class="source-line-no">125</span><span id="line-125">    /**</span>
+<span class="source-line-no">126</span><span id="line-126">     * Gets the time of the falling edge duration.</span>
+<span class="source-line-no">127</span><span id="line-127">     *</span>
+<span class="source-line-no">128</span><span id="line-128">     * @return The time the value must change from baseline for the filtered value to change from</span>
+<span class="source-line-no">129</span><span id="line-129">     *     true to false</span>
+<span class="source-line-no">130</span><span id="line-130">     */</span>
+<span class="source-line-no">131</span><span id="line-131">    public Time getFallTime() {</span>
+<span class="source-line-no">132</span><span id="line-132">        return Seconds.of(fallTimeSeconds);</span>
+<span class="source-line-no">133</span><span id="line-133">    }</span>
+<span class="source-line-no">134</span><span id="line-134">}</span>
 
 
 

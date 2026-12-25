@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798125740233" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798198842784" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -54,11 +54,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a>
 <ol class="toc-list">
-<li><a href="#bline-utility-heading" tabindex="0">BLine Utility</a>
-<ol class="toc-list">
 <li><a href="#usage-heading" tabindex="0">Usage</a></li>
-</ol>
-</li>
 </ol>
 </li>
 <li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
@@ -88,14 +84,14 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/auton/BLineUtil.html#line-54">BLineUtil</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/auton/BLineUtil.html#line-52">BLineUtil</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block"><h2 id="bline-utility-heading">BLine Utility</h2>
+<div class="block">Utility methods for loading BLine paths and registering autonomous routines.
 
 <p>Loads BLine path (.json) files from the deploy directory and builds named autonomous routines
 from those paths.
 
-<h3 id="usage-heading">Usage</h3>
+<h2 id="usage-heading">Usage</h2>
 
 <p>For example, inside <a href="../../Robot.html#configureAutons()"><code>Robot.configureAutons()</code></a>, you can create a
 <a href="BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton"><code>BLineUtil.BLineConfig</code></a>, pass in the auton name, factory method, and path names, then register it
@@ -133,7 +129,8 @@ Driver Station with a suggested closest match when one is available.</div>
 <div class="col-first even-row-color"><code>static class&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="BLineUtil.BLineConfig.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">BLine Configuration</div>
+<div class="block">Associates an autonomous routine name and BLine path names with a factory method that creates
+the corresponding <a href="../../commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>BLineAuton</code></a>.</div>
 </div>
 </div>
 </section>
@@ -195,7 +192,7 @@ Driver Station with a suggested closest match when one is available.</div>
 <section class="detail" id="&lt;init&gt;()">
 <h3>BLineUtil</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/auton/BLineUtil.html#line-55">BLineUtil</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/auton/BLineUtil.html#line-53">BLineUtil</a></span>()</div>
 </div>
 </section>
 </li>
@@ -211,7 +208,7 @@ Driver Station with a suggested closest match when one is available.</div>
 <section class="detail" id="loadPaths(java.lang.String...)">
 <h3>loadPaths</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">bline.path.Path[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/auton/BLineUtil.html#line-173">loadPaths</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">bline.path.Path[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/auton/BLineUtil.html#line-165">loadPaths</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</span></div>
 <div class="block">Loads multiple BLine paths in the order given. Each name is passed to <a href="#load(java.lang.String)"><code>load(String)</code></a>.
 
 <p>If a path cannot be loaded or found, an error is reported to the Driver Station, and null
@@ -229,7 +226,7 @@ is returned in the corresponding position.</div>
 <section class="detail" id="load(java.lang.String)">
 <h3>load</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">bline.path.Path</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/auton/BLineUtil.html#line-190">load</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">bline.path.Path</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/auton/BLineUtil.html#line-182">load</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Loads a BLine path by name.
 
 <p>If the path cannot be loaded or found, an error is reported to the Driver Station, and

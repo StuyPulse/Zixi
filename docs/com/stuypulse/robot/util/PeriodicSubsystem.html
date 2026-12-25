@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../betterjdocs.css"><link rel="icon" href="../../../../favicon.svg?t=1798125740232" type="image/x-icon"><script defer type="module" src="../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../shared/svgs.js"></script><script defer type="module" src="../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../shared/theme.js"></script><script defer type="module" src="../../../../shared/utils.js"></script><script defer type="module" src="../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../betterjdocs.css"><link rel="icon" href="../../../../favicon.svg?t=1798198842782" type="image/x-icon"><script defer type="module" src="../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../shared/svgs.js"></script><script defer type="module" src="../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../shared/theme.js"></script><script defer type="module" src="../../../../shared/utils.js"></script><script defer type="module" src="../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../";
 loadScripts(document, 'script');</script>
@@ -162,13 +162,13 @@ scheduler. Allows outputs to be published after all other periodic code has fini
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#periodic()" class="member-name-link">periodic</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">This method is called periodically before <code>Scheduler.run()</code>, and should be overriden for
+<div class="block">This method is called periodically before <code>Scheduler.run()</code>, and should be overridden for
 processing inputs.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#periodicAfterScheduler()" class="member-name-link">periodicAfterScheduler</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">This method is called periodically after <code>Scheduler.run()</code>, and should be overriden for
+<div class="block">This method is called periodically after <code>Scheduler.run()</code>, and should be overridden for
 applying outputs.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
@@ -279,7 +279,7 @@ applying outputs.</div>
 <h3>periodicAfterScheduler</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/PeriodicSubsystem.html#line-54">periodicAfterScheduler</a></span>()</div>
-<div class="block">This method is called periodically after <code>Scheduler.run()</code>, and should be overriden for
+<div class="block">This method is called periodically after <code>Scheduler.run()</code>, and should be overridden for
 applying outputs.</div>
 </div>
 </section>
@@ -288,8 +288,8 @@ applying outputs.</div>
 <section class="detail" id="periodic()">
 <h3>periodic</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/PeriodicSubsystem.html#line-61">periodic</a></span>()</div>
-<div class="block">This method is called periodically before <code>Scheduler.run()</code>, and should be overriden for
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/PeriodicSubsystem.html#line-60">periodic</a></span>()</div>
+<div class="block">This method is called periodically before <code>Scheduler.run()</code>, and should be overridden for
 processing inputs.</div>
 </div>
 </section>
@@ -298,7 +298,7 @@ processing inputs.</div>
 <section class="detail" id="runAllPeriodicAfterScheduler()">
 <h3>runAllPeriodicAfterScheduler</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/PeriodicSubsystem.html#line-64">runAllPeriodicAfterScheduler</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/PeriodicSubsystem.html#line-63">runAllPeriodicAfterScheduler</a></span>()</div>
 <div class="block">Run the <a href="#periodicAfterScheduler()"><code>periodicAfterScheduler()</code></a> methods for all subsystems.</div>
 </div>
 </section>

@@ -12,7 +12,7 @@
 <script type="text/javascript" src="script-files/script.js"></script>
 <script type="text/javascript" src="script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798125740243" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798198842794" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
 <body class="index-page">
 <script type="text/javascript">const pathtoroot = "./";
 loadScripts(document, 'script');</script>
@@ -84,27 +84,27 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#appliedVoltage" class="member-name-link">appliedVoltage</a> - Variable in class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html" title="class in com.stuypulse.robot.util.talonfx.logged">TalonFXInputs</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#applyDeadband()" class="member-name-link">applyDeadband()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#applyDeadband()" class="member-name-link">applyDeadband()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>
-<div class="block">Apply a deadband on the X and Y axes to the current <a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#processedSpeed"><code>DriveInputProcessor.processedSpeed</code></a> vector using
+<div class="block">Applies a deadband to the current <a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#processedAngularVelocity"><code>SwerveRotationInputProcessor.processedAngularVelocity</code></a> value.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#applyDeadband()" class="member-name-link">applyDeadband()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
+<dd>
+<div class="block">Apply a deadband on the X and Y axes to the current <a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#processedSpeed"><code>SwerveTranslationInputProcessor.processedSpeed</code></a> vector using
 <code>MathUtil.applyDeadband(double, double, double)</code></div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#applyDeadband()" class="member-name-link">applyDeadband()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#applyLimitMagnitudeToOne()" class="member-name-link">applyLimitMagnitudeToOne()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>
-<div class="block">Applies a deadband to the current <a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#processedAngularVelocity"><code>DriveTurnInputProcessor.processedAngularVelocity</code></a> value.</div>
+<div class="block">Limits the magnitude of the current <a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#processedSpeed"><code>SwerveTranslationInputProcessor.processedSpeed</code></a> vector to 1</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#applyLimitMagnitudeToOne()" class="member-name-link">applyLimitMagnitudeToOne()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#applyLowPassFilter()" class="member-name-link">applyLowPassFilter()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>
-<div class="block">Limits the magnitude of the current <a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#processedSpeed"><code>DriveInputProcessor.processedSpeed</code></a> vector to 1</div>
+<div class="block">Applies a low pass filter to <a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#processedAngularVelocity"><code>SwerveRotationInputProcessor.processedAngularVelocity</code></a> using a <code>LinearFilter</code>.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#applyLowPassFilter()" class="member-name-link">applyLowPassFilter()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#applyLowPassFilter()" class="member-name-link">applyLowPassFilter()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>
-<div class="block">Applies a low pass filter to <a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#processedSpeed"><code>DriveInputProcessor.processedSpeed</code></a> using a <code>LinearFilter</code> for each
+<div class="block">Applies a low pass filter to <a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#processedSpeed"><code>SwerveTranslationInputProcessor.processedSpeed</code></a> using a <code>LinearFilter</code> for each
 axis.</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#applyLowPassFilter()" class="member-name-link">applyLowPassFilter()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
-<dd>
-<div class="block">Applies a low pass filter to <a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#processedAngularVelocity"><code>DriveTurnInputProcessor.processedAngularVelocity</code></a> using a <code>LinearFilter</code>.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.html#applyOutputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOOutputs)" class="member-name-link">applyOutputs(VisionIO.VisionIOOutputs)</a> - Method in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionIO</a></dt>
 <dd>&nbsp;</dd>
@@ -112,41 +112,41 @@ axis.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html#applyOutputs(com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOOutputs)" class="member-name-link">applyOutputs(VisionIO.VisionIOOutputs)</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOPhoton</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#applyPowerCurve()" class="member-name-link">applyPowerCurve()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#applyPowerCurve()" class="member-name-link">applyPowerCurve()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>
-<div class="block">Apply a power curve to the current <a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#processedSpeed"><code>DriveInputProcessor.processedSpeed</code></a> vector.</div>
+<div class="block">Apply a power curve to the current <a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#processedAngularVelocity"><code>SwerveRotationInputProcessor.processedAngularVelocity</code></a> value.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#applyPowerCurve()" class="member-name-link">applyPowerCurve()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#applyPowerCurve()" class="member-name-link">applyPowerCurve()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>
-<div class="block">Apply a power curve to the current <a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#processedAngularVelocity"><code>DriveTurnInputProcessor.processedAngularVelocity</code></a> value.</div>
+<div class="block">Apply a power curve to the current <a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#processedSpeed"><code>SwerveTranslationInputProcessor.processedSpeed</code></a> vector.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#applyRateLimit()" class="member-name-link">applyRateLimit()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#applyRateLimit()" class="member-name-link">applyRateLimit()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>
-<div class="block">Applies a rate limit to <a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#processedSpeed"><code>DriveInputProcessor.processedSpeed</code></a> using a <code>SlewRateLimiter</code> for each
+<div class="block">Applies a rate limit to <a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#processedSpeed"><code>SwerveTranslationInputProcessor.processedSpeed</code></a> using a <code>SlewRateLimiter</code> for each
 axis.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#applyScalingToMaxAngularVelocity()" class="member-name-link">applyScalingToMaxAngularVelocity()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#applyScalingToMaxAngularVelocity()" class="member-name-link">applyScalingToMaxAngularVelocity()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>
-<div class="block">Scale the <a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#processedAngularVelocity"><code>DriveTurnInputProcessor.processedAngularVelocity</code></a> value to the robot's maximum velocity.</div>
+<div class="block">Scale the <a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#processedAngularVelocity"><code>SwerveRotationInputProcessor.processedAngularVelocity</code></a> value to the robot's maximum velocity.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#applyScalingToMaxVelocity()" class="member-name-link">applyScalingToMaxVelocity()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#applyScalingToMaxVelocity()" class="member-name-link">applyScalingToMaxVelocity()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>
-<div class="block">Scale the <a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#processedSpeed"><code>DriveInputProcessor.processedSpeed</code></a> vector to the robot's maximum velocity.</div>
+<div class="block">Scale the <a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#processedSpeed"><code>SwerveTranslationInputProcessor.processedSpeed</code></a> vector to the robot's maximum velocity.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html#aprilTagAllowlist" class="member-name-link">aprilTagAllowlist</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOOutputs</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" class="type-name-link" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a> - Class in <a href="com/stuypulse/robot/util/package-summary.html">com.stuypulse.robot.util</a></dt>
 <dd>
-<div class="block">An assymetric debouncer for boolean streams that uses independent durations between rising (false
--&gt; true) and falling edge (true -&gt; false) transitions.</div>
+<div class="block">An asymmetric debouncer for boolean streams that uses independent durations between rising edge
+(false -&gt; true) and falling edge (true -&gt; false) transitions.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#%3Cinit%3E(double,double)" class="member-name-link">AsymmetricDebouncer(double, double)</a> - Constructor for class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
 <dd>
-<div class="block">Instantiates a DualDebouncer.</div>
+<div class="block">Constructs an AsymmetricDebouncer.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#%3Cinit%3E(org.wpilib.units.measure.Time,org.wpilib.units.measure.Time)" class="member-name-link">AsymmetricDebouncer(Time, Time)</a> - Constructor for class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
 <dd>
-<div class="block">Instantiates a DualDebouncer.</div>
+<div class="block">Constructs an AsymmetricDebouncer.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#auto" class="member-name-link">auto</a> - Variable in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
 <dd>&nbsp;</dd>
@@ -154,11 +154,9 @@ axis.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#auton" class="member-name-link">auton</a> - Variable in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/auton/Auton.html#auton-heading" class="search-tag-link">Auton</a> - Section in interface com.stuypulse.robot.commands.auton.Auton</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/Auton.html" class="type-name-link" title="interface in com.stuypulse.robot.commands.auton">Auton</a> - Interface in <a href="com/stuypulse/robot/commands/auton/package-summary.html">com.stuypulse.robot.commands.auton</a></dt>
 <dd>
-<div class="block">Auton</div>
+<div class="block">An autonomous routine that can display its selected paths in a <code>Field2d</code>.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/commands/auton/AutonFactory.html" class="type-name-link" title="class in com.stuypulse.robot.commands.auton">AutonFactory</a> - Class in <a href="com/stuypulse/robot/commands/auton/package-summary.html">com.stuypulse.robot.commands.auton</a></dt>
 <dd>
@@ -172,11 +170,9 @@ axis.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">AutonType(String, String)</a> - Constructor for enum class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html" title="enum class in com.stuypulse.robot.util.auton">AutonUtil.AutonType</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/AutonUtil.html#autonutil-heading" class="search-tag-link">AutonUtil</a> - Section in class com.stuypulse.robot.util.auton.AutonUtil</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/AutonUtil.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">AutonUtil</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
 <dd>
-<div class="block">AutonUtil</div>
+<div class="block">Shared utilities for discovering and comparing autonomous path names.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/auton/AutonUtil.html#%3Cinit%3E()" class="member-name-link">AutonUtil()</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.html" title="class in com.stuypulse.robot.util.auton">AutonUtil</a></dt>
 <dd>&nbsp;</dd>
@@ -213,22 +209,19 @@ axis.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#%3Cinit%3E(java.lang.String,java.util.function.Function,java.lang.String...)" class="member-name-link">BLineConfig(String, Function, String...)</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
 <dd>
-<div class="block">Constructor for a BLineConfig</div>
+<div class="block">Constructs the config for a BLineAuton.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#bline-configuration-heading" class="search-tag-link">BLine Configuration</a> - Section in class com.stuypulse.robot.util.auton.BLineUtil.BLineConfig</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/BLineUtil.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">BLineUtil</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
 <dd>
-<div class="block">BLine Utility</div>
+<div class="block">Utility methods for loading BLine paths and registering autonomous routines.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/auton/BLineUtil.html#%3Cinit%3E()" class="member-name-link">BLineUtil()</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.html" title="class in com.stuypulse.robot.util.auton">BLineUtil</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
 <dd>
-<div class="block">BLine Configuration</div>
+<div class="block">Associates an autonomous routine name and BLine path names with a factory method that creates
+the corresponding <a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>BLineAuton</code></a>.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.html#bline-utility-heading" class="search-tag-link">BLine Utility</a> - Section in class com.stuypulse.robot.util.auton.BLineUtil</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#buildBLineAuton()" class="member-name-link">buildBLineAuton()</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util.auton">BLineUtil.BLineConfig</a></dt>
 <dd>
 <div class="block">Loads the configured paths and passes them to the routine factory.</div>
@@ -344,10 +337,6 @@ axis.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/characterization/SwerveFFCharacterization.html#command" class="member-name-link">command</a> - Variable in class com.stuypulse.robot.opmodes.characterization.<a href="com/stuypulse/robot/opmodes/characterization/SwerveFFCharacterization.html" title="class in com.stuypulse.robot.opmodes.characterization">SwerveFFCharacterization</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/AutonUtil.html#compareNameProximity(java.util.HashMap,java.util.HashMap)" class="member-name-link">compareNameProximity(HashMap, HashMap)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.html" title="class in com.stuypulse.robot.util.auton">AutonUtil</a></dt>
-<dd>
-<div class="block">Computes a character-count distance between two names.</div>
-</dd>
 <dt><a href="com/stuypulse/robot/commands/CompoundCommands.html" class="type-name-link" title="interface in com.stuypulse.robot.commands">CompoundCommands</a> - Interface in <a href="com/stuypulse/robot/commands/package-summary.html">com.stuypulse.robot.commands</a></dt>
 <dd>
 <div class="block">Interface for all the command routines that utilize some combination of subsystem command
@@ -391,24 +380,12 @@ routines and subsystem exposed state commands.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html#constants" class="member-name-link">constants</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFX</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/BLineUtil.BLineConfig.html#constructor-for-a-blineconfig-heading" class="search-tag-link">Constructor for a BLineConfig</a> - Section in com.stuypulse.robot.util.auton.BLineUtil.BLineConfig.BLineConfig(String, Function, String...)</dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#constructor-for-a-pathplannerconfig-heading" class="search-tag-link">Constructor for a PathPlannerConfig</a> - Section in com.stuypulse.robot.util.auton.PathPlannerUtil.PathPlannerConfig.PathPlannerConfig(String, Function, String...)</dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#constructor-for-the-driveinputprocessor-heading" class="search-tag-link">Constructor for the DriveInputProcessor</a> - Section in com.stuypulse.robot.util.swerve.DriveInputProcessor.DriveInputProcessor(CommandGamepad, double, double, LinearVelocity, LinearAcceleration, double)</dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#constructor-for-the-driveinputprocessor-heading" class="search-tag-link">Constructor for the DriveInputProcessor</a> - Section in com.stuypulse.robot.util.swerve.DriveTurnInputProcessor.DriveTurnInputProcessor(CommandGamepad, double, double, AngularVelocity, double)</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#consumer" class="member-name-link">consumer</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#controller" class="member-name-link">controller</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#controller" class="member-name-link">controller</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#controller" class="member-name-link">controller</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#controller" class="member-name-link">controller</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/auton/AutonUtil.html#countChars(char%5B%5D)" class="member-name-link">countChars(char[])</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.html" title="class in com.stuypulse.robot.util.auton">AutonUtil</a></dt>
-<dd>
-<div class="block">Counts the occurrences of each character in an array.</div>
-</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html#creating-the-motor-heading" class="search-tag-link">Creating the Motor</a> - Section in class com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX</dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalSettings.html#CURRENT_MODE" class="member-name-link">CURRENT_MODE</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/GlobalSettings.html" title="interface in com.stuypulse.robot.constants">GlobalSettings</a></dt>
@@ -420,13 +397,13 @@ routines and subsystem exposed state commands.</div>
 </dl>
 <h2 class="title" id="I:D">D</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#deadband" class="member-name-link">deadband</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#deadband" class="member-name-link">deadband</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#deadband" class="member-name-link">deadband</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#deadband" class="member-name-link">deadband</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Drive.html#DEADBAND" class="member-name-link">DEADBAND</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Drive.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Drive</a></dt>
+<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Rotation.html#DEADBAND" class="member-name-link">DEADBAND</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Rotation.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Rotation</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Turn.html#DEADBAND" class="member-name-link">DEADBAND</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Turn.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Turn</a></dt>
+<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Translation.html#DEADBAND" class="member-name-link">DEADBAND</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Translation.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Translation</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/Robot.html#defaultScheduler" class="member-name-link">defaultScheduler</a> - Variable in class com.stuypulse.robot.<a href="com/stuypulse/robot/Robot.html" title="class in com.stuypulse.robot">Robot</a></dt>
 <dd>&nbsp;</dd>
@@ -482,10 +459,6 @@ routines and subsystem exposed state commands.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOSim.html#driveClosedLoop" class="member-name-link">driveClosedLoop</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOSim.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOSim</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html" class="type-name-link" title="interface in com.stuypulse.robot.commands.subsystems">DriveCommands</a> - Interface in <a href="com/stuypulse/robot/commands/subsystems/package-summary.html">com.stuypulse.robot.commands.subsystems</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html" class="type-name-link" title="class in com.stuypulse.robot.commands.subsystems">DriveCommands.WheelRadiusCharacterizationState</a> - Class in <a href="com/stuypulse/robot/commands/subsystems/package-summary.html">com.stuypulse.robot.commands.subsystems</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.ModuleIOInputs.html#driveConnected" class="member-name-link">driveConnected</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.ModuleIOInputs.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIO.ModuleIOInputs</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html#driveConnectedDebounce" class="member-name-link">driveConnectedDebounce</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFX</a></dt>
@@ -508,16 +481,6 @@ routines and subsystem exposed state commands.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html#driveInitialConfigs" class="member-name-link">driveInitialConfigs</a> - Static variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html" title="class in com.stuypulse.robot.subsystems.swerve">TunerConstants</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#driveinputprocessor-heading" class="search-tag-link">DriveInputProcessor</a> - Section in class com.stuypulse.robot.util.swerve.DriveInputProcessor</dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" class="type-name-link" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a> - Class in <a href="com/stuypulse/robot/util/swerve/package-summary.html">com.stuypulse.robot.util.swerve</a></dt>
-<dd>
-<div class="block">DriveInputProcessor</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#%3Cinit%3E(org.wpilib.command3.button.CommandGamepad,double,double,org.wpilib.units.measure.LinearVelocity,org.wpilib.units.measure.LinearAcceleration,double)" class="member-name-link">DriveInputProcessor(CommandGamepad, double, double, LinearVelocity, LinearAcceleration, double)</a> - Constructor for class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
-<dd>
-<div class="block">Constructor for the DriveInputProcessor</div>
-</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html#drivePosition" class="member-name-link">drivePosition</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFX</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html#drivePosition" class="member-name-link">drivePosition</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFXS</a></dt>
@@ -538,10 +501,14 @@ routines and subsystem exposed state commands.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver</a> - Interface in <a href="com/stuypulse/robot/constants/package-summary.html">com.stuypulse.robot.constants</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Drive.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Drive</a> - Interface in <a href="com/stuypulse/robot/constants/package-summary.html">com.stuypulse.robot.constants</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Turn.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Turn</a> - Interface in <a href="com/stuypulse/robot/constants/package-summary.html">com.stuypulse.robot.constants</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Rotation.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Rotation</a> - Interface in <a href="com/stuypulse/robot/constants/package-summary.html">com.stuypulse.robot.constants</a></dt>
+<dd>
+<div class="block">Default settings for <a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve"><code>SwerveRotationInputProcessor</code></a>.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Translation.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Translation</a> - Interface in <a href="com/stuypulse/robot/constants/package-summary.html">com.stuypulse.robot.constants</a></dt>
+<dd>
+<div class="block">Default settings for <a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve"><code>SwerveTranslationInputProcessor</code></a>.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/opmodes/DriverTeleop.html" class="type-name-link" title="class in com.stuypulse.robot.opmodes">DriverTeleop</a> - Class in <a href="com/stuypulse/robot/opmodes/package-summary.html">com.stuypulse.robot.opmodes</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/DriverTeleop.html#%3Cinit%3E()" class="member-name-link">DriverTeleop()</a> - Constructor for class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/DriverTeleop.html" title="class in com.stuypulse.robot.opmodes">DriverTeleop</a></dt>
@@ -554,16 +521,6 @@ routines and subsystem exposed state commands.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html#DrivetrainConstants" class="member-name-link">DrivetrainConstants</a> - Static variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html" title="class in com.stuypulse.robot.subsystems.swerve">TunerConstants</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#driveturninputprocessor-heading" class="search-tag-link">DriveTurnInputProcessor</a> - Section in class com.stuypulse.robot.util.swerve.DriveTurnInputProcessor</dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" class="type-name-link" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a> - Class in <a href="com/stuypulse/robot/util/swerve/package-summary.html">com.stuypulse.robot.util.swerve</a></dt>
-<dd>
-<div class="block">DriveTurnInputProcessor</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#%3Cinit%3E(org.wpilib.command3.button.CommandGamepad,double,double,org.wpilib.units.measure.AngularVelocity,double)" class="member-name-link">DriveTurnInputProcessor(CommandGamepad, double, double, AngularVelocity, double)</a> - Constructor for class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
-<dd>
-<div class="block">Constructor for the DriveInputProcessor</div>
-</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html#driveVelocity" class="member-name-link">driveVelocity</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFX</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html#driveVelocity" class="member-name-link">driveVelocity</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFXS</a></dt>
@@ -614,11 +571,11 @@ routines and subsystem exposed state commands.</div>
 </dl>
 <h2 class="title" id="I:F">F</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#fallTime" class="member-name-link">fallTime</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#fallTimeSeconds" class="member-name-link">fallTimeSeconds</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#feedbackConfigs" class="member-name-link">feedbackConfigs</a> - Variable in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html#feedforwardCharacterization(com.stuypulse.robot.subsystems.swerve.Swerve)" class="member-name-link">feedforwardCharacterization(Swerve)</a> - Static method in interface com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html" title="interface in com.stuypulse.robot.commands.subsystems">DriveCommands</a></dt>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html#feedforwardCharacterization(com.stuypulse.robot.subsystems.swerve.Swerve)" class="member-name-link">feedforwardCharacterization(Swerve)</a> - Static method in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands</a></dt>
 <dd>
 <div class="block">Measures the velocity feedforward constants for the drive motors.</div>
 </dd>
@@ -638,7 +595,7 @@ routines and subsystem exposed state commands.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/AutonUtil.html#findClosestMatch(java.util.List,java.lang.String)" class="member-name-link">findClosestMatch(List, String)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.html" title="class in com.stuypulse.robot.util.auton">AutonUtil</a></dt>
 <dd>
-<div class="block">Finds the listed path name with the smallest character-based distance from an input.</div>
+<div class="block">Finds the path name with the smallest Levenshtein distance from an input.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#fromIndex(int)" class="member-name-link">fromIndex(int)</a> - Static method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></dt>
 <dd>&nbsp;</dd>
@@ -657,13 +614,13 @@ routines and subsystem exposed state commands.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/PhoenixOdometryThread.html#genericSignals" class="member-name-link">genericSignals</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/PhoenixOdometryThread.html" title="class in com.stuypulse.robot.subsystems.swerve">PhoenixOdometryThread</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#get()" class="member-name-link">get()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#get()" class="member-name-link">get()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>
-<div class="block">Get the processed speed.</div>
+<div class="block">Gets the processed angular velocity.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#get()" class="member-name-link">get()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#get()" class="member-name-link">get()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>
-<div class="block">Get the processed angular velocity</div>
+<div class="block">Gets the processed linear velocity vector.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#get(org.littletonrobotics.junction.LogTable,java.lang.String,T)" class="member-name-link">get(LogTable, String, T)</a> - Static method in class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html" title="class in com.stuypulse.robot.util.talonfx.logged">LogTableUtil</a></dt>
 <dd>
@@ -702,13 +659,21 @@ the value based on the provided default value.</div>
 <dd>
 <div class="block">Returns this configuration.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)" class="member-name-link">getDefaultProcessor(CommandGamepad)</a> - Static method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
+<dd>
+<div class="block">Constructs a default SwerveRotationInputProcessor based on <a href="com/stuypulse/robot/constants/DriverConstants.html" title="interface in com.stuypulse.robot.constants"><code>DriverConstants</code></a> settings.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)" class="member-name-link">getDefaultProcessor(CommandGamepad)</a> - Static method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
+<dd>
+<div class="block">Constructs a default SwerveTranslationInputProcessor based on <a href="com/stuypulse/robot/constants/DriverConstants.html" title="interface in com.stuypulse.robot.constants"><code>DriverConstants</code></a> settings.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html#getDirectory()" class="member-name-link">getDirectory()</a> - Method in enum class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.AutonType.html" title="enum class in com.stuypulse.robot.util.auton">AutonUtil.AutonType</a></dt>
 <dd>
 <div class="block">Gets the path directory relative to the deploy directory.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#getDriverInputAsVelocity()" class="member-name-link">getDriverInputAsVelocity()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#getDriverInputAsVelocity()" class="member-name-link">getDriverInputAsVelocity()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>
-<div class="block">Read the raw joystick axes and store them as a velocity vector in <a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#processedSpeed"><code>DriveInputProcessor.processedSpeed</code></a></div>
+<div class="block">Read the raw joystick axes and store them as a velocity vector in <a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#processedSpeed"><code>SwerveTranslationInputProcessor.processedSpeed</code></a></div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#getEnum(org.littletonrobotics.junction.LogTable,java.lang.String,java.lang.Enum)" class="member-name-link">getEnum(LogTable, String, Enum)</a> - Static method in class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html" title="class in com.stuypulse.robot.util.talonfx.logged">LogTableUtil</a></dt>
 <dd>&nbsp;</dd>
@@ -718,7 +683,11 @@ the value based on the provided default value.</div>
 <dd>
 <div class="block">Gets the file extension used by this autonomous format, without a leading dot.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#getFallingTime()" class="member-name-link">getFallingTime()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#getFallTime()" class="member-name-link">getFallTime()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>
+<div class="block">Gets the time of the falling edge duration.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#getFallTimeSeconds()" class="member-name-link">getFallTimeSeconds()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
 <dd>
 <div class="block">Gets the time, in seconds, of the falling edge duration.</div>
 </dd>
@@ -750,9 +719,17 @@ the value based on the provided default value.</div>
 <dd>
 <div class="block">Gets the current position of the mechanism in the simulation.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#getMechanismPositionRadians()" class="member-name-link">getMechanismPositionRadians()</a> - Method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
+<dd>
+<div class="block">Gets the current position, in radians, of the mechanism in the simulation.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#getMechanismVelocity()" class="member-name-link">getMechanismVelocity()</a> - Method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
 <dd>
 <div class="block">Gets the current velocity of the mechanism in the simulation.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#getMechanismVelocityRadiansPerSecond()" class="member-name-link">getMechanismVelocityRadiansPerSecond()</a> - Method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
+<dd>
+<div class="block">Gets the current velocity, in radians per second, of the mechanism in the simulation.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Swerve.html#getModulePositions()" class="member-name-link">getModulePositions()</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></dt>
 <dd>
@@ -800,11 +777,15 @@ the value based on the provided default value.</div>
 <dd>
 <div class="block">Returns the current drive position of the module in meters.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#getRightX()" class="member-name-link">getRightX()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#getRightX()" class="member-name-link">getRightX()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>
-<div class="block">Read the raw joystick axis value for the right X axis and store it in <a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#processedAngularVelocity"><code>DriveTurnInputProcessor.processedAngularVelocity</code></a></div>
+<div class="block">Read the raw joystick axis value for the right X axis and store it in <a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#processedAngularVelocity"><code>SwerveRotationInputProcessor.processedAngularVelocity</code></a></div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#getRisingTime()" class="member-name-link">getRisingTime()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#getRiseTime()" class="member-name-link">getRiseTime()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dd>
+<div class="block">Gets the time of the rising edge duration.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#getRiseTimeSeconds()" class="member-name-link">getRiseTimeSeconds()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
 <dd>
 <div class="block">Gets the time, in seconds, of the rising edge duration.</div>
 </dd>
@@ -856,7 +837,7 @@ functionality from external dashboards.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html" class="type-name-link" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a> - Enum Class in <a href="com/stuypulse/robot/constants/package-summary.html">com.stuypulse.robot.constants</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html#gyroDelta" class="member-name-link">gyroDelta</a> - Variable in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html" title="class in com.stuypulse.robot.commands.subsystems">DriveCommands.WheelRadiusCharacterizationState</a></dt>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html#gyroDelta" class="member-name-link">gyroDelta</a> - Variable in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands.WheelRadiusCharacterizationState</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Swerve.html#gyroDisconnectedAlert" class="member-name-link">gyroDisconnectedAlert</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></dt>
 <dd>&nbsp;</dd>
@@ -950,7 +931,7 @@ switching is utilized.</div>
 </dl>
 <h2 class="title" id="I:J">J</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve,org.wpilib.command3.button.CommandGamepad)" class="member-name-link">joystickDrive(Swerve, CommandGamepad)</a> - Static method in interface com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html" title="interface in com.stuypulse.robot.commands.subsystems">DriveCommands</a></dt>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve,org.wpilib.command3.button.CommandGamepad)" class="member-name-link">joystickDrive(Swerve, CommandGamepad)</a> - Static method in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands</a></dt>
 <dd>
 <div class="block">Field relative drive command using two joysticks (controlling linear and angular velocities).</div>
 </dd>
@@ -1064,7 +1045,7 @@ switching is utilized.</div>
 </dl>
 <h2 class="title" id="I:L">L</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html#lastAngle" class="member-name-link">lastAngle</a> - Variable in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html" title="class in com.stuypulse.robot.commands.subsystems">DriveCommands.WheelRadiusCharacterizationState</a></dt>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html#lastAngle" class="member-name-link">lastAngle</a> - Variable in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands.WheelRadiusCharacterizationState</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#lastKA" class="member-name-link">lastKA</a> - Variable in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>&nbsp;</dd>
@@ -1082,6 +1063,11 @@ switching is utilized.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOInputs.html#latestTargetObservation" class="member-name-link">latestTargetObservation</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOInputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOInputs</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/util/auton/AutonUtil.html#levenshteinDistance(java.lang.String,java.lang.String)" class="member-name-link">levenshteinDistance(String, String)</a> - Static method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/AutonUtil.html" title="class in com.stuypulse.robot.util.auton">AutonUtil</a></dt>
+<dd>
+<div class="block">Uses Levenshtein distance to calculate the number of single-character changes needed to turn
+the first string into the second one, in order to check how similar a string is to the other.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html#LIMELIGHT" class="member-name-link">LIMELIGHT</a> - Enum constant in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></dt>
 <dd>
 <div class="block">Limelight lib backend using <a href="com/stuypulse/robot/subsystems/vision/VisionIOLimelight.html" title="class in com.stuypulse.robot.subsystems.vision"><code>VisionIOLimelight</code></a></div>
@@ -1117,25 +1103,25 @@ motor.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html" class="type-name-link" title="class in com.stuypulse.robot.util.talonfx.logged">LoggedTalonFX</a> - Class in <a href="com/stuypulse/robot/util/talonfx/logged/package-summary.html">com.stuypulse.robot.util.talonfx.logged</a></dt>
 <dd>
-<div class="block">Logged TalonFX</div>
+<div class="block">A <code>TalonFX</code> motor controller with built-in signal logging for AdvantageKit.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html#%3Cinit%3E(int)" class="member-name-link">LoggedTalonFX(int)</a> - Constructor for class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html" title="class in com.stuypulse.robot.util.talonfx.logged">LoggedTalonFX</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html#%3Cinit%3E(int,com.ctre.phoenix6.CANBus)" class="member-name-link">LoggedTalonFX(int, CANBus)</a> - Constructor for class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html" title="class in com.stuypulse.robot.util.talonfx.logged">LoggedTalonFX</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html#logged-talonfx-heading" class="search-tag-link">Logged TalonFX</a> - Section in class com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html" class="type-name-link" title="class in com.stuypulse.robot.util.talonfx.logged">LogTableUtil</a> - Class in <a href="com/stuypulse/robot/util/talonfx/logged/package-summary.html">com.stuypulse.robot.util.talonfx.logged</a></dt>
 <dd>
-<div class="block">Log Table Utility</div>
+<div class="block">Contains utility methods for reading and writing dynamically typed values to and from a <code>LogTable</code>.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#%3Cinit%3E()" class="member-name-link">LogTableUtil()</a> - Constructor for class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html" title="class in com.stuypulse.robot.util.talonfx.logged">LogTableUtil</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#log-table-utility-heading" class="search-tag-link">Log Table Utility</a> - Section in class com.stuypulse.robot.util.talonfx.logged.LogTableUtil</dt>
+<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Rotation.html#LOW_PASS_TIME_CONSTANT" class="member-name-link">LOW_PASS_TIME_CONSTANT</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Rotation.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Rotation</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Translation.html#LOW_PASS_TIME_CONSTANT" class="member-name-link">LOW_PASS_TIME_CONSTANT</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Translation.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Translation</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#LOW_SUN" class="member-name-link">LOW_SUN</a> - Enum constant in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#lowPassFilter" class="member-name-link">lowPassFilter</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#lowPassFilter" class="member-name-link">lowPassFilter</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:M">M</h2>
@@ -1166,14 +1152,10 @@ motor.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#MAX_Z_ERROR" class="member-name-link">MAX_Z_ERROR</a> - Static variable in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionSettings</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#maxAngularVelocity" class="member-name-link">maxAngularVelocity</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
-<dd>
-<div class="block">The max angular velocity in radians per second</div>
-</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#maxVelocity" class="member-name-link">maxVelocity</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
-<dd>
-<div class="block">The max velocity in meters per second/</div>
-</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#maxAngularVelocityRadiansPerSecond" class="member-name-link">maxAngularVelocityRadiansPerSecond</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#maxVelocityMetersPerSecond" class="member-name-link">maxVelocityMetersPerSecond</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.MegaTagMode.html#MEGATAG_1" class="member-name-link">MEGATAG_1</a> - Enum constant in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.MegaTagMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionIO.MegaTagMode</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservationType.html#MEGATAG_1" class="member-name-link">MEGATAG_1</a> - Enum constant in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservationType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionIO.PoseObservationType</a></dt>
@@ -1263,13 +1245,25 @@ and CANdi (PWM 1).</div>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIO.GyroIOInputs.html#odometryYawTimestamps" class="member-name-link">odometryYawTimestamps</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIO.GyroIOInputs.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIO.GyroIOInputs</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#of(org.wpilib.simulation.DCMotorSim)" class="member-name-link">of(DCMotorSim)</a> - Static method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Constructs a <a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>DCMotorSim</code>.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#of(org.wpilib.simulation.ElevatorSim,double)" class="member-name-link">of(ElevatorSim, double)</a> - Static method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
+<dd>
+<div class="block">Constructs a <a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>ElevatorSim</code>.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#of(org.wpilib.simulation.ElevatorSim,org.wpilib.units.measure.Distance)" class="member-name-link">of(ElevatorSim, Distance)</a> - Static method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Constructs a <a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>ElevatorSim</code>.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#of(org.wpilib.simulation.FlywheelSim)" class="member-name-link">of(FlywheelSim)</a> - Static method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates a <a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>FlywheelSim</code>.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#of(org.wpilib.simulation.SingleJointedArmSim)" class="member-name-link">of(SingleJointedArmSim)</a> - Static method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Constructs a <a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>SingleJointedArmSim</code>.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#openLoopRampsConfigs" class="member-name-link">openLoopRampsConfigs</a> - Variable in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.CameraEntry.html#outputs" class="member-name-link">outputs</a> - Variable in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.CameraEntry.html" title="class in com.stuypulse.robot.subsystems.vision">Vision.CameraEntry</a></dt>
@@ -1295,22 +1289,19 @@ and CANdi (PWM 1).</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#%3Cinit%3E(java.lang.String,java.util.function.Function,java.lang.String...)" class="member-name-link">PathPlannerConfig(String, Function, String...)</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a></dt>
 <dd>
-<div class="block">Constructor for a PathPlannerConfig</div>
+<div class="block">Constructs the config for a PathPlannerAuton.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html#pathplanner-configuration-heading" class="search-tag-link">PathPlanner Configuration</a> - Section in class com.stuypulse.robot.util.auton.PathPlannerUtil.PathPlannerConfig</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
 <dd>
-<div class="block">PathPlanner Utility</div>
+<div class="block">Utility methods for loading PathPlanner paths and registering autonomous routines.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html#%3Cinit%3E()" class="member-name-link">PathPlannerUtil()</a> - Constructor for class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.PathPlannerConfig.html" class="type-name-link" title="class in com.stuypulse.robot.util.auton">PathPlannerUtil.PathPlannerConfig</a> - Class in <a href="com/stuypulse/robot/util/auton/package-summary.html">com.stuypulse.robot.util.auton</a></dt>
 <dd>
-<div class="block">PathPlanner Configuration</div>
+<div class="block">Associates an autonomous routine name and PathPlanner path names with a factory method that
+creates the corresponding <a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton"><code>PathPlannerAuton</code></a>.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/PathPlannerUtil.html#pathplanner-utility-heading" class="search-tag-link">PathPlanner Utility</a> - Section in class com.stuypulse.robot.util.auton.PathPlannerUtil</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/BLineAuton.html#paths" class="member-name-link">paths</a> - Variable in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton">BLineAuton</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html#paths" class="member-name-link">paths</a> - Variable in class com.stuypulse.robot.commands.auton.<a href="com/stuypulse/robot/commands/auton/PathPlannerAuton.html" title="class in com.stuypulse.robot.commands.auton">PathPlannerAuton</a></dt>
@@ -1327,14 +1318,14 @@ and CANdi (PWM 1).</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/PeriodicSubsystem.html#periodic()" class="member-name-link">periodic()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/PeriodicSubsystem.html" title="class in com.stuypulse.robot.util">PeriodicSubsystem</a></dt>
 <dd>
-<div class="block">This method is called periodically before <code>Scheduler.run()</code>, and should be overriden for
+<div class="block">This method is called periodically before <code>Scheduler.run()</code>, and should be overridden for
 processing inputs.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#periodicAfterScheduler()" class="member-name-link">periodicAfterScheduler()</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/PeriodicSubsystem.html#periodicAfterScheduler()" class="member-name-link">periodicAfterScheduler()</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/PeriodicSubsystem.html" title="class in com.stuypulse.robot.util">PeriodicSubsystem</a></dt>
 <dd>
-<div class="block">This method is called periodically after <code>Scheduler.run()</code>, and should be overriden for
+<div class="block">This method is called periodically after <code>Scheduler.run()</code>, and should be overridden for
 applying outputs.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/PeriodicSubsystem.html" class="type-name-link" title="class in com.stuypulse.robot.util">PeriodicSubsystem</a> - Class in <a href="com/stuypulse/robot/util/package-summary.html">com.stuypulse.robot.util</a></dt>
@@ -1398,7 +1389,7 @@ scheduler.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#position" class="member-name-link">position</a> - Variable in class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html" title="class in com.stuypulse.robot.util.talonfx.logged">TalonFXInputs</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html#positions" class="member-name-link">positions</a> - Variable in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html" title="class in com.stuypulse.robot.commands.subsystems">DriveCommands.WheelRadiusCharacterizationState</a></dt>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html#positions" class="member-name-link">positions</a> - Variable in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands.WheelRadiusCharacterizationState</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html#positionTorqueCurrentRequest" class="member-name-link">positionTorqueCurrentRequest</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFX.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFX</a></dt>
 <dd>&nbsp;</dd>
@@ -1406,19 +1397,19 @@ scheduler.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html#positionVoltageRequest" class="member-name-link">positionVoltageRequest</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFXS</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#power" class="member-name-link">power</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#power" class="member-name-link">power</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#power" class="member-name-link">power</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#power" class="member-name-link">power</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Drive.html#POWER" class="member-name-link">POWER</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Drive.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Drive</a></dt>
+<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Rotation.html#POWER" class="member-name-link">POWER</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Rotation.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Rotation</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Turn.html#POWER" class="member-name-link">POWER</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Turn.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Turn</a></dt>
+<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Translation.html#POWER" class="member-name-link">POWER</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Translation.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Translation</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#processedAngularVelocity" class="member-name-link">processedAngularVelocity</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#processedAngularVelocity" class="member-name-link">processedAngularVelocity</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
 <dd>
 <div class="block">The processed angular velocity after the full processing and filtering.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#processedSpeed" class="member-name-link">processedSpeed</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#processedSpeed" class="member-name-link">processedSpeed</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>
 <div class="block">The speed vector after the full processing and filtering.</div>
 </dd>
@@ -1450,10 +1441,6 @@ the value.</div>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.SteerSysId.html#RAMP_RATE" class="member-name-link">RAMP_RATE</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.SteerSysId.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization.SteerSysId</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Swerve.html#rawGyroRotation" class="member-name-link">rawGyroRotation</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Drive.html#RC" class="member-name-link">RC</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Drive.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Drive</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/constants/DriverConstants.Driver.Turn.html#RC" class="member-name-link">RC</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/DriverConstants.Driver.Turn.html" title="interface in com.stuypulse.robot.constants">DriverConstants.Driver.Turn</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html#REAL" class="member-name-link">REAL</a> - Enum constant in enum class com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a></dt>
 <dd>
@@ -1513,13 +1500,13 @@ the value.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#RESET_IMU_MODE" class="member-name-link">RESET_IMU_MODE</a> - Static variable in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionSettings</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html#resetHeading(com.stuypulse.robot.subsystems.swerve.Swerve,org.wpilib.math.geometry.Rotation2d)" class="member-name-link">resetHeading(Swerve, Rotation2d)</a> - Static method in interface com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html" title="interface in com.stuypulse.robot.commands.subsystems">DriveCommands</a></dt>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html#resetHeading(com.stuypulse.robot.subsystems.swerve.Swerve,org.wpilib.math.geometry.Rotation2d)" class="member-name-link">resetHeading(Swerve, Rotation2d)</a> - Static method in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#resetIMU()" class="member-name-link">resetIMU()</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>
 <div class="block">Resets the IMU mode to the default for all cameras via a command.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html#resetPose(com.stuypulse.robot.subsystems.swerve.Swerve,org.wpilib.math.geometry.Pose2d)" class="member-name-link">resetPose(Swerve, Pose2d)</a> - Static method in interface com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html" title="interface in com.stuypulse.robot.commands.subsystems">DriveCommands</a></dt>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html#resetPose(com.stuypulse.robot.subsystems.swerve.Swerve,org.wpilib.math.geometry.Pose2d)" class="member-name-link">resetPose(Swerve, Pose2d)</a> - Static method in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Swerve.html#resetPose(org.wpilib.math.geometry.Pose2d)" class="member-name-link">resetPose(Pose2d)</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></dt>
 <dd>
@@ -1529,7 +1516,7 @@ the value.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/sysid/SwerveSteerSysId.html#rest()" class="member-name-link">rest()</a> - Method in class com.stuypulse.robot.opmodes.sysid.<a href="com/stuypulse/robot/opmodes/sysid/SwerveSteerSysId.html" title="class in com.stuypulse.robot.opmodes.sysid">SwerveSteerSysId</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#riseTime" class="member-name-link">riseTime</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
+<dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#riseTimeSeconds" class="member-name-link">riseTimeSeconds</a> - Variable in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#robot" class="member-name-link">robot</a> - Variable in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
 <dd>&nbsp;</dd>
@@ -1625,6 +1612,10 @@ the value.</div>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#setIMUMode(com.limelightvision.IMUMode,java.lang.String)" class="member-name-link">setIMUMode(IMUMode, String)</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>
 <div class="block">Sets the IMU mode for all cameras via a command.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#setInputVoltage(double)" class="member-name-link">setInputVoltage(double)</a> - Method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
+<dd>
+<div class="block">Sets the input voltage, in volts, for the simulation.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#setInputVoltage(org.wpilib.units.measure.Voltage)" class="member-name-link">setInputVoltage(Voltage)</a> - Method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
 <dd>
@@ -1757,6 +1748,12 @@ as a robot visualizer or 3D simulator.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalSettings.EnabledSubsystems.html#SWERVE" class="member-name-link">SWERVE</a> - Static variable in interface com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/GlobalSettings.EnabledSubsystems.html" title="interface in com.stuypulse.robot.constants">GlobalSettings.EnabledSubsystems</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html" class="type-name-link" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands</a> - Class in <a href="com/stuypulse/robot/commands/subsystems/package-summary.html">com.stuypulse.robot.commands.subsystems</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html#%3Cinit%3E()" class="member-name-link">SwerveCommands()</a> - Constructor for class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html" class="type-name-link" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands.WheelRadiusCharacterizationState</a> - Class in <a href="com/stuypulse/robot/commands/subsystems/package-summary.html">com.stuypulse.robot.commands.subsystems</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants</a> - Interface in <a href="com/stuypulse/robot/subsystems/swerve/package-summary.html">com.stuypulse.robot.subsystems.swerve</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.Characterization.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.Characterization</a> - Interface in <a href="com/stuypulse/robot/subsystems/swerve/package-summary.html">com.stuypulse.robot.subsystems.swerve</a></dt>
@@ -1775,18 +1772,40 @@ as a robot visualizer or 3D simulator.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/characterization/SwerveFFCharacterization.html#%3Cinit%3E(com.stuypulse.robot.Robot)" class="member-name-link">SwerveFFCharacterization(Robot)</a> - Constructor for class com.stuypulse.robot.opmodes.characterization.<a href="com/stuypulse/robot/opmodes/characterization/SwerveFFCharacterization.html" title="class in com.stuypulse.robot.opmodes.characterization">SwerveFFCharacterization</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" class="type-name-link" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a> - Class in <a href="com/stuypulse/robot/util/swerve/package-summary.html">com.stuypulse.robot.util.swerve</a></dt>
+<dd>
+<div class="block">Processes driver joystick input into a filtered swerve angular velocity value.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#%3Cinit%3E(org.wpilib.command3.button.CommandGamepad,double,double,double,double)" class="member-name-link">SwerveRotationInputProcessor(CommandGamepad, double, double, double, double)</a> - Constructor for class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
+<dd>
+<div class="block">Constructs a new SwerveRotationInputProcessor with the specified parameters.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#%3Cinit%3E(org.wpilib.command3.button.CommandGamepad,double,double,org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.Time)" class="member-name-link">SwerveRotationInputProcessor(CommandGamepad, double, double, AngularVelocity, Time)</a> - Constructor for class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
+<dd>
+<div class="block">Constructs a new SwerveRotationInputProcessor with the specified parameters.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/opmodes/sysid/SwerveSteerSysId.html" class="type-name-link" title="class in com.stuypulse.robot.opmodes.sysid">SwerveSteerSysId</a> - Class in <a href="com/stuypulse/robot/opmodes/sysid/package-summary.html">com.stuypulse.robot.opmodes.sysid</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/opmodes/sysid/SwerveSteerSysId.html#%3Cinit%3E(com.stuypulse.robot.Robot)" class="member-name-link">SwerveSteerSysId(Robot)</a> - Constructor for class com.stuypulse.robot.opmodes.sysid.<a href="com/stuypulse/robot/opmodes/sysid/SwerveSteerSysId.html" title="class in com.stuypulse.robot.opmodes.sysid">SwerveSteerSysId</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" class="type-name-link" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a> - Class in <a href="com/stuypulse/robot/util/swerve/package-summary.html">com.stuypulse.robot.util.swerve</a></dt>
+<dd>
+<div class="block">Processes driver joystick input into a filtered swerve translation velocity vector.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#%3Cinit%3E(org.wpilib.command3.button.CommandGamepad,double,double,double,double,double)" class="member-name-link">SwerveTranslationInputProcessor(CommandGamepad, double, double, double, double, double)</a> - Constructor for class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
+<dd>
+<div class="block">Constructs a new SwerveTranslationInputProcessor with the specified parameters.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#%3Cinit%3E(org.wpilib.command3.button.CommandGamepad,double,double,org.wpilib.units.measure.LinearVelocity,org.wpilib.units.measure.LinearAcceleration,org.wpilib.units.measure.Time)" class="member-name-link">SwerveTranslationInputProcessor(CommandGamepad, double, double, LinearVelocity, LinearAcceleration, Time)</a> - Constructor for class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
+<dd>
+<div class="block">Constructs a new SwerveTranslationInputProcessor with the specified parameters.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html#SYSID_REST" class="member-name-link">SYSID_REST</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" class="type-name-link" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim&lt;T&gt;</a> - Interface in <a href="com/stuypulse/robot/util/talonfx/sim/package-summary.html">com.stuypulse.robot.util.talonfx.sim</a></dt>
 <dd>
-<div class="block">System Simulation</div>
+<div class="block">A common interface for WPILib linear system simulations.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#system-simulation-heading" class="search-tag-link">System Simulation</a> - Section in interface com.stuypulse.robot.util.talonfx.sim.SystemSim</dt>
-<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:T">T</h2>
 <dl class="index">
@@ -1808,22 +1827,18 @@ as a robot visualizer or 3D simulator.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html" class="type-name-link" title="class in com.stuypulse.robot.util.talonfx.logged">TalonFXInputs</a> - Class in <a href="com/stuypulse/robot/util/talonfx/logged/package-summary.html">com.stuypulse.robot.util.talonfx.logged</a></dt>
 <dd>
-<div class="block">TalonFX Inputs</div>
+<div class="block">Contains logged data collected from a <a href="com/stuypulse/robot/util/talonfx/logged/LoggedTalonFX.html" title="class in com.stuypulse.robot.util.talonfx.logged"><code>LoggedTalonFX</code></a>.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#%3Cinit%3E()" class="member-name-link">TalonFXInputs()</a> - Constructor for class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html" title="class in com.stuypulse.robot.util.talonfx.logged">TalonFXInputs</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#talonfx-inputs-heading" class="search-tag-link">TalonFX Inputs</a> - Section in class com.stuypulse.robot.util.talonfx.logged.TalonFXInputs</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/TalonFXSimulation.html" class="type-name-link" title="class in com.stuypulse.robot.util.talonfx.sim">TalonFXSimulation</a> - Class in <a href="com/stuypulse/robot/util/talonfx/sim/package-summary.html">com.stuypulse.robot.util.talonfx.sim</a></dt>
 <dd>
-<div class="block">TalonFX Simulation</div>
+<div class="block">A simulation wrapper for the TalonFX motor controller.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/TalonFXSimulation.html#%3Cinit%3E(int,double,com.stuypulse.robot.util.talonfx.sim.SystemSim)" class="member-name-link">TalonFXSimulation(int, double, SystemSim)</a> - Constructor for class com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/TalonFXSimulation.html" title="class in com.stuypulse.robot.util.talonfx.sim">TalonFXSimulation</a></dt>
 <dd>
 <div class="block">Creates a new TalonFXSimulation instance.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/talonfx/sim/TalonFXSimulation.html#talonfx-simulation-heading" class="search-tag-link">TalonFX Simulation</a> - Section in class com.stuypulse.robot.util.talonfx.sim.TalonFXSimulation</dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.TargetObservation.html#%3Cinit%3E(org.wpilib.math.geometry.Rotation2d,org.wpilib.math.geometry.Rotation2d)" class="member-name-link">TargetObservation(Rotation2d, Rotation2d)</a> - Constructor for record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.TargetObservation.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.TargetObservation</a></dt>
 <dd>
 <div class="block">Creates an instance of a <code>TargetObservation</code> record class.</div>
@@ -1993,13 +2008,17 @@ as a robot visualizer or 3D simulator.</div>
 </dl>
 <h2 class="title" id="I:U">U</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#update()" class="member-name-link">update()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html#update()" class="member-name-link">update()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveRotationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveRotationInputProcessor</a></dt>
+<dd>
+<div class="block">Update method that processes all filters and updates the filtered angular velocity.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#update()" class="member-name-link">update()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>
 <div class="block">Update method that processes all filters and updates the filtered speed.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html#update()" class="member-name-link">update()</a> - Method in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveTurnInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#update(double)" class="member-name-link">update(double)</a> - Method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
 <dd>
-<div class="block">Update method that processes all filters and updates the filtered angular velocity.</div>
+<div class="block">Updates the simulation</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html#update(org.wpilib.units.measure.Time)" class="member-name-link">update(Time)</a> - Method in interface com.stuypulse.robot.util.talonfx.sim.<a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a></dt>
 <dd>
@@ -2221,11 +2240,11 @@ the order they are declared.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html#WHEEL_RADIUS_RAMP_RATE" class="member-name-link">WHEEL_RADIUS_RAMP_RATE</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html#wheelRadiusCharacterization(com.stuypulse.robot.subsystems.swerve.Swerve)" class="member-name-link">wheelRadiusCharacterization(Swerve)</a> - Static method in interface com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html" title="interface in com.stuypulse.robot.commands.subsystems">DriveCommands</a></dt>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html#wheelRadiusCharacterization(com.stuypulse.robot.subsystems.swerve.Swerve)" class="member-name-link">wheelRadiusCharacterization(Swerve)</a> - Static method in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands</a></dt>
 <dd>
 <div class="block">Measures the robot's wheel radius by spinning in a circle.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html#%3Cinit%3E()" class="member-name-link">WheelRadiusCharacterizationState()</a> - Constructor for class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.WheelRadiusCharacterizationState.html" title="class in com.stuypulse.robot.commands.subsystems">DriveCommands.WheelRadiusCharacterizationState</a></dt>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html#%3Cinit%3E()" class="member-name-link">WheelRadiusCharacterizationState()</a> - Constructor for class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands.WheelRadiusCharacterizationState</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html#withAbsoluteSensorDiscontinuityPoint(double)" class="member-name-link">withAbsoluteSensorDiscontinuityPoint(double)</a> - Method in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/CANCoderConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">CANCoderConfig</a></dt>
 <dd>
@@ -2402,11 +2421,11 @@ closed-loop control.</div>
 </dl>
 <h2 class="title" id="I:X">X</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#xLowPassFilter" class="member-name-link">xLowPassFilter</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#xLowPassFilter" class="member-name-link">xLowPassFilter</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html#xMode(com.stuypulse.robot.subsystems.swerve.Swerve)" class="member-name-link">xMode(Swerve)</a> - Static method in interface com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/DriveCommands.html" title="interface in com.stuypulse.robot.commands.subsystems">DriveCommands</a></dt>
+<dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html#xMode(com.stuypulse.robot.subsystems.swerve.Swerve)" class="member-name-link">xMode(Swerve)</a> - Static method in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#xRateLimiter" class="member-name-link">xRateLimiter</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#xRateLimiter" class="member-name-link">xRateLimiter</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:Y">Y</h2>
@@ -2423,9 +2442,9 @@ closed-loop control.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIO.GyroIOInputs.html#yawVelocityRadPerSec" class="member-name-link">yawVelocityRadPerSec</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIO.GyroIOInputs.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIO.GyroIOInputs</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#yLowPassFilter" class="member-name-link">yLowPassFilter</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#yLowPassFilter" class="member-name-link">yLowPassFilter</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html#yRateLimiter" class="member-name-link">yRateLimiter</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">DriveInputProcessor</a></dt>
+<dt><a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html#yRateLimiter" class="member-name-link">yRateLimiter</a> - Variable in class com.stuypulse.robot.util.swerve.<a href="com/stuypulse/robot/util/swerve/SwerveTranslationInputProcessor.html" title="class in com.stuypulse.robot.util.swerve">SwerveTranslationInputProcessor</a></dt>
 <dd>&nbsp;</dd>
 </dl>
 <a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:J">J</a>&nbsp;<a href="#I:K">K</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:Q">Q</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<a href="#I:X">X</a>&nbsp;<a href="#I:Y">Y</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a></main>

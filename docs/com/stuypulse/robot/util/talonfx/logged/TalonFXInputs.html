@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798125740239" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798198842790" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../../";
 loadScripts(document, 'script');</script>
@@ -52,11 +52,7 @@ loadScripts(document, 'script');</script>
 <nav role="navigation" class="toc" aria-label="Table of contents">
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
-<li><a href="#" tabindex="0">Description</a>
-<ol class="toc-list">
-<li><a href="#talonfx-inputs-heading" tabindex="0">TalonFX Inputs</a></li>
-</ol>
-</li>
+<li><a href="#" tabindex="0">Description</a></li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
@@ -103,20 +99,18 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-41">TalonFXInputs</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-37">TalonFXInputs</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements org.littletonrobotics.junction.inputs.LoggableInputs, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Cloneable.html" title="class or interface in java.lang" class="external-link">Cloneable</a></span></div>
-<div class="block"><h2 id="talonfx-inputs-heading">TalonFX Inputs</h2>
+<div class="block">Contains logged data collected from a <a href="LoggedTalonFX.html" title="class in com.stuypulse.robot.util.talonfx.logged"><code>LoggedTalonFX</code></a>.
 
-<p>Contains logged data collected from a <a href="LoggedTalonFX.html" title="class in com.stuypulse.robot.util.talonfx.logged"><code>LoggedTalonFX</code></a>.
-
-<p>A <code>TalonFXInputs</code> instance is typically stored as a field in a subsystem's <code>
+<p>A <a href="TalonFXInputs.html" title="class in com.stuypulse.robot.util.talonfx.logged"><code>TalonFXInputs</code></a> instance is typically stored as a field in a subsystem's <code>
 IOInputs</code> class:
 
 <pre><code>@AutoLog
-public static class IntakeIOInputs {
-    public TalonFXInputsAutoLogged pivotSignals = new TalonFXInputsAutoLogged();
-    public TalonFXInputsAutoLogged rollerSignals = new TalonFXInputsAutoLogged();
+class IntakeIOInputs {
+    TalonFXInputs pivotSignals = new TalonFXInputs();
+    TalonFXInputs rollerSignals = new TalonFXInputs();
 }
 </code></pre>
 
@@ -236,7 +230,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="connected">
 <h3>connected</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-42">connected</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-38">connected</a></span></div>
 </div>
 </section>
 </li>
@@ -244,7 +238,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="supplyCurrent">
 <h3>supplyCurrent</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Current</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-43">supplyCurrent</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Current</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-39">supplyCurrent</a></span></div>
 </div>
 </section>
 </li>
@@ -252,7 +246,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="statorCurrent">
 <h3>statorCurrent</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Current</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-44">statorCurrent</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Current</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-40">statorCurrent</a></span></div>
 </div>
 </section>
 </li>
@@ -260,7 +254,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="temperature">
 <h3>temperature</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Temperature</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-45">temperature</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Temperature</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-41">temperature</a></span></div>
 </div>
 </section>
 </li>
@@ -268,7 +262,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="position">
 <h3>position</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-46">position</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-42">position</a></span></div>
 </div>
 </section>
 </li>
@@ -276,7 +270,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="appliedVoltage">
 <h3>appliedVoltage</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Voltage</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-47">appliedVoltage</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Voltage</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-43">appliedVoltage</a></span></div>
 </div>
 </section>
 </li>
@@ -284,7 +278,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="velocity">
 <h3>velocity</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.AngularVelocity</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-48">velocity</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.AngularVelocity</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-44">velocity</a></span></div>
 </div>
 </section>
 </li>
@@ -292,7 +286,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="additionalSignalValues">
 <h3>additionalSignalValues</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-50">additionalSignalValues</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-46">additionalSignalValues</a></span></div>
 </div>
 </section>
 </li>
@@ -308,7 +302,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="&lt;init&gt;()">
 <h3>TalonFXInputs</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-41">TalonFXInputs</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-37">TalonFXInputs</a></span>()</div>
 </div>
 </section>
 </li>
@@ -324,7 +318,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="recordAdditionalSignal(java.lang.String,java.lang.Object)">
 <h3>recordAdditionalSignal</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-58">recordAdditionalSignal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-54">recordAdditionalSignal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Records additional StatusSignals to be logged.</div>
 <dl class="notes">
@@ -339,7 +333,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="getAdditionalSignal(java.lang.String,java.lang.Class)">
 <h3>getAdditionalSignal</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-70">getAdditionalSignal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-66">getAdditionalSignal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span></div>
 <div class="block">Returns the value of an additional logged StatusSignal, or null if signal is not logged.</div>
 <dl class="notes">
@@ -358,7 +352,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="toLog(org.littletonrobotics.junction.LogTable)">
 <h3>toLog</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-79">toLog</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-75">toLog</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>toLog</code>&nbsp;in interface&nbsp;<code>org.littletonrobotics.junction.inputs.LoggableInputs</code></dd>
@@ -370,7 +364,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="fromLog(org.littletonrobotics.junction.LogTable)">
 <h3>fromLog</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-94">fromLog</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-90">fromLog</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>fromLog</code>&nbsp;in interface&nbsp;<code>org.littletonrobotics.junction.inputs.LoggableInputs</code></dd>
@@ -382,7 +376,7 @@ public static class IntakeIOInputs {
 <section class="detail" id="clone()">
 <h3>clone</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXInputs.html" title="class in com.stuypulse.robot.util.talonfx.logged">TalonFXInputs</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-110">clone</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXInputs.html" title="class in com.stuypulse.robot.util.talonfx.logged">TalonFXInputs</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/TalonFXInputs.html#line-106">clone</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>

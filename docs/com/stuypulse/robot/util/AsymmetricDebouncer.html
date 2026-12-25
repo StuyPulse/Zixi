@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../betterjdocs.css"><link rel="icon" href="../../../../favicon.svg?t=1798125740232" type="image/x-icon"><script defer type="module" src="../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../shared/svgs.js"></script><script defer type="module" src="../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../shared/theme.js"></script><script defer type="module" src="../../../../shared/utils.js"></script><script defer type="module" src="../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../betterjdocs.css"><link rel="icon" href="../../../../favicon.svg?t=1798198842782" type="image/x-icon"><script defer type="module" src="../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../shared/svgs.js"></script><script defer type="module" src="../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../shared/theme.js"></script><script defer type="module" src="../../../../shared/utils.js"></script><script defer type="module" src="../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../";
 loadScripts(document, 'script');</script>
@@ -58,8 +58,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
-<li><a href="#riseTime" tabindex="0">riseTime</a></li>
-<li><a href="#fallTime" tabindex="0">fallTime</a></li>
+<li><a href="#riseTimeSeconds" tabindex="0">riseTimeSeconds</a></li>
+<li><a href="#fallTimeSeconds" tabindex="0">fallTimeSeconds</a></li>
 <li><a href="#timer" tabindex="0">timer</a></li>
 <li><a href="#baseline" tabindex="0">baseline</a></li>
 </ol>
@@ -75,8 +75,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#calculate(boolean)" tabindex="0">calculate(boolean)</a></li>
 <li><a href="#setDebounceTime(double,double)" tabindex="0">setDebounceTime(double, double)</a></li>
 <li><a href="#setDebounceTime(org.wpilib.units.measure.Time,org.wpilib.units.measure.Time)" tabindex="0">setDebounceTime(Time, Time)</a></li>
-<li><a href="#getRisingTime()" tabindex="0">getRisingTime()</a></li>
-<li><a href="#getFallingTime()" tabindex="0">getFallingTime()</a></li>
+<li><a href="#getRiseTimeSeconds()" tabindex="0">getRiseTimeSeconds()</a></li>
+<li><a href="#getRiseTime()" tabindex="0">getRiseTime()</a></li>
+<li><a href="#getFallTimeSeconds()" tabindex="0">getFallTimeSeconds()</a></li>
+<li><a href="#getFallTime()" tabindex="0">getFallTime()</a></li>
 </ol>
 </li>
 </ol>
@@ -94,8 +96,8 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-20">AsymmetricDebouncer</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">An assymetric debouncer for boolean streams that uses independent durations between rising (false
--&gt; true) and falling edge (true -&gt; false) transitions.
+<div class="block">An asymmetric debouncer for boolean streams that uses independent durations between rising edge
+(false -&gt; true) and falling edge (true -&gt; false) transitions.
 
 <p>Similar to <code>Debouncer</code> with <code>Debouncer.DebounceType.BOTH</code>, that allows rising and falling edge
 transitions to be evaluated against different time thresholds.</div>
@@ -116,10 +118,10 @@ transitions to be evaluated against different time thresholds.</div>
 <div class="col-second even-row-color"><code><a href="#baseline" class="member-name-link">baseline</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>private double</code></div>
-<div class="col-second odd-row-color"><code><a href="#fallTime" class="member-name-link">fallTime</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#fallTimeSeconds" class="member-name-link">fallTimeSeconds</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>private double</code></div>
-<div class="col-second even-row-color"><code><a href="#riseTime" class="member-name-link">riseTime</a></code></div>
+<div class="col-second even-row-color"><code><a href="#riseTimeSeconds" class="member-name-link">riseTimeSeconds</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>private final org.wpilib.system.Timer</code></div>
 <div class="col-second odd-row-color"><code><a href="#timer" class="member-name-link">timer</a></code></div>
@@ -138,12 +140,12 @@ transitions to be evaluated against different time thresholds.</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(double,double)" class="member-name-link">AsymmetricDebouncer</a><wbr>(double&nbsp;riseSeconds,
  double&nbsp;fallSeconds)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Instantiates a DualDebouncer.</div>
+<div class="block">Constructs an AsymmetricDebouncer.</div>
 </div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.wpilib.units.measure.Time,org.wpilib.units.measure.Time)" class="member-name-link">AsymmetricDebouncer</a><wbr>(org.wpilib.units.measure.Time&nbsp;riseTime,
  org.wpilib.units.measure.Time&nbsp;fallTime)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Instantiates a DualDebouncer.</div>
+<div class="block">Constructs an AsymmetricDebouncer.</div>
 </div>
 </div>
 </section>
@@ -164,19 +166,29 @@ transitions to be evaluated against different time thresholds.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Applies the debouncer to the input stream.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFallingTime()" class="member-name-link">getFallingTime</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.units.measure.Time</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFallTime()" class="member-name-link">getFallTime</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gets the time, in seconds, of the falling edge duration.</div>
+<div class="block">Gets the time of the falling edge duration.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRisingTime()" class="member-name-link">getRisingTime</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFallTimeSeconds()" class="member-name-link">getFallTimeSeconds</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Gets the time, in seconds, of the falling edge duration.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.units.measure.Time</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRiseTime()" class="member-name-link">getRiseTime</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Gets the time of the rising edge duration.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRiseTimeSeconds()" class="member-name-link">getRiseTimeSeconds</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the time, in seconds, of the rising edge duration.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDebounceTime(double,double)" class="member-name-link">setDebounceTime</a><wbr>(double&nbsp;riseSeconds,
- double&nbsp;fallSeconds)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDebounceTime(double,double)" class="member-name-link">setDebounceTime</a><wbr>(double&nbsp;riseTimeSeconds,
+ double&nbsp;fallTimeSeconds)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets new durations, in seconds, of the debouncer.</div>
 </div>
@@ -204,18 +216,18 @@ transitions to be evaluated against different time thresholds.</div>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="riseTime">
-<h3>riseTime</h3>
+<section class="detail" id="riseTimeSeconds">
+<h3>riseTimeSeconds</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-21">riseTime</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-21">riseTimeSeconds</a></span></div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="fallTime">
-<h3>fallTime</h3>
+<section class="detail" id="fallTimeSeconds">
+<h3>fallTimeSeconds</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-22">fallTime</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-22">fallTimeSeconds</a></span></div>
 </div>
 </section>
 </li>
@@ -249,7 +261,7 @@ transitions to be evaluated against different time thresholds.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-34">AsymmetricDebouncer</a></span><wbr><span class="parameters">(double&nbsp;riseSeconds,
  double&nbsp;fallSeconds)</span></div>
-<div class="block">Instantiates a DualDebouncer.</div>
+<div class="block">Constructs an AsymmetricDebouncer.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>riseSeconds</code> - The time, in seconds, that the input must remain true to transition to
@@ -266,7 +278,7 @@ transitions to be evaluated against different time thresholds.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-46">AsymmetricDebouncer</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Time&nbsp;riseTime,
  org.wpilib.units.measure.Time&nbsp;fallTime)</span></div>
-<div class="block">Instantiates a DualDebouncer.</div>
+<div class="block">Constructs an AsymmetricDebouncer.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>riseTime</code> - The time that the input must remain true to transition to true</dd>
@@ -302,14 +314,14 @@ transitions to be evaluated against different time thresholds.</div>
 <section class="detail" id="setDebounceTime(double,double)">
 <h3>setDebounceTime</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-78">setDebounceTime</a></span><wbr><span class="parameters">(double&nbsp;riseSeconds,
- double&nbsp;fallSeconds)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-78">setDebounceTime</a></span><wbr><span class="parameters">(double&nbsp;riseTimeSeconds,
+ double&nbsp;fallTimeSeconds)</span></div>
 <div class="block">Sets new durations, in seconds, of the debouncer.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>riseSeconds</code> - The time, in seconds, the value must change from baseline for the filtered
-    value to change from false to true</dd>
-<dd><code>fallSeconds</code> - The time, in seconds, the value must change from the baseline for the
+<dd><code>riseTimeSeconds</code> - The time, in seconds, the value must differ from baseline for the
+    filtered value to change from false to true</dd>
+<dd><code>fallTimeSeconds</code> - The time, in seconds, the value must differ from the baseline for the
     filtered value to change from true to false</dd>
 </dl>
 </div>
@@ -324,19 +336,19 @@ transitions to be evaluated against different time thresholds.</div>
 <div class="block">Sets new durations of the debouncer.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>riseTime</code> - The time the value must change from baseline for the filtered value to change
+<dd><code>riseTime</code> - The time the value must differ from baseline for the filtered value to change
     from false to true</dd>
-<dd><code>fallTime</code> - The time the value must change from the baseline for the filtered value to
+<dd><code>fallTime</code> - The time the value must differ from the baseline for the filtered value to
     change from true to false</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="getRisingTime()">
-<h3>getRisingTime</h3>
+<section class="detail" id="getRiseTimeSeconds()">
+<h3>getRiseTimeSeconds</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-101">getRisingTime</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-101">getRiseTimeSeconds</a></span>()</div>
 <div class="block">Gets the time, in seconds, of the rising edge duration.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -347,15 +359,43 @@ transitions to be evaluated against different time thresholds.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="getFallingTime()">
-<h3>getFallingTime</h3>
+<section class="detail" id="getRiseTime()">
+<h3>getRiseTime</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-111">getFallingTime</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Time</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-111">getRiseTime</a></span>()</div>
+<div class="block">Gets the time of the rising edge duration.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The time the value must change from baseline for the filtered value to change from
+    false to true</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getFallTimeSeconds()">
+<h3>getFallTimeSeconds</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-121">getFallTimeSeconds</a></span>()</div>
 <div class="block">Gets the time, in seconds, of the falling edge duration.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The number of seconds the value must change from baseline for the filtered value to
     change from true to false</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getFallTime()">
+<h3>getFallTime</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Time</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/AsymmetricDebouncer.html#line-131">getFallTime</a></span>()</div>
+<div class="block">Gets the time of the falling edge duration.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The time the value must change from baseline for the filtered value to change from
+    true to false</dd>
 </dl>
 </div>
 </section>

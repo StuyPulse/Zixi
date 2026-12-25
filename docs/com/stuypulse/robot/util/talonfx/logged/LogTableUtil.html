@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798125740238" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798198842789" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../../";
 loadScripts(document, 'script');</script>
@@ -52,11 +52,7 @@ loadScripts(document, 'script');</script>
 <nav role="navigation" class="toc" aria-label="Table of contents">
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
-<li><a href="#" tabindex="0">Description</a>
-<ol class="toc-list">
-<li><a href="#log-table-utility-heading" tabindex="0">Log Table Utility</a></li>
-</ol>
-</li>
+<li><a href="#" tabindex="0">Description</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -91,15 +87,12 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-29">LogTableUtil</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-25">LogTableUtil</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block"><h2 id="log-table-utility-heading">Log Table Utility</h2>
+<div class="block">Contains utility methods for reading and writing dynamically typed values to and from a <code>LogTable</code>.
 
-<p>Utility methods for reading and writing dynamically typed values to and from a <code>
-LogTable</code>.
-
-<p>This centralizes type handling without having to duplicate the same if else logic in multiple
-places.</div>
+<p>This centralizes type handling without having to duplicate the same type checking logic in
+multiple places.</div>
 </div>
 </section>
 <section class="summary">
@@ -209,7 +202,7 @@ the value.</div>
 <section class="detail" id="&lt;init&gt;()">
 <h3>LogTableUtil</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-30">LogTableUtil</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-26">LogTableUtil</a></span>()</div>
 </div>
 </section>
 </li>
@@ -225,7 +218,7 @@ the value.</div>
 <section class="detail" id="put(org.littletonrobotics.junction.LogTable,java.lang.String,java.lang.Object)">
 <h3>put</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-41">put</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-39">put</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Puts a value into a <code>LogTable</code> with the given key, automatically handling the type of
@@ -244,7 +237,7 @@ the value.</div>
 <section class="detail" id="putArray(org.littletonrobotics.junction.LogTable,java.lang.String,java.lang.Object)">
 <h3>putArray</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-66">putArray</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-64">putArray</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;array)</span></div>
 <div class="block">Puts an array value into a <code>LogTable</code>, dispatching to the corresponding array overload.
@@ -257,7 +250,7 @@ Measure</code> or boxed wrapper types.</div>
 <section class="detail" id="get(org.littletonrobotics.junction.LogTable,java.lang.String,T)">
 <h3 id="get(org.littletonrobotics.junction.LogTable,java.lang.String,java.lang.Object)">get</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-101">get</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-99">get</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  T&nbsp;defaultValue)</span></div>
 <div class="block">Gets a value from a <code>LogTable</code> with the given key, automatically handling the type of
@@ -280,7 +273,7 @@ the value based on the provided default value.</div>
 <section class="detail" id="getArray(org.littletonrobotics.junction.LogTable,java.lang.String,java.lang.Object)">
 <h3>getArray</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-129">getArray</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-127">getArray</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;defaultArray)</span></div>
 <div class="block">Gets an array value from a <code>LogTable</code>, dispatching to the corresponding array overload.
@@ -293,7 +286,7 @@ replayable, so the default array is returned back.</div>
 <section class="detail" id="putEnum(org.littletonrobotics.junction.LogTable,java.lang.String,java.lang.Enum)">
 <h3>putEnum</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="type-parameters">&lt;E extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;E&gt;&gt;</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-150">putEnum</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="type-parameters">&lt;E extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;E&gt;&gt;</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-148">putEnum</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;?&gt;&nbsp;value)</span></div>
 </div>
@@ -303,7 +296,7 @@ replayable, so the default array is returned back.</div>
 <section class="detail" id="getEnum(org.littletonrobotics.junction.LogTable,java.lang.String,java.lang.Enum)">
 <h3>getEnum</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="type-parameters">&lt;E extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;E&gt;&gt;</span>&nbsp;<span class="return-type">E</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-155">getEnum</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="type-parameters">&lt;E extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;E&gt;&gt;</span>&nbsp;<span class="return-type">E</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-153">getEnum</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;?&gt;&nbsp;defaultValue)</span></div>
 </div>
@@ -313,7 +306,7 @@ replayable, so the default array is returned back.</div>
 <section class="detail" id="putEnumArray(org.littletonrobotics.junction.LogTable,java.lang.String,java.lang.Enum[])">
 <h3>putEnumArray</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="type-parameters">&lt;E extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;E&gt;&gt;</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-160">putEnumArray</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="type-parameters">&lt;E extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;E&gt;&gt;</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-158">putEnumArray</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;?&gt;[]&nbsp;value)</span></div>
 </div>
@@ -323,7 +316,7 @@ replayable, so the default array is returned back.</div>
 <section class="detail" id="getEnumArray(org.littletonrobotics.junction.LogTable,java.lang.String,java.lang.Enum[])">
 <h3>getEnumArray</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="type-parameters">&lt;E extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;E&gt;&gt;</span>&nbsp;<span class="return-type">E[]</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-166">getEnumArray</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="type-parameters">&lt;E extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;E&gt;&gt;</span>&nbsp;<span class="return-type">E[]</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-164">getEnumArray</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.LogTable&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;?&gt;[]&nbsp;defaultValue)</span></div>
 </div>
@@ -333,7 +326,7 @@ replayable, so the default array is returned back.</div>
 <section class="detail" id="isSupportedType(java.lang.Object)">
 <h3>isSupportedType</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-178">isSupportedType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-176">isSupportedType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Returns true if the value is a supported type for logging, false otherwise.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -348,7 +341,7 @@ replayable, so the default array is returned back.</div>
 <section class="detail" id="isSupportedArrayType(java.lang.Object)">
 <h3>isSupportedArrayType</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-202">isSupportedArrayType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#line-200">isSupportedArrayType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 </div>
 </section>
 </li>

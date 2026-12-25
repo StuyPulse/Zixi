@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.opmodes.characterization, class: SwerveFFCharacterization">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798125740253" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798198842806" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -18,7 +18,7 @@
 <span class="source-line-no">005</span><span id="line-5">package com.stuypulse.robot.opmodes.characterization;</span>
 <span class="source-line-no">006</span><span id="line-6"></span>
 <span class="source-line-no">007</span><span id="line-7">import com.stuypulse.robot.Robot;</span>
-<span class="source-line-no">008</span><span id="line-8">import com.stuypulse.robot.commands.subsystems.DriveCommands;</span>
+<span class="source-line-no">008</span><span id="line-8">import com.stuypulse.robot.commands.subsystems.SwerveCommands;</span>
 <span class="source-line-no">009</span><span id="line-9">import com.stuypulse.robot.subsystems.swerve.Swerve;</span>
 <span class="source-line-no">010</span><span id="line-10"></span>
 <span class="source-line-no">011</span><span id="line-11">import org.wpilib.command3.Command;</span>
@@ -38,7 +38,7 @@
 <span class="source-line-no">025</span><span id="line-25">    public SwerveFFCharacterization(Robot robot) {</span>
 <span class="source-line-no">026</span><span id="line-26">        swerve = robot.swerve;</span>
 <span class="source-line-no">027</span><span id="line-27"></span>
-<span class="source-line-no">028</span><span id="line-28">        command = DriveCommands.feedforwardCharacterization(swerve);</span>
+<span class="source-line-no">028</span><span id="line-28">        command = SwerveCommands.feedforwardCharacterization(swerve);</span>
 <span class="source-line-no">029</span><span id="line-29">    }</span>
 <span class="source-line-no">030</span><span id="line-30"></span>
 <span class="source-line-no">031</span><span id="line-31">    @Override</span>

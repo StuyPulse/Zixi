@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798125740240" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798198842791" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../../";
 loadScripts(document, 'script');</script>
@@ -52,22 +52,23 @@ loadScripts(document, 'script');</script>
 <nav role="navigation" class="toc" aria-label="Table of contents">
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
-<li><a href="#" tabindex="0">Description</a>
-<ol class="toc-list">
-<li><a href="#system-simulation-heading" tabindex="0">System Simulation</a></li>
-</ol>
-</li>
+<li><a href="#" tabindex="0">Description</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#setInputVoltage(double)" tabindex="0">setInputVoltage(double)</a></li>
 <li><a href="#setInputVoltage(org.wpilib.units.measure.Voltage)" tabindex="0">setInputVoltage(Voltage)</a></li>
+<li><a href="#update(double)" tabindex="0">update(double)</a></li>
 <li><a href="#update(org.wpilib.units.measure.Time)" tabindex="0">update(Time)</a></li>
 <li><a href="#getMechanismPosition()" tabindex="0">getMechanismPosition()</a></li>
+<li><a href="#getMechanismPositionRadians()" tabindex="0">getMechanismPositionRadians()</a></li>
 <li><a href="#getMechanismVelocity()" tabindex="0">getMechanismVelocity()</a></li>
+<li><a href="#getMechanismVelocityRadiansPerSecond()" tabindex="0">getMechanismVelocityRadiansPerSecond()</a></li>
 <li><a href="#getLinearSystemSim()" tabindex="0">getLinearSystemSim()</a></li>
 <li><a href="#of(org.wpilib.simulation.DCMotorSim)" tabindex="0">of(DCMotorSim)</a></li>
 <li><a href="#of(org.wpilib.simulation.FlywheelSim)" tabindex="0">of(FlywheelSim)</a></li>
 <li><a href="#of(org.wpilib.simulation.SingleJointedArmSim)" tabindex="0">of(SingleJointedArmSim)</a></li>
+<li><a href="#of(org.wpilib.simulation.ElevatorSim,double)" tabindex="0">of(ElevatorSim, double)</a></li>
 <li><a href="#of(org.wpilib.simulation.ElevatorSim,org.wpilib.units.measure.Distance)" tabindex="0">of(ElevatorSim, Distance)</a></li>
 </ol>
 </li>
@@ -76,15 +77,19 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Interface SystemSim" class="title">Interface SystemSim&lt;<span id="type-param-T">T</span>&gt;</h1>
+<h1 title="Interface SystemSim" class="title">Interface SystemSim&lt;T&gt;</h1>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="type-param-T"><code>T</code> - The wrapped WPILib simulation type</span></dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-23">SystemSim</a>&lt;T&gt;</span></div>
-<div class="block"><h2 id="system-simulation-heading">System Simulation</h2>
+<div class="block">A common interface for WPILib linear system simulations.
 
-<p>This interface defines the contract for a system simulation, which can be used to abstract the
+<p>This interface defines the contract for a system simulation, which is used to abstract the
 behavior of all WPILib linear system sims in one interface.</div>
 </div>
 </section>
@@ -95,7 +100,7 @@ behavior of all WPILib linear system sims in one interface.</div>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -111,32 +116,66 @@ behavior of all WPILib linear system sims in one interface.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Gets the current position of the mechanism in the simulation.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>org.wpilib.units.measure.AngularVelocity</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getMechanismVelocity()" class="member-name-link">getMechanismVelocity</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getMechanismPositionRadians()" class="member-name-link">getMechanismPositionRadians</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Gets the current position, in radians, of the mechanism in the simulation.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>org.wpilib.units.measure.AngularVelocity</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getMechanismVelocity()" class="member-name-link">getMechanismVelocity</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Gets the current velocity of the mechanism in the simulation.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getMechanismVelocityRadiansPerSecond()" class="member-name-link">getMechanismVelocityRadiansPerSecond</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Gets the current velocity, in radians per second, of the mechanism in the simulation.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a><wbr>&lt;org.wpilib.simulation.DCMotorSim&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(org.wpilib.simulation.DCMotorSim)" class="member-name-link">of</a><wbr>(org.wpilib.simulation.DCMotorSim&nbsp;dcMotorSim)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
+<div class="block">Constructs a <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>DCMotorSim</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a><wbr>&lt;org.wpilib.simulation.ElevatorSim&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(org.wpilib.simulation.ElevatorSim,org.wpilib.units.measure.Distance)" class="member-name-link">of</a><wbr>(org.wpilib.simulation.ElevatorSim&nbsp;elevatorSim,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(org.wpilib.simulation.ElevatorSim,double)" class="member-name-link">of</a><wbr>(org.wpilib.simulation.ElevatorSim&nbsp;elevatorSim,
+ double&nbsp;drumRadiusMeters)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1">
+<div class="block">Constructs a <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>ElevatorSim</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a><wbr>&lt;org.wpilib.simulation.ElevatorSim&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(org.wpilib.simulation.ElevatorSim,org.wpilib.units.measure.Distance)" class="member-name-link">of</a><wbr>(org.wpilib.simulation.ElevatorSim&nbsp;elevatorSim,
  org.wpilib.units.measure.Distance&nbsp;drumRadius)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a><wbr>&lt;org.wpilib.simulation.FlywheelSim&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(org.wpilib.simulation.FlywheelSim)" class="member-name-link">of</a><wbr>(org.wpilib.simulation.FlywheelSim&nbsp;flywheelSim)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a><wbr>&lt;org.wpilib.simulation.SingleJointedArmSim&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(org.wpilib.simulation.SingleJointedArmSim)" class="member-name-link">of</a><wbr>(org.wpilib.simulation.SingleJointedArmSim&nbsp;armSim)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#setInputVoltage(org.wpilib.units.measure.Voltage)" class="member-name-link">setInputVoltage</a><wbr>(org.wpilib.units.measure.Voltage&nbsp;voltage)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
+<div class="block">Constructs a <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>ElevatorSim</code>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a><wbr>&lt;org.wpilib.simulation.FlywheelSim&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(org.wpilib.simulation.FlywheelSim)" class="member-name-link">of</a><wbr>(org.wpilib.simulation.FlywheelSim&nbsp;flywheelSim)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1">
+<div class="block">Creates a <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>FlywheelSim</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a><wbr>&lt;org.wpilib.simulation.SingleJointedArmSim&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(org.wpilib.simulation.SingleJointedArmSim)" class="member-name-link">of</a><wbr>(org.wpilib.simulation.SingleJointedArmSim&nbsp;armSim)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
+<div class="block">Constructs a <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>SingleJointedArmSim</code>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#setInputVoltage(double)" class="member-name-link">setInputVoltage</a><wbr>(double&nbsp;volts)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Sets the input voltage, in volts, for the simulation.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#setInputVoltage(org.wpilib.units.measure.Voltage)" class="member-name-link">setInputVoltage</a><wbr>(org.wpilib.units.measure.Voltage&nbsp;voltage)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Sets the input voltage for the simulation.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#update(org.wpilib.units.measure.Time)" class="member-name-link">update</a><wbr>(org.wpilib.units.measure.Time&nbsp;dt)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#update(double)" class="member-name-link">update</a><wbr>(double&nbsp;dtSeconds)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Updates the simulation</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#update(org.wpilib.units.measure.Time)" class="member-name-link">update</a><wbr>(org.wpilib.units.measure.Time&nbsp;dt)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Updates the simulation</div>
 </div>
 </div>
@@ -154,14 +193,40 @@ behavior of all WPILib linear system sims in one interface.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="setInputVoltage(double)">
+<h3>setInputVoltage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-29">setInputVoltage</a></span><wbr><span class="parameters">(double&nbsp;volts)</span></div>
+<div class="block">Sets the input voltage, in volts, for the simulation.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>volts</code> - The input voltage, in volts, to set for the simulation.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="setInputVoltage(org.wpilib.units.measure.Voltage)">
 <h3>setInputVoltage</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-29">setInputVoltage</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Voltage&nbsp;voltage)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-36">setInputVoltage</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Voltage&nbsp;voltage)</span></div>
 <div class="block">Sets the input voltage for the simulation.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>voltage</code> - The input voltage to set for the simulation.</dd>
+<dd><code>voltage</code> - The input voltage to set for the simulation</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="update(double)">
+<h3>update</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-45">update</a></span><wbr><span class="parameters">(double&nbsp;dtSeconds)</span></div>
+<div class="block">Updates the simulation</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dtSeconds</code> - The time step, in seconds, to advance the simulation</dd>
 </dl>
 </div>
 </section>
@@ -170,7 +235,7 @@ behavior of all WPILib linear system sims in one interface.</div>
 <section class="detail" id="update(org.wpilib.units.measure.Time)">
 <h3>update</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-36">update</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Time&nbsp;dt)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-52">update</a></span><wbr><span class="parameters">(org.wpilib.units.measure.Time&nbsp;dt)</span></div>
 <div class="block">Updates the simulation</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -183,7 +248,7 @@ behavior of all WPILib linear system sims in one interface.</div>
 <section class="detail" id="getMechanismPosition()">
 <h3>getMechanismPosition</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">org.wpilib.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-43">getMechanismPosition</a></span>()</div>
+<div class="member-signature"><span class="return-type">org.wpilib.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-61">getMechanismPosition</a></span>()</div>
 <div class="block">Gets the current position of the mechanism in the simulation.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -193,14 +258,40 @@ behavior of all WPILib linear system sims in one interface.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="getMechanismPositionRadians()">
+<h3>getMechanismPositionRadians</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-68">getMechanismPositionRadians</a></span>()</div>
+<div class="block">Gets the current position, in radians, of the mechanism in the simulation.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The current position, in radians, of the mechanism</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getMechanismVelocity()">
 <h3>getMechanismVelocity</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">org.wpilib.units.measure.AngularVelocity</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-50">getMechanismVelocity</a></span>()</div>
+<div class="member-signature"><span class="return-type">org.wpilib.units.measure.AngularVelocity</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-77">getMechanismVelocity</a></span>()</div>
 <div class="block">Gets the current velocity of the mechanism in the simulation.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>The current velocity of the mechanism.</dd>
+<dd>The current velocity of the mechanism</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMechanismVelocityRadiansPerSecond()">
+<h3>getMechanismVelocityRadiansPerSecond</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-84">getMechanismVelocityRadiansPerSecond</a></span>()</div>
+<div class="block">Gets the current velocity, in radians per second, of the mechanism in the simulation.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The current velocity, in radans per second, of the mechanism</dd>
 </dl>
 </div>
 </section>
@@ -209,7 +300,7 @@ behavior of all WPILib linear system sims in one interface.</div>
 <section class="detail" id="getLinearSystemSim()">
 <h3>getLinearSystemSim</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in SystemSim">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-57">getLinearSystemSim</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in SystemSim">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-93">getLinearSystemSim</a></span>()</div>
 <div class="block">Gets the wrapped WPILib linear system simulation instance.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -222,7 +313,14 @@ behavior of all WPILib linear system sims in one interface.</div>
 <section class="detail" id="of(org.wpilib.simulation.DCMotorSim)">
 <h3>of</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a>&lt;org.wpilib.simulation.DCMotorSim&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-59">of</a></span><wbr><span class="parameters">(org.wpilib.simulation.DCMotorSim&nbsp;dcMotorSim)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a>&lt;org.wpilib.simulation.DCMotorSim&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-101">of</a></span><wbr><span class="parameters">(org.wpilib.simulation.DCMotorSim&nbsp;dcMotorSim)</span></div>
+<div class="block">Constructs a <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>DCMotorSim</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dcMotorSim</code> - The <code>DCMotorSim</code> to wrap</dd>
+<dt>Returns:</dt>
+<dd>A <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapping the provided <code>DCMotorSim</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -230,7 +328,17 @@ behavior of all WPILib linear system sims in one interface.</div>
 <section class="detail" id="of(org.wpilib.simulation.FlywheelSim)">
 <h3>of</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a>&lt;org.wpilib.simulation.FlywheelSim&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-88">of</a></span><wbr><span class="parameters">(org.wpilib.simulation.FlywheelSim&nbsp;flywheelSim)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a>&lt;org.wpilib.simulation.FlywheelSim&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-144">of</a></span><wbr><span class="parameters">(org.wpilib.simulation.FlywheelSim&nbsp;flywheelSim)</span></div>
+<div class="block">Creates a <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>FlywheelSim</code>.
+
+<p>Since <code>FlywheelSim</code> does not track angular position, this wrapper maintains its own
+position by adding the flywheel's angular velocity over each timestep.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>flywheelSim</code> - The <code>FlywheelSim</code> to wrap</dd>
+<dt>Returns:</dt>
+<dd>A <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapping the provided <code>FlywheelSim</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -238,7 +346,34 @@ behavior of all WPILib linear system sims in one interface.</div>
 <section class="detail" id="of(org.wpilib.simulation.SingleJointedArmSim)">
 <h3>of</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a>&lt;org.wpilib.simulation.SingleJointedArmSim&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-122">of</a></span><wbr><span class="parameters">(org.wpilib.simulation.SingleJointedArmSim&nbsp;armSim)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a>&lt;org.wpilib.simulation.SingleJointedArmSim&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-190">of</a></span><wbr><span class="parameters">(org.wpilib.simulation.SingleJointedArmSim&nbsp;armSim)</span></div>
+<div class="block">Constructs a <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>SingleJointedArmSim</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>armSim</code> - The <code>SingleJointedArmSim</code> to wrap</dd>
+<dt>Returns:</dt>
+<dd>A <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapping the provided <code>SingleJointedArmSim</code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="of(org.wpilib.simulation.ElevatorSim,double)">
+<h3>of</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a>&lt;org.wpilib.simulation.ElevatorSim&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-234">of</a></span><wbr><span class="parameters">(org.wpilib.simulation.ElevatorSim&nbsp;elevatorSim,
+ double&nbsp;drumRadiusMeters)</span></div>
+<div class="block">Constructs a <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>ElevatorSim</code>.
+
+<p>Elevator position and velocity are converted from linear distance to angular measurement
+using the provided drum radius, in meters.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>elevatorSim</code> - The <code>ElevatorSim</code> to wrap</dd>
+<dd><code>drumRadiusMeters</code> - The radius, in meters, of the elevator drum</dd>
+<dt>Returns:</dt>
+<dd>A <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapping the provided <code>ElevatorSim</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -246,8 +381,19 @@ behavior of all WPILib linear system sims in one interface.</div>
 <section class="detail" id="of(org.wpilib.simulation.ElevatorSim,org.wpilib.units.measure.Distance)">
 <h3>of</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a>&lt;org.wpilib.simulation.ElevatorSim&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-151">of</a></span><wbr><span class="parameters">(org.wpilib.simulation.ElevatorSim&nbsp;elevatorSim,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim</a>&lt;org.wpilib.simulation.ElevatorSim&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/talonfx/sim/SystemSim.html#line-278">of</a></span><wbr><span class="parameters">(org.wpilib.simulation.ElevatorSim&nbsp;elevatorSim,
  org.wpilib.units.measure.Distance&nbsp;drumRadius)</span></div>
+<div class="block">Constructs a <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>ElevatorSim</code>.
+
+<p>Elevator position and velocity are converted from linear distance to angular measurement
+using the provided drum radius.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>elevatorSim</code> - The <code>ElevatorSim</code> to wrap</dd>
+<dd><code>drumRadius</code> - The radius of the elevator drum</dd>
+<dt>Returns:</dt>
+<dd>A <a href="SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapping the provided <code>ElevatorSim</code></dd>
+</dl>
 </div>
 </section>
 </li>
