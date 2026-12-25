@@ -21,12 +21,24 @@ public interface DriverConstants {
         double BUZZ_TIME = 1.0;
         double BUZZ_INTENSITY = 1.0;
 
+        /**
+         * Default settings for {@link com.stuypulse.robot.util.swerve.DriveInputProcessor}.
+         * 
+         * @see com.stuypulse.robot.util.swerve.DriveInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
+         * @see com.stuypulse.robot.commands.subsystems.DriveCommands#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve, org.wpilib.command3.button.CommandGamepad)
+         */
         public interface Drive {
             double DEADBAND = 0.05;
             Time LOW_PASS_TIME_CONSTANT = Seconds.of(0.05);
             int POWER = 2;
         }
 
+        /**
+         * Default settings for {@link com.stuypulse.robot.util.swerve.DriveTurnInputProcessor}.
+         * 
+         * @see com.stuypulse.robot.util.swerve.DriveTurnInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
+         * @see com.stuypulse.robot.commands.subsystems.DriveCommands#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve, org.wpilib.command3.button.CommandGamepad)
+         */
         public interface Turn {
             double DEADBAND = 0.05;
             Time LOW_PASS_TIME_CONSTANT = Seconds.of(0.05);
