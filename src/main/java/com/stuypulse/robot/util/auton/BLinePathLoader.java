@@ -4,7 +4,6 @@
 /**************************************************************/
 package com.stuypulse.robot.util.auton;
 
-import com.stuypulse.robot.commands.auton.BLineAuton;
 import com.stuypulse.robot.util.auton.AutonUtil.AutonType;
 
 import org.wpilib.driverstation.DriverStationErrors;
@@ -15,41 +14,28 @@ import java.io.IOException;
 import org.json.simple.parser.ParseException;
 
 /**
- * Utility methods for loading BLine paths and registering autonomous routines.
+ * Utility methods for loading BLine paths.
  *
- * <p>Loads BLine path (.json) files from the deploy directory and builds named autonomous routines
- * from those paths.
+ * <p>Loads BLine path (.json) files from the deploy directory based on a list of strings and
+ * creates an array of {@link Path}s.
  *
- * <h2>Usage</h2>
+ * <p>Paths are loaded when an auton is constructed. Paths can fail to load for numerous reasons:
  *
- * <p>For example, inside {@link com.stuypulse.robot.Robot#configureAutons()}, you can create a
- * {@link BLineConfig}, pass in the auton name, factory method, and path names, then register it
- * with {@link AutonOpMode} via {@link BLineConfig#register()}.
+ * <ul>
+ *   <li>Path file is not found
+ *   <li>BLine Lib itself failed to parse the path json
+ *   <li>Java failed to read or access the file
+ *   <li>Completely unknown errors
+ * </ul>
  *
- * <pre>{@code
- * AutonFactory factory = new AutonFactory(swerve);
- *
- * BLineConfig scoreAutonConfig = new BLineConfig(
- *                 "Score",
- *                 factory::score,
- *                 "Score Path");
- *
- * scoreAutonConfig.register();
- * }</pre>
- *
- * <p>The factory method receives the loaded paths in the order listed and returns a {@link
- * BLineAuton}. Use {@link BLineConfig#register()} for a regular option, or {@link
- * BLineConfig#registerDefault()} for the chooser's default option. A config can also register
- * directly with a {@link LoggedNetworkChooser} when a custom chooser is used. The methods without a
- * chooser register the routine with {@link AutonOpMode}.
- *
- * <p>Path names are checked when the configuration is created. Missing paths are reported to the
- * Driver Station with a suggested closest match when one is available.
+ * All of these error sources are logged to the driver station and accounted for separately.
  *
  * @author Taryn Huang (https://github.com/7arymisu)
  */
-public final class BLineUtil {
-    private BLineUtil() {}
+public final class BLinePathLoader {
+    private BLinePathLoader() {
+        throw new UnsupportedOperationException("This class cannot be instantiated");
+    }
 
     /**
      * Loads multiple BLine paths in the order given. Each name is passed to {@link #load(String)}.

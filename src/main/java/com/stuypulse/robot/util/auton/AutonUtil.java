@@ -108,9 +108,11 @@ public final class AutonUtil {
      * @param first The first string
      * @param second The second string
      * @return The Levenshtein distance
-     * @see <a href="https://en.wikipedia.org/wiki/Levenshtein_distance"></a>
+     * @see <a href="https://en.wikipedia.org/wiki/Levenshtein_distance">Levenshtein Distance -
+     *     Wikipedia</a>
      * @see <a
-     *     href="https://medium.com/@erayaraz10/the-levenshtein-distance-algorithm-cf6407d25d16"></a>
+     *     href="https://medium.com/@erayaraz10/the-levenshtein-distance-algorithm-cf6407d25d16">The
+     *     Levenshtein Distance Algorithm - Medium</a>
      */
     private static int levenshteinDistance(String first, String second) {
         int[] previous = new int[second.length() + 1];

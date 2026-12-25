@@ -138,7 +138,14 @@ public class Auton {
     /**
      * @return The auton command to be scheduled
      */
-    public Command getCommand() {
+    public final Command getCommand() {
         return this.auton;
+    }
+
+    /**
+     * @return The name of the auton
+     */
+    public final String getName() {
+        return name;
     }
 }
