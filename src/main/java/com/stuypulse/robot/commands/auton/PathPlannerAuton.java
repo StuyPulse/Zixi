@@ -53,14 +53,17 @@ public class PathPlannerAuton extends Auton {
      */
     public PathPlannerAuton(
             String name, Function<PathPlannerPath[], Command> commandFactory, String... paths) {
-        PathPlannerPath[] pathPlannerPaths = PathPlannerUtil.loadPaths(paths);
-        super(name, commandFactory.apply(pathPlannerPaths));
-        this.paths = pathPlannerPaths;
+        PathPlannerPath[] loadedPaths = PathPlannerUtil.loadPaths(paths);
+        super(
+                name,
+                validatePaths(name, loadedPaths, paths) ? commandFactory.apply(loadedPaths) : null);
+        this.paths = loadedPaths;
     }
 
     /** {@inheritDoc} */
     @Override
     public void displayPaths() {
+        if (getCommand() == null) return;
         for (PathPlannerPath path : paths) {
             FieldConstants.FIELD_2D
                     .getObject("path: " + path.name)
@@ -75,6 +78,7 @@ public class PathPlannerAuton extends Auton {
     /** {@inheritDoc} */
     @Override
     public void clearPaths() {
+        if (getCommand() == null) return;
         for (PathPlannerPath path : paths) {
             FieldConstants.FIELD_2D.getObject("path: " + path.name).setPoses();
         }

@@ -7,7 +7,11 @@ package com.stuypulse.robot.commands.auton;
 import com.stuypulse.robot.opmodes.AutonOpMode;
 
 import org.wpilib.command3.Command;
+import org.wpilib.util.Alert;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.IntStream;
 import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 
 /**
@@ -39,10 +43,12 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  *
  * @see AutonFactory
  * @see AutonOpMode
- * 
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
  */
 public class Auton {
+    /** Prevent resource leak warnings */
+    private static final List<Alert> failedAutonAlerts = new ArrayList<>();
+
     public final String name;
     private final Command auton;
 
@@ -55,6 +61,43 @@ public class Auton {
     public Auton(String name, Command auton) {
         this.name = name;
         this.auton = auton;
+    }
+
+    /**
+     * Checks loaded paths and alerts the driver station if any failed to load.
+     *
+     * @param name The auton name
+     * @param paths The loaded paths
+     * @param names The requested path names
+     * @return Whether every path loaded successfully
+     */
+    protected static boolean validatePaths(String name, Object[] paths, String[] names) {
+        List<String> failed =
+                IntStream.range(0, paths.length)
+                        .filter(i -> paths[i] == null)
+                        .mapToObj(i -> names[i])
+                        .toList();
+
+        if (failed.isEmpty()) return true;
+
+        String message =
+                switch (failed.size()) {
+                    case 1 -> failed.get(0);
+                    case 2 -> String.join(" and ", failed);
+                    default ->
+                            String.join(", ", failed.subList(0, failed.size() - 1))
+                                    + ", and "
+                                    + failed.getLast();
+                };
+
+        Alert alert =
+                new Alert(
+                        "Failed to load auton " + name,
+                        "Auton \"" + name + "\" can not be registered. Failed paths: " + message,
+                        Alert.Level.HIGH);
+        failedAutonAlerts.add(alert);
+        alert.set(true);
+        return false;
     }
 
     /**
@@ -71,7 +114,7 @@ public class Auton {
 
     /** Registers this routine with {@link AutonOpMode}'s internal chooser. */
     public final void register() {
-        AutonOpMode.addAuton(name, this);
+        if (auton != null) AutonOpMode.addAuton(name, this);
     }
 
     /**
@@ -80,12 +123,12 @@ public class Auton {
      * @param chooser The chooser that will display this routine
      */
     public final void register(LoggedNetworkChooser<Auton> chooser) {
-        chooser.add(name, this);
+        if (auton != null) chooser.add(name, this);
     }
 
     /** Registers this routine as the default with {@link AutonOpMode}'s internal chooser. */
     public final void registerDefault() {
-        AutonOpMode.addDefaultAuton(name, this);
+        if (auton != null) AutonOpMode.addDefaultAuton(name, this);
     }
 
     /**
@@ -94,7 +137,7 @@ public class Auton {
      * @param chooser The chooser that will display this routine
      */
     public final void registerDefault(LoggedNetworkChooser<Auton> chooser) {
-        chooser.addDefault(name, this);
+        if (auton != null) chooser.addDefault(name, this);
     }
 
     /**
@@ -103,5 +146,4 @@ public class Auton {
     public Command getCommand() {
         return this.auton;
     }
-    ;
 }
