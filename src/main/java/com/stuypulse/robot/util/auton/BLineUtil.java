@@ -21,7 +21,7 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  * <p>Loads BLine path (.json) files from the deploy directory and builds named autonomous routines
  * from those paths.
  *
- * <h3>Usage</h3>
+ * <h2>Usage</h2>
  *
  * <p>For example, inside {@link com.stuypulse.robot.Robot#configureAutons()}, you can create a
  * {@link BLineConfig}, pass in the auton name, factory method, and path names, then register it

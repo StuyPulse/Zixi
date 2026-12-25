@@ -21,7 +21,7 @@ import java.util.List;
  * <p>This class wraps the commonly used TalonFX status signals and provides a convenient method for
  * refreshing those signals and copying their values into a {@link TalonFXInputs} object.
  *
- * <h3>Usage</h3>
+ * <h2>Usage</h2>
  *
  * <p>Include a {@link TalonFXInputs} field for each motor that should have its telemetry logged.
  *
