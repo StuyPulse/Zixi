@@ -1,7 +1,7 @@
 {
-  "message": "feat: enhance and standardize util classes and documentation (#63)\n\n- Converted `DriveCommands` from an interface to a final class with a private constructor\n- Renamed drive and turn input processors to translation and rotation input processors to better reflect the type of movement each processor controls.\n- Added double/unit method overloads for `SystemSim` and the swerve input processors\n- Added default constructors that use `DriverConstants` settings to instantiate drive input processors\n- For util classes, standardized constructors to be private and do `throw new UnsupportedOperationException(\"This class cannot be instantiated\");`\n-  Refined javadocs\n   - Corrected typos\n   - Removed redundant class headings, where it was the same as the class name, to use the description directly below it so that it uses a proper summary\n   - Fixed incorrect references and made them up to date\n - Added unit getters to `AsymmetricDebouncer`\n - Replaced character-frequency matching with Levenshtein distance for more accurate autonomous path suggestions\n - Added tests for autonomous path matching\n- Renamed `RC` to `LOW_PASS_TIME_CONSTANT` since what RC means is unclear. It means \"resistance*capacitance\" but that's niche and doesn't serve much meaning to most people.",
-  "hash": "39caa88c2909f3ce83fbc11ae8d0b1ef27ed0667",
-  "commitTimestamp": "2026-12-25T06:39:05-05:00",
-  "triggerTimestamp": "2026-12-25T11:39:08.913Z",
+  "message": "feat: auton null safety by not registering auton when paths fail to load (#65)\n\n* feat: don't register auton when one path fails to load\n\n* fix: path failures not corresponding to index of path names\n\n* refactor: split path validation ternary outside of super constructor\n\n* style: spotless\n\n* refactor: register auton directly instead of storing variable for",
+  "hash": "e3057f2df375ddea48f97c9aa9366055034ff61a",
+  "commitTimestamp": "2026-12-25T18:56:20-05:00",
+  "triggerTimestamp": "2026-12-25T23:56:26.017Z",
   "manuallyTriggered": false
 }
