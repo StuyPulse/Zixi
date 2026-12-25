@@ -7,10 +7,12 @@ package com.stuypulse.robot.constants;
 import static org.wpilib.units.Units.DegreesPerSecond;
 import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.MetersPerSecondPerSecond;
+import static org.wpilib.units.Units.Seconds;
 
 import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.LinearAcceleration;
 import org.wpilib.units.measure.LinearVelocity;
+import org.wpilib.units.measure.Time;
 
 public interface DriverConstants {
 
@@ -21,13 +23,13 @@ public interface DriverConstants {
 
         public interface Drive {
             double DEADBAND = 0.05;
-            double RC = 0.05;
+            Time RC = Seconds.of(0.05);
             int POWER = 2;
         }
 
         public interface Turn {
             double DEADBAND = 0.05;
-            double RC = 0.05;
+            Time RC = Seconds.of(0.05);
             int POWER = 2;
         }
     }

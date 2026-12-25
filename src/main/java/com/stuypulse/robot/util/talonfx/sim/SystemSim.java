@@ -30,7 +30,7 @@ public interface SystemSim<T> {
 
     /**
      * Sets the input voltage for the simulation.
-     * 
+     *
      * @param voltage The input voltage to set for the simulation
      */
     default void setInputVoltage(Voltage voltage) {
@@ -46,6 +46,7 @@ public interface SystemSim<T> {
 
     /**
      * Updates the simulation
+     *
      * @param dt The time step to advance the simulation
      */
     default void update(Time dt) {
@@ -61,6 +62,7 @@ public interface SystemSim<T> {
 
     /**
      * Gets the current position, in radians, of the mechanism in the simulation.
+     *
      * @return The current position, in radians, of the mechanism
      */
     default double getMechanismPositionRadians() {
@@ -75,8 +77,8 @@ public interface SystemSim<T> {
     AngularVelocity getMechanismVelocity();
 
     /**
-     * Gets the current velocity, in radians per second, of the mechanism in the
-     * simulation.
+     * Gets the current velocity, in radians per second, of the mechanism in the simulation.
+     *
      * @return The current velocity, in radans per second, of the mechanism
      */
     default double getMechanismVelocityRadiansPerSecond() {
@@ -92,9 +94,9 @@ public interface SystemSim<T> {
 
     /**
      * Constructs a {@link SystemSim} wrapper around a {@link DCMotorSim}.
-     * 
+     *
      * @param dcMotorSim The {@link DCMotorSim} to wrap
-     * @return A {@link SystemSim} wrapping the provided {@link DCMotorSim} 
+     * @return A {@link SystemSim} wrapping the provided {@link DCMotorSim}
      */
     static SystemSim<DCMotorSim> of(DCMotorSim dcMotorSim) {
         return new SystemSim<DCMotorSim>() {
@@ -132,10 +134,10 @@ public interface SystemSim<T> {
 
     /**
      * Creates a {@link SystemSim} wrapper around a {@link FlywheelSim}.
-     * 
-     * <p>Since {@link FlywheelSim} does not track angular position, this
-     * wrapper maintains its own position by adding the flywheel's angular
-     * velocity over each timestep.
+     *
+     * <p>Since {@link FlywheelSim} does not track angular position, this wrapper maintains its own
+     * position by adding the flywheel's angular velocity over each timestep.
+     *
      * @param flywheelSim The {@link FlywheelSim} to wrap
      * @return A {@link SystemSim} wrapping the provided {@link FlywheelSim}
      */
@@ -155,7 +157,8 @@ public interface SystemSim<T> {
                 flywheelSim.update(dtSeconds);
                 position =
                         position.plus(
-                                RadiansPerSecond.of(flywheelSim.getAngularVelocity()).times(Seconds.of(dtSeconds)));
+                                RadiansPerSecond.of(flywheelSim.getAngularVelocity())
+                                        .times(Seconds.of(dtSeconds)));
             }
 
             /** {@inheritDoc} */
@@ -180,7 +183,7 @@ public interface SystemSim<T> {
 
     /**
      * Constructs a {@link SystemSim} wrapper around a {@link SingleJointedArmSim}.
-     * 
+     *
      * @param armSim The {@link SingleJointedArmSim} to wrap
      * @return A {@link SystemSim} wrapping the provided {@link SingleJointedArmSim}
      */
@@ -220,10 +223,10 @@ public interface SystemSim<T> {
 
     /**
      * Constructs a {@link SystemSim} wrapper around a {@link ElevatorSim}.
-     * 
-     * <p>Elevator position and velocity are converted from linear distance
-     * to angular measurement using the provided drum radius, in meters.
-     * 
+     *
+     * <p>Elevator position and velocity are converted from linear distance to angular measurement
+     * using the provided drum radius, in meters.
+     *
      * @param elevatorSim The {@link ElevatorSim} to wrap
      * @param drumRadiusMeters The radius, in meters, of the elevator drum
      * @return A {@link SystemSim} wrapping the provided {@link ElevatorSim}
@@ -264,10 +267,10 @@ public interface SystemSim<T> {
 
     /**
      * Constructs a {@link SystemSim} wrapper around a {@link ElevatorSim}.
-     * 
-     * <p>Elevator position and velocity are converted from linear distance
-     * to angular measurement using the provided drum radius.
-     * 
+     *
+     * <p>Elevator position and velocity are converted from linear distance to angular measurement
+     * using the provided drum radius.
+     *
      * @param elevatorSim The {@link ElevatorSim} to wrap
      * @param drumRadius The radius of the elevator drum
      * @return A {@link SystemSim} wrapping the provided {@link ElevatorSim}

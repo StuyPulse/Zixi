@@ -14,29 +14,26 @@ import org.wpilib.command3.button.CommandGamepad;
 import org.wpilib.math.filter.LinearFilter;
 import org.wpilib.math.util.MathUtil;
 import org.wpilib.units.measure.AngularVelocity;
+import org.wpilib.units.measure.Time;
 
 /**
+ * Processes driver joystick input into a filtered angular velocity.
  *
- *
- * <h2>DriveTurnInputProcessor</h2>
- *
- * <p>Class for processing driver turn input for the drivetrain. It's intended to replace StuyLib's
+ * <p>It is intended to replace StuyLib's
  * IStream and Filters and use pure WPILib and Java.
  *
- * <p>This will be used to be as close as the original StuyLib implementation as possible It will be
- * used for
+ * <p>Each update processes the right joystick X axis in the following order:
  *
  * <ul>
- *   <li>Applying deadbands
- *   <li>Applying power curves
- *   <li>Applying max angular velocity
- *   <li>Applying a low pass filter
+ *   <li>Reads the right joystick X axis
+ *   <li>Applies a deadband
+ *   <li>Applies a signed power curve
+ *   <li>Scales the input to the maximum angular velocity
+ *   <li>Applies a low-pass filter
  * </ul>
  *
- * <p>To use within a command, create an instance of this class and call the {@link #update()}
- * method in the start of the Command.
- *
- * <p>To get the processed speed, call the {@link #get()} method.
+ * <p>Call {@link #update()} once per scheduler cycle, then use {@link #get()} to retrieve the
+ * processed angular velocity.
  *
  * @author Faizaan (https://github.com/Faizaan-J)
  */
@@ -45,8 +42,7 @@ public class DriveTurnInputProcessor {
     private final double deadband;
     private final double power;
 
-    /** The max angular velocity in radians per second */
-    private final AngularVelocity maxAngularVelocity;
+    private final double maxAngularVelocityRadiansPerSecond;
 
     private final LinearFilter lowPassFilter;
 
@@ -54,47 +50,63 @@ public class DriveTurnInputProcessor {
     private double processedAngularVelocity;
 
     /**
+     * Constructs a new DriveTurnInputProcessor with the specified parameters.
      *
-     *
-     * <h4>Constructor for the DriveInputProcessor</h4>
-     *
-     * <p>Creates a new DriveInputProcessor with the specified parameters processes the input
-     * periodically.
-     *
-     * @param controller The CommandXboxController to get driver input from
+     * @param controller The controller to read input from
      * @param deadband The deadband to apply to the input (0-1)
      * @param power The power to apply to the input
-     * @param maxAngularVelocity The maximum angular velocity to scale the input to (radians/s)
-     * @param rc The time constant for the low pass filter (seconds)
+     * @param maxAngularVelocityRadiansPerSecond The maximum angular velocity, in radians per
+     *     second, to scale the input
+     * @param rcSeconds The time constant, in seconds, for the low pass filter
+     */
+    public DriveTurnInputProcessor(
+            CommandGamepad controller,
+            double deadband,
+            double power,
+            double maxAngularVelocityRadiansPerSecond,
+            double rcSeconds) {
+        this.controller = controller;
+        this.deadband = deadband;
+        this.power = power;
+        this.maxAngularVelocityRadiansPerSecond = maxAngularVelocityRadiansPerSecond;
+
+        this.lowPassFilter = LinearFilter.singlePoleIIR(rcSeconds, GlobalSettings.DT.in(Seconds));
+
+        this.processedAngularVelocity = 0;
+    }
+
+    /**
+     * Constructs a new DriveTurnInputProcessor with the specified parameters.
+     *
+     * @param controller The controller to read input from
+     * @param deadband The deadband to apply to the input (0-1)
+     * @param power The power to apply to the input
+     * @param maxAngularVelocity The maximum angular velocity to scale the input to
+     * @param rc The time constant for the low-pass filter
      */
     public DriveTurnInputProcessor(
             CommandGamepad controller,
             double deadband,
             double power,
             AngularVelocity maxAngularVelocity,
-            double rc) {
-        this.controller = controller;
-        this.deadband = deadband;
-        this.power = power;
-        this.maxAngularVelocity = maxAngularVelocity;
-
-        this.lowPassFilter = LinearFilter.singlePoleIIR(rc, GlobalSettings.DT.in(Seconds));
-
-        this.processedAngularVelocity = 0;
+            Time rc) {
+        this(controller, deadband, power, maxAngularVelocity.in(RadiansPerSecond), rc.in(Seconds));
     }
 
     /**
-     * Constructs a default DriveTurnInputProcessor based on {@link com.stuypulse.robot.constants.DriverConstants} settings.
-     * @param controller Controller to read input from
-     * @return a DriveTurnInputProcessor with default settings
+     * Constructs a default DriveTurnInputProcessor based on {@link
+     * com.stuypulse.robot.constants.DriverConstants} settings.
+     *
+     * @param controller The controller to read input from
+     * @return A DriveTurnInputProcessor with default settings
      */
     public static DriveTurnInputProcessor getDefaultProcessor(CommandGamepad controller) {
         return new DriveTurnInputProcessor(
-            controller, 
-            DriverConstants.Driver.Turn.DEADBAND, 
-            DriverConstants.Driver.Turn.POWER,
-            DriverConstants.DriveConstraints.MAX_ANGULAR_VEL,
-            DriverConstants.Driver.Turn.RC);
+                controller,
+                DriverConstants.Driver.Turn.DEADBAND,
+                DriverConstants.Driver.Turn.POWER,
+                DriverConstants.DriveConstraints.MAX_ANGULAR_VEL,
+                DriverConstants.Driver.Turn.RC);
     }
 
     /**
@@ -138,7 +150,7 @@ public class DriveTurnInputProcessor {
      */
     private DriveTurnInputProcessor applyScalingToMaxAngularVelocity() {
         this.processedAngularVelocity =
-                this.processedAngularVelocity * maxAngularVelocity.in(RadiansPerSecond);
+                this.processedAngularVelocity * maxAngularVelocityRadiansPerSecond;
         return this;
     }
 
@@ -155,8 +167,8 @@ public class DriveTurnInputProcessor {
 
     /**
      * Update method that processes all filters and updates the filtered angular velocity. This
-     * should be called once per cycle in the Command using this processor, before retrieving the
-     * processed angular velociy via {@link #get()}.
+     * should be called once per scheduler cycle in the Command using this processor, before
+     * retrieving the processed angular velocity via {@link #get()}.
      */
     public void update() {
         getRightX()
@@ -167,7 +179,7 @@ public class DriveTurnInputProcessor {
     }
 
     /**
-     * Get the processed angular velocity
+     * Gets the processed angular velocity.
      *
      * @return The processed angular velocity
      */

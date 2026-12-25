@@ -61,7 +61,8 @@ public final class DriveCommands {
      */
     public static Command joystickDrive(Swerve swerve, CommandGamepad driver) {
         DriveInputProcessor driveInputProcessor = DriveInputProcessor.getDefaultProcessor(driver);
-        DriveTurnInputProcessor driveTurnInputProcessor = DriveTurnInputProcessor.getDefaultProcessor(driver);
+        DriveTurnInputProcessor driveTurnInputProcessor =
+                DriveTurnInputProcessor.getDefaultProcessor(driver);
 
         return swerve.runRepeatedly(
                         () -> {

@@ -18,31 +18,28 @@ import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.util.MathUtil;
 import org.wpilib.units.measure.LinearAcceleration;
 import org.wpilib.units.measure.LinearVelocity;
+import org.wpilib.units.measure.Time;
 
 /**
+ * Processes driver joystick input into a filtered linear velocity vector.
  *
- *
- * <h2>DriveInputProcessor</h2>
- *
- * <p>Class for processing driver input for the drivetrain. It's intended to replace StuyLib's
+ * <p>It is intended to replace StuyLib's
  * VStream and Filters and use pure WPILib and Java.
  *
- * <p>This will be used to be as close as the original StuyLib implementation as possible It will be
- * used for
+ * <p>Each update processes the left joystick input in the following order:
  *
  * <ul>
- *   <li>Applying deadbands
- *   <li>Applying power curves
- *   <li>Limiting magnitude to 1
- *   <li>Scaling to max velocity
- *   <li>Applying rate limits
- *   <li>Applying a low pass filter
+ *   <li>Converts the left joystick axes into a translation vector
+ *   <li>Applies a deadband to each axis
+ *   <li>Applies a power curve to the vector magnitude
+ *   <li>Limits the vector magnitude to 1
+ *   <li>Scales the vector to the maximum linear velocity
+ *   <li>Limits acceleration on each axis
+ *   <li>Applies a low-pass filter to each axis
  * </ul>
  *
- * <p>To use within a command, create an instance of this class and call the {@link #update()}
- * method in the start of the Command.
- *
- * <p>To get the processed speed, call the {@link #get()} method.
+ * <p>Call {@link #update()} once per scheduler cycle, then use {@link #get()} to retrieve the
+ * processed velocity.
  *
  * @author Faizaan (https://github.com/Faizaan-J)
  */
@@ -51,8 +48,7 @@ public class DriveInputProcessor {
     private final double deadband;
     private final double power;
 
-    /** The max velocity in meters per second/ */
-    private final LinearVelocity maxVelocity;
+    private final double maxVelocityMetersPerSecond;
 
     private final SlewRateLimiter xRateLimiter;
     private final SlewRateLimiter yRateLimiter;
@@ -64,19 +60,46 @@ public class DriveInputProcessor {
     private Translation2d processedSpeed;
 
     /**
+     * Constructs a new DriveInputProcessor with the specified parameters.
      *
-     *
-     * <h4>Constructor for the DriveInputProcessor</h4>
-     *
-     * <p>Creates a new DriveInputProcessor with the specified parameters and processes the input
-     * periodically.
-     *
-     * @param controller The CommandXboxController to get driver input from
+     * @param controller The controller to read input from
      * @param deadband The deadband to apply to the input (0-1)
      * @param power The power to apply to the input
-     * @param maxVelocity The maximum velocity to scale the input to
-     * @param maxAcceleration The maximum acceleration to apply to the input
-     * @param rc The time constant for the low pass filter (seconds)
+     * @param maxVelocityMetersPerSecond The maximum velocity, in meters per second, to scale the
+     *     input to
+     * @param maxAccelerationMetersPerSecondSquared The maximum acceleration, in meters per second
+     *     squared, to apply to the input
+     * @param rcSeconds The time constant, in seconds, for the low pass filter
+     */
+    public DriveInputProcessor(
+            CommandGamepad controller,
+            double deadband,
+            double power,
+            double maxVelocityMetersPerSecond,
+            double maxAccelerationMetersPerSecondSquared,
+            double rcSeconds) {
+        this.controller = controller;
+        this.deadband = deadband;
+        this.power = power;
+        this.maxVelocityMetersPerSecond = maxVelocityMetersPerSecond;
+
+        this.xRateLimiter = new SlewRateLimiter(maxAccelerationMetersPerSecondSquared);
+        this.yRateLimiter = new SlewRateLimiter(maxAccelerationMetersPerSecondSquared);
+        this.xLowPassFilter = LinearFilter.singlePoleIIR(rcSeconds, GlobalSettings.DT.in(Seconds));
+        this.yLowPassFilter = LinearFilter.singlePoleIIR(rcSeconds, GlobalSettings.DT.in(Seconds));
+
+        this.processedSpeed = Translation2d.ZERO;
+    }
+
+    /**
+     * Constructs a new DriveInputProcessor with the specified parameters.
+     *
+     * @param controller The controller to read input from
+     * @param deadband The deadband to apply to the input (0-1)
+     * @param power The power to apply to the input
+     * @param maxVelocity The maximum linear velocity to scale the input to
+     * @param maxAcceleration The maximum acceleration on each axis
+     * @param rc The time constant for the low-pass filter
      */
     public DriveInputProcessor(
             CommandGamepad controller,
@@ -84,32 +107,31 @@ public class DriveInputProcessor {
             double power,
             LinearVelocity maxVelocity,
             LinearAcceleration maxAcceleration,
-            double rc) {
-        this.controller = controller;
-        this.deadband = deadband;
-        this.power = power;
-        this.maxVelocity = maxVelocity;
-
-        this.xRateLimiter = new SlewRateLimiter(maxAcceleration.in(MetersPerSecondPerSecond));
-        this.yRateLimiter = new SlewRateLimiter(maxAcceleration.in(MetersPerSecondPerSecond));
-        this.xLowPassFilter = LinearFilter.singlePoleIIR(rc, GlobalSettings.DT.in(Seconds));
-        this.yLowPassFilter = LinearFilter.singlePoleIIR(rc, GlobalSettings.DT.in(Seconds));
-
-        this.processedSpeed = Translation2d.ZERO;
+            Time rc) {
+        this(
+                controller,
+                deadband,
+                power,
+                maxVelocity.in(MetersPerSecond),
+                maxAcceleration.in(MetersPerSecondPerSecond),
+                rc.in(Seconds));
     }
 
     /**
-     * Constructs a default DriveInputProcessor based on {@link com.stuypulse.robot.constants.DriverConstants} settings.
-     * @param controller Controller to read input from
-     * @return a DriveInputProcessor with default settings
+     * Constructs a default DriveInputProcessor based on {@link
+     * com.stuypulse.robot.constants.DriverConstants} settings.
+     *
+     * @param controller The controller to read input from
+     * @return A DriveInputProcessor with default settings
      */
     public static DriveInputProcessor getDefaultProcessor(CommandGamepad controller) {
-        return new DriveInputProcessor(controller, 
-            DriverConstants.Driver.Drive.DEADBAND,
-            DriverConstants.Driver.Drive.POWER,
-            DriverConstants.DriveConstraints.MAX_VELOCITY,
-            DriverConstants.DriveConstraints.MAX_ACCEL,
-            DriverConstants.Driver.Drive.RC);
+        return new DriveInputProcessor(
+                controller,
+                DriverConstants.Driver.Drive.DEADBAND,
+                DriverConstants.Driver.Drive.POWER,
+                DriverConstants.DriveConstraints.MAX_VELOCITY,
+                DriverConstants.DriveConstraints.MAX_ACCEL,
+                DriverConstants.Driver.Drive.RC);
     }
 
     /**
@@ -169,7 +191,7 @@ public class DriveInputProcessor {
      * @return This instance of the class
      */
     private DriveInputProcessor applyScalingToMaxVelocity() {
-        this.processedSpeed = this.processedSpeed.times(maxVelocity.in(MetersPerSecond));
+        this.processedSpeed = this.processedSpeed.times(maxVelocityMetersPerSecond);
         return this;
     }
 
@@ -201,8 +223,8 @@ public class DriveInputProcessor {
 
     /**
      * Update method that processes all filters and updates the filtered speed. This should be
-     * called once per cycle in the Command using this processor, before retrieving the processed
-     * velocity vector via {@link #get()}.
+     * called once per scheduler cycle in the Command using this processor, before retrieving the
+     * processed velocity vector via {@link #get()}.
      */
     public void update() {
         getDriverInputAsVelocity()
@@ -215,9 +237,9 @@ public class DriveInputProcessor {
     }
 
     /**
-     * Get the processed speed.
+     * Gets the processed linear velocity vector.
      *
-     * @return A Translation2d representing the processed speed
+     * @return The processed linear velocity vector
      */
     public Translation2d get() {
         return processedSpeed;
