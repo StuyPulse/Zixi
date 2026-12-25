@@ -43,7 +43,7 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
  */
 public class Auton {
-    public final String name;
+    private final String name;
     private final Command auton;
 
     /**
@@ -100,8 +100,14 @@ public class Auton {
     /**
      * @return The auton command to be scheduled
      */
-    public Command getCommand() {
+    public final Command getCommand() {
         return this.auton;
     }
-    ;
+
+    /**
+     * @return The name of the auton
+     */
+    public final String getName() {
+        return name;
+    }
 }
