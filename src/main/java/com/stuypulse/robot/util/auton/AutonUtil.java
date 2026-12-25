@@ -18,10 +18,6 @@ import java.util.HashMap;
 import java.util.List;
 
 /**
- *
- *
- * <h2>AutonUtil</h2>
- *
  * Shared utilities for discovering and comparing autonomous path names.
  */
 public final class AutonUtil {

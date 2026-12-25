@@ -9,11 +9,7 @@ import com.stuypulse.robot.Robot;
 import org.wpilib.command3.Command;
 
 /**
- *
- *
- * <h2>Auton </h2>
- *
- * <p>Used for previewing the selected auton's paths in elastic
+ * An autonomous routine that can display its selected paths in a {@link org.wpilib.smartdashboard.Field2d}.
  *
  * <p>The selected path disappears when a different auton is selected or when the robot is enabled
  *

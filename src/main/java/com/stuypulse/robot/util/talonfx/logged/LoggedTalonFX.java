@@ -16,11 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- *
- *
- * <h2>Logged TalonFX</h2>
- *
- * <p>A {@link TalonFX} motor controller with built-in signal logging for AdvantageKit.
+ * A {@link TalonFX} motor controller with built-in signal logging for AdvantageKit.
  *
  * <p>This class wraps the commonly used TalonFX status signals and provides a convenient method for
  * refreshing those signals and copying their values into a {@link TalonFXInputs} object.
@@ -32,8 +28,8 @@ import java.util.List;
  * <pre>{@code
  * @AutoLog
  * class IntakeIOInputs {
- *     public TalonFXInputs pivotInputs = new TalonFXInputs();
- *     public TalonFXInputs rollerInputs = new TalonFXInputs();
+ *     TalonFXInputs pivotInputs = new TalonFXInputs();
+ *     TalonFXInputs rollerInputs = new TalonFXInputs();
  * }
  * }</pre>
  *

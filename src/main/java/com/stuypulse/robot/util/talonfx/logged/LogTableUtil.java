@@ -14,14 +14,10 @@ import java.util.Objects;
 import org.littletonrobotics.junction.LogTable;
 
 /**
- *
- *
- * <h2>Log Table Utility</h2>
- *
- * <p>Utility methods for reading and writing dynamically typed values to and from a {@code
+ * Contains utility methods for reading and writing dynamically typed values to and from a {@link
  * LogTable}.
  *
- * <p>This centralizes type handling without having to duplicate the same if else logic in multiple
+ * <p>This centralizes type handling without having to duplicate the same type checking logic in multiple
  * places.
  *
  * @author Faizaan (https://github.com/Faizaan-J)

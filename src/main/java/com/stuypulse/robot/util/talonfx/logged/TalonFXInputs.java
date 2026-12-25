@@ -15,20 +15,16 @@ import org.littletonrobotics.junction.LogTable;
 import org.littletonrobotics.junction.inputs.LoggableInputs;
 
 /**
+ * Contains logged data collected from a {@link LoggedTalonFX}.
  *
- *
- * <h2>TalonFX Inputs</h2>
- *
- * <p>Contains logged data collected from a {@link LoggedTalonFX}.
- *
- * <p>A {@code TalonFXInputs} instance is typically stored as a field in a subsystem's {@code
+ * <p>A {@link TalonFXInputs} instance is typically stored as a field in a subsystem's {@code
  * IOInputs} class:
  *
  * <pre>{@code
  * @AutoLog
  * class IntakeIOInputs {
- *     public TalonFXInputs pivotSignals = new TalonFXInputs();
- *     public TalonFXInputs rollerSignals = new TalonFXInputs();
+ *     TalonFXInputs pivotSignals = new TalonFXInputs();
+ *     TalonFXInputs rollerSignals = new TalonFXInputs();
  * }
  * }</pre>
  *
