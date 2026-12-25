@@ -8,12 +8,12 @@ import com.stuypulse.robot.commands.auton.PathPlannerAuton;
 import com.stuypulse.robot.util.auton.AutonUtil.AutonType;
 
 import org.wpilib.driverstation.DriverStationErrors;
-import org.json.simple.parser.ParseException;
 
 import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.util.FileVersionException;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import org.json.simple.parser.ParseException;
 
 /**
  * Utility methods for loading PathPlanner paths and registering autonomous routines.
@@ -83,44 +83,37 @@ public final class PathPlannerUtil {
             return path;
         } catch (FileNotFoundException notFoundE) {
             DriverStationErrors.reportError(
-                        "[PathPlanner] "
-                        + "Path \""
-                                + pathName
-                                + "\" not found. Did you mean \""
-                                + AutonUtil.findClosestMatch(
-                                        AutonUtil.getPathFileNames(AutonType.PATHPLANNER), pathName)
-                                + "\"?",
-                        false);
+                    "[PathPlanner] "
+                            + "Path \""
+                            + pathName
+                            + "\" not found. Did you mean \""
+                            + AutonUtil.findClosestMatch(
+                                    AutonUtil.getPathFileNames(AutonType.PATHPLANNER), pathName)
+                            + "\"?",
+                    false);
         } catch (ParseException parseE) {
             DriverStationErrors.reportError(
-                "[PathPlanner] "
-                + "PathPlannerLib failed to parse path \""
-                + pathName
-                + "\"",
-                false);
+                    "[PathPlanner] " + "PathPlannerLib failed to parse path \"" + pathName + "\"",
+                    false);
         } catch (IOException ioE) {
             DriverStationErrors.reportError(
-                "[PathPlanner] "
-                + "Failed to read path \""
-                + pathName
-                + "\"",
-                false);
+                    "[PathPlanner] " + "Failed to read path \"" + pathName + "\"", false);
         } catch (FileVersionException fileVerE) {
             DriverStationErrors.reportError(
-                "[PathPlanner] "
-                + "Version mismatch detected for path \""
-                + pathName
-                + "\": "
-                + fileVerE.getMessage(),
-                false);
+                    "[PathPlanner] "
+                            + "Version mismatch detected for path \""
+                            + pathName
+                            + "\": "
+                            + fileVerE.getMessage(),
+                    false);
         } catch (Exception e) {
             DriverStationErrors.reportError(
-                "[PathPlanner] "
-                + "Unknown exception; failed to load path \""
-                + pathName
-                + "\": "
-                + e.getMessage()
-            , false);
+                    "[PathPlanner] "
+                            + "Unknown exception; failed to load path \""
+                            + pathName
+                            + "\": "
+                            + e.getMessage(),
+                    false);
         }
 
         return null;

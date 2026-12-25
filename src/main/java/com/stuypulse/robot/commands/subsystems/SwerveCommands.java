@@ -13,8 +13,8 @@ import static org.wpilib.units.Units.Seconds;
 import com.stuypulse.robot.Robot;
 import com.stuypulse.robot.subsystems.swerve.Swerve;
 import com.stuypulse.robot.subsystems.swerve.SwerveConstants;
-import com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor;
 import com.stuypulse.robot.util.swerve.SwerveRotationInputProcessor;
+import com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor;
 
 import org.wpilib.command3.*;
 import org.wpilib.command3.button.CommandGamepad;
@@ -60,7 +60,8 @@ public final class SwerveCommands {
      * Field relative drive command using two joysticks (controlling linear and angular velocities).
      */
     public static Command joystickDrive(Swerve swerve, CommandGamepad driver) {
-        SwerveTranslationInputProcessor translationProcessor = SwerveTranslationInputProcessor.getDefaultProcessor(driver);
+        SwerveTranslationInputProcessor translationProcessor =
+                SwerveTranslationInputProcessor.getDefaultProcessor(driver);
         SwerveRotationInputProcessor rotationProcessor =
                 SwerveRotationInputProcessor.getDefaultProcessor(driver);
 

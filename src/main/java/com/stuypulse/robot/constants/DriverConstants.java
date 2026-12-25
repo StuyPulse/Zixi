@@ -22,7 +22,8 @@ public interface DriverConstants {
         double BUZZ_INTENSITY = 1.0;
 
         /**
-         * Default settings for {@link com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor}.
+         * Default settings for {@link
+         * com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor}.
          *
          * @see
          *     com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
@@ -37,7 +38,8 @@ public interface DriverConstants {
         }
 
         /**
-         * Default settings for {@link com.stuypulse.robot.util.swerve.SwerveRotationInputProcessor}.
+         * Default settings for {@link
+         * com.stuypulse.robot.util.swerve.SwerveRotationInputProcessor}.
          *
          * @see
          *     com.stuypulse.robot.util.swerve.SwerveRotationInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)

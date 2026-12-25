@@ -6,41 +6,70 @@ package com.stuypulse.robot.commands.auton;
 
 import com.stuypulse.robot.opmodes.AutonOpMode;
 
-import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 import org.wpilib.command3.Command;
 
+import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
+
 /**
- * An autonomous routine that can display its selected paths in a {@link
- * org.wpilib.smartdashboard.Field2d}.
+ * A named autonomous routine containing a {@link Command}.
  *
- * <p>The selected path disappears when a different auton is selected or when the robot is enabled
+ * <p>Create autons in {@code Robot.configureAutons()} using commands built by {@link AutonFactory}.
+ * Each auton has a name and a command to execute during autonomous.
  *
- * <p>Define an auton in {@link AutonFactory} and add it to the auton chooser as shown in the
- * example auton in {@link Robot}
+ * <p>Use {@link #register()} or {@link #registerDefault()} to register the auton with {@link
+ * AutonOpMode}'s internal chooser. To register it with a custom {@link LoggedNetworkChooser}, pass
+ * the chooser to {@link #register(LoggedNetworkChooser)} or {@link
+ * #registerDefault(LoggedNetworkChooser)}.
  *
- * <p>Auton routines without paths like characterization routines can be constructed using the
- * {@link #noPaths} method
+ * <p>{@link com.stuypulse.robot.opmodes.AutonOpMode} schedules the selected command when autonomous
+ * starts.
  *
+ * <p>For an auton without paths, construct an {@link Auton} directly.
+ *
+ * <h2>Example</h2>
+ *
+ * <pre>{@code
+ * AutonFactory factory = new AutonFactory(swerve, vision);
+ *
+ * Auton doNothingAuton = new Auton("Do Nothing", factory.doNothingAuton());
+ * doNothingAuton.registerDefault();
+ * }</pre>
+ *
+ * <p>For autons that load and display paths, see {@link BLineAuton} and {@link PathPlannerAuton}.
+ *
+ * @see AutonFactory
+ * @see AutonOpMode
+ * 
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
  */
 public class Auton {
     public final String name;
     private final Command auton;
 
+    /**
+     * Creates a named auton from a command.
+     *
+     * @param name The name of the command, which will be passed in the auton chooser
+     * @param auton The command to schedule when the auton is selected
+     */
     public Auton(String name, Command auton) {
         this.name = name;
         this.auton = auton;
     }
 
-    /** Display auton path trajectories on elastic */
-    public void displayPaths() {};
-
-    /** Clear auton path trajectories from elastic */
-    public void clearPaths() {};
+    /**
+     * Display the auton's path trajectories on the field, {@link
+     * com.stuypulse.robot.constants.FieldConstants#FIELD_2D} for previewing the auton.
+     */
+    public void displayPaths() {}
 
     /**
-     * Registers this routine with {@link AutonOpMode}'s internal chooser.
+     * Clear the auton's path trajectories onm the field, {@link
+     * com.stuypulse.robot.constants.FieldConstants#FIELD_2D}.
      */
+    public void clearPaths() {}
+
+    /** Registers this routine with {@link AutonOpMode}'s internal chooser. */
     public final void register() {
         AutonOpMode.addAuton(name, this);
     }
@@ -54,9 +83,7 @@ public class Auton {
         chooser.add(name, this);
     }
 
-    /**
-     * Registers this routine as the default with {@link AutonOpMode}'s internal chooser.
-     */
+    /** Registers this routine as the default with {@link AutonOpMode}'s internal chooser. */
     public final void registerDefault() {
         AutonOpMode.addDefaultAuton(name, this);
     }
@@ -75,5 +102,6 @@ public class Auton {
      */
     public Command getCommand() {
         return this.auton;
-    };
+    }
+    ;
 }

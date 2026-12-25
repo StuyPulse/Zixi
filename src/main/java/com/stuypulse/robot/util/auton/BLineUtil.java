@@ -88,7 +88,7 @@ public final class BLineUtil {
                 case FileNotFoundException _ -> {
                     DriverStationErrors.reportError(
                             "[BLine] "
-                            + "Path \""
+                                    + "Path \""
                                     + pathName
                                     + "\" not found. Did you mean \""
                                     + AutonUtil.findClosestMatch(
@@ -98,28 +98,21 @@ public final class BLineUtil {
                 }
                 case ParseException _ -> {
                     DriverStationErrors.reportError(
-                        "[BLine] "
-                        + "BLine Lib failed to parse path \""
-                        + pathName
-                        + "\"",
-                        false);
+                            "[BLine] " + "BLine Lib failed to parse path \"" + pathName + "\"",
+                            false);
                 }
                 case IOException _ -> {
                     DriverStationErrors.reportError(
-                        "[BLine] "
-                        + "Failed to read path \""
-                        + pathName
-                        + "\"",
-                    false);
+                            "[BLine] " + "Failed to read path \"" + pathName + "\"", false);
                 }
                 default -> {
                     DriverStationErrors.reportError(
-                        "[BLine] "
-                        + "Unknown exception; failed to load path \""
-                        + pathName
-                        + "\": "
-                        + e.getMessage(),
-                        false);
+                            "[BLine] "
+                                    + "Unknown exception; failed to load path \""
+                                    + pathName
+                                    + "\": "
+                                    + e.getMessage(),
+                            false);
                 }
             }
         }
