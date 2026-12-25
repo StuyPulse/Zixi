@@ -39,7 +39,6 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  *
  * @see AutonFactory
  * @see AutonOpMode
- * 
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
  */
 public class Auton {

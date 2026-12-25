@@ -6,7 +6,7 @@ package com.stuypulse.robot.commands.auton;
 
 import com.stuypulse.robot.Robot;
 import com.stuypulse.robot.constants.FieldConstants;
-import com.stuypulse.robot.util.auton.BLineUtil;
+import com.stuypulse.robot.util.auton.BLinePathLoader;
 
 import org.wpilib.command3.Command;
 
@@ -39,7 +39,7 @@ import java.util.function.Function;
  * can be viewed on any dashboard.
  *
  * @see AutonFactory
- * @see BLineUtil
+ * @see BLinePathLoader
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
  */
 public class BLineAuton extends Auton {
@@ -53,7 +53,7 @@ public class BLineAuton extends Auton {
      * @param paths The names of the BLine paths used in the auton command
      */
     public BLineAuton(String name, Function<Path[], Command> commandFactory, String... paths) {
-        Path[] blinePaths = BLineUtil.loadPaths(paths);
+        Path[] blinePaths = BLinePathLoader.loadPaths(paths);
         super(name, commandFactory.apply(blinePaths));
         this.paths = blinePaths;
     }

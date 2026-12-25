@@ -4,7 +4,6 @@
 /**************************************************************/
 package com.stuypulse.robot.util.auton;
 
-import com.stuypulse.robot.commands.auton.PathPlannerAuton;
 import com.stuypulse.robot.util.auton.AutonUtil.AutonType;
 
 import org.wpilib.driverstation.DriverStationErrors;
@@ -16,39 +15,27 @@ import java.io.IOException;
 import org.json.simple.parser.ParseException;
 
 /**
- * Utility methods for loading PathPlanner paths and registering autonomous routines.
+ * Utility methods for loading PathPlanner paths.
  *
- * <p>Loads PathPlanner path (.path) files from the deploy directory and builds named autonomous
- * routines from those paths.
+ * <p>Loads PathPlanner path (.path) files from the deploy directory based on a list of strings and
+ * creates an array of {@link PathPlannerPath}s.
  *
- * <h2>Usage</h2>
+ * <p>Paths are loaded when an auton is constructed. Paths can fail to load for numerous reasons:
  *
- * <p>For example, inside {@link com.stuypulse.robot.Robot#configureAutons()}, you can create a
- * {@link PathPlannerConfig}, pass in the auton name, factory method, and path names, then register
- * it with {@link AutonOpMode} via {@link PathPlannerConfig#register()}.
+ * <ul>
+ *   <li>Path file is not found
+ *   <li>The path file version is incompatible with the expected version
+ *   <li>PathPlannerLib itself failed to parse the path json
+ *   <li>Java failed to read or access the file
+ *   <li>Completely unknown errors
+ * </ul>
  *
- * <pre>{@code
- * AutonFactory factory = new AutonFactory(swerve);
- *
- * PathPlannerConfig scoreAutonConfig = new PathPlannerConfig(
- *                 "Score",
- *                 factory::score,
- *                 "Score Path");
- *
- * scoreAutonConfig.register();
- * }</pre>
- *
- * <p>The factory method receives the loaded paths in the order listed and returns a {@link
- * PathPlannerAuton}. Use {@link PathPlannerConfig#register()} for a regular option, or {@link
- * PathPlannerConfig#registerDefault()} for the chooser's default option. A config can also register
- * directly with a {@link LoggedNetworkChooser} when a custom chooser is used. The methods without a
- * chooser register the routine with {@link AutonOpMode}.
- *
- * <p>Path names are checked when the configuration is created. Missing paths are reported to the
- * Driver Station with a suggested closest match when one is available.
+ * All of these error sources are logged to the driver station and accounted for separately.
  */
-public final class PathPlannerUtil {
-    private PathPlannerUtil() {}
+public final class PathPlannerPathLoader {
+    private PathPlannerPathLoader() {
+        throw new UnsupportedOperationException("This class cannot be instantiated");
+    }
 
     /**
      * Loads multiple PathPlanner paths in the order given. Each path name is passed to {@link

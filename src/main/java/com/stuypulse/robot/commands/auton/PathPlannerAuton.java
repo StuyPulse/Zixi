@@ -6,7 +6,7 @@ package com.stuypulse.robot.commands.auton;
 
 import com.stuypulse.robot.Robot;
 import com.stuypulse.robot.constants.FieldConstants;
-import com.stuypulse.robot.util.auton.PathPlannerUtil;
+import com.stuypulse.robot.util.auton.PathPlannerPathLoader;
 
 import org.wpilib.command3.Command;
 
@@ -38,7 +38,7 @@ import java.util.function.Function;
  * which can be viewed on any dashboard.
  *
  * @see AutonFactory
- * @see PathPlannerUtil
+ * @see PathPlannerPathLoader
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
  */
 public class PathPlannerAuton extends Auton {
@@ -53,7 +53,7 @@ public class PathPlannerAuton extends Auton {
      */
     public PathPlannerAuton(
             String name, Function<PathPlannerPath[], Command> commandFactory, String... paths) {
-        PathPlannerPath[] pathPlannerPaths = PathPlannerUtil.loadPaths(paths);
+        PathPlannerPath[] pathPlannerPaths = PathPlannerPathLoader.loadPaths(paths);
         super(name, commandFactory.apply(pathPlannerPaths));
         this.paths = pathPlannerPaths;
     }
