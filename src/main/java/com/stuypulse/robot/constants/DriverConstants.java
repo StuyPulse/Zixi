@@ -23,9 +23,12 @@ public interface DriverConstants {
 
         /**
          * Default settings for {@link com.stuypulse.robot.util.swerve.DriveInputProcessor}.
-         * 
-         * @see com.stuypulse.robot.util.swerve.DriveInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
-         * @see com.stuypulse.robot.commands.subsystems.DriveCommands#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve, org.wpilib.command3.button.CommandGamepad)
+         *
+         * @see
+         *     com.stuypulse.robot.util.swerve.DriveInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
+         * @see
+         *     com.stuypulse.robot.commands.subsystems.SwerveCommands#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve,
+         *     org.wpilib.command3.button.CommandGamepad)
          */
         public interface Drive {
             double DEADBAND = 0.05;
@@ -35,9 +38,12 @@ public interface DriverConstants {
 
         /**
          * Default settings for {@link com.stuypulse.robot.util.swerve.DriveTurnInputProcessor}.
-         * 
-         * @see com.stuypulse.robot.util.swerve.DriveTurnInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
-         * @see com.stuypulse.robot.commands.subsystems.DriveCommands#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve, org.wpilib.command3.button.CommandGamepad)
+         *
+         * @see
+         *     com.stuypulse.robot.util.swerve.DriveTurnInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
+         * @see
+         *     com.stuypulse.robot.commands.subsystems.SwerveCommands#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve,
+         *     org.wpilib.command3.button.CommandGamepad)
          */
         public interface Turn {
             double DEADBAND = 0.05;

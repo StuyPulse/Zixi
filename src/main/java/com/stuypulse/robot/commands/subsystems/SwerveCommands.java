@@ -30,9 +30,9 @@ import java.util.ArrayList;
 import java.util.List;
 import org.littletonrobotics.junction.Logger;
 
-public final class DriveCommands {
+public final class SwerveCommands {
 
-    private DriveCommands() {
+    private SwerveCommands() {
         throw new UnsupportedOperationException("This class cannot be instantiated");
     }
 

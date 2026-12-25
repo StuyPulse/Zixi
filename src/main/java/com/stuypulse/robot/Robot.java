@@ -5,7 +5,7 @@
 package com.stuypulse.robot;
 
 import com.stuypulse.robot.commands.auton.AutonFactory;
-import com.stuypulse.robot.commands.subsystems.DriveCommands;
+import com.stuypulse.robot.commands.subsystems.SwerveCommands;
 import com.stuypulse.robot.constants.DriverConstants;
 import com.stuypulse.robot.constants.FieldConstants;
 import com.stuypulse.robot.constants.GlobalSettings;
@@ -219,11 +219,11 @@ public class Robot extends LoggedOpModeRobot {
     }
 
     private void configureDefaultCommands() {
-        swerve.setDefaultCommand(DriveCommands.joystickDrive(swerve, driver));
+        swerve.setDefaultCommand(SwerveCommands.joystickDrive(swerve, driver));
     }
 
     private void configureButtonBindings() {
-        driver.dpadUp().onTrue(DriveCommands.resetHeading(swerve, Rotation2d.ZERO));
+        driver.dpadUp().onTrue(SwerveCommands.resetHeading(swerve, Rotation2d.ZERO));
     }
 
     private void configureAutons() {
