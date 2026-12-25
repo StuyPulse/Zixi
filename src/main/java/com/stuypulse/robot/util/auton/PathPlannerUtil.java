@@ -16,14 +16,12 @@ import java.util.function.Function;
 import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 
 /**
- *
- *
- * <h2>PathPlanner Utility</h2>
+ * Utility methods for loading PathPlanner paths and registering autonomous routines.
  *
  * <p>Loads PathPlanner path (.path) files from the deploy directory and builds named autonomous
  * routines from those paths.
  *
- * <h3>Usage</h3>
+ * <h2>Usage</h2>
  *
  * <p>For example, inside {@link com.stuypulse.robot.Robot#configureAutons()}, you can create a
  * {@link PathPlannerConfig}, pass in the auton name, factory method, and path names, then register
@@ -51,19 +49,13 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  */
 public final class PathPlannerUtil {
     private PathPlannerUtil() {
-        throw new UnsupportedOperationException(
-                "This is a utility class and cannot be instantiated");
+        throw new UnsupportedOperationException("This class cannot be instantiated");
     }
 
     /**
-     *
-     *
-     * <h2>PathPlanner Configuration</h2>
-     *
-     * <p>Associates an autonomous routine name and one or more PathPlanner path names with a
-     * factory method that creates the corresponding {@link PathPlannerAuton}. Create one
-     * configuration for each routine, then call one of the {@code register} methods to add it to an
-     * autonomous chooser.
+     * Associates an autonomous routine name and PathPlanner path names with a factory method that
+     * creates the corresponding {@link PathPlannerAuton}. Create one configuration for each
+     * routine, then call one of the {@code register} methods to add it to an autonomous chooser.
      */
     public static class PathPlannerConfig {
 
@@ -74,12 +66,10 @@ public final class PathPlannerUtil {
         private final String[] paths;
 
         /**
+         * Constructs the config for a PathPlannerAuton.
          *
-         *
-         * <h4>Constructor for a PathPlannerConfig</h4>
-         *
-         * <p>Stores the routine name, path names, and factory. Checks if every path exists and
-         * reports missing paths and suggested closest matches to the Driver Station.
+         * <p>This stores the routine name, path names, and factory. It checks if every path exists
+         * and reports missing paths and suggested closest matches to the Driver Station.
          *
          * @param name The name to display for this autonomous routine
          * @param auton Factory that creates the routine from the loaded paths
@@ -108,7 +98,8 @@ public final class PathPlannerUtil {
         }
 
         /**
-         * Loads the configured paths and passes them to the routine factory.
+         * Loads the configured paths and passes them to the routine factory. Entries for failed
+         * loads are {@code null}.
          *
          * @return The autonomous routine created from the configured paths
          */
@@ -192,7 +183,7 @@ public final class PathPlannerUtil {
         try {
             return PathPlannerPath.fromPathFile(name);
         } catch (Exception e) {
-            DriverStationErrors.reportError("Path not found.", false);
+            DriverStationErrors.reportError("PathPlanner path \"" + name + "\" not found.", false);
             return null;
         }
     }

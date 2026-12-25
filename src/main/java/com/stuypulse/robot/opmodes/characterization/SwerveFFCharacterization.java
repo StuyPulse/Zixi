@@ -5,7 +5,7 @@
 package com.stuypulse.robot.opmodes.characterization;
 
 import com.stuypulse.robot.Robot;
-import com.stuypulse.robot.commands.subsystems.DriveCommands;
+import com.stuypulse.robot.commands.subsystems.SwerveCommands;
 import com.stuypulse.robot.subsystems.swerve.Swerve;
 
 import org.wpilib.command3.Command;
@@ -25,7 +25,7 @@ public class SwerveFFCharacterization implements OpMode {
     public SwerveFFCharacterization(Robot robot) {
         swerve = robot.swerve;
 
-        command = DriveCommands.feedforwardCharacterization(swerve);
+        command = SwerveCommands.feedforwardCharacterization(swerve);
     }
 
     @Override

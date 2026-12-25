@@ -7,10 +7,12 @@ package com.stuypulse.robot.constants;
 import static org.wpilib.units.Units.DegreesPerSecond;
 import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.MetersPerSecondPerSecond;
+import static org.wpilib.units.Units.Seconds;
 
 import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.LinearAcceleration;
 import org.wpilib.units.measure.LinearVelocity;
+import org.wpilib.units.measure.Time;
 
 public interface DriverConstants {
 
@@ -19,15 +21,33 @@ public interface DriverConstants {
         double BUZZ_TIME = 1.0;
         double BUZZ_INTENSITY = 1.0;
 
-        public interface Drive {
+        /**
+         * Default settings for {@link com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor}.
+         *
+         * @see
+         *     com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
+         * @see
+         *     com.stuypulse.robot.commands.subsystems.SwerveCommands#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve,
+         *     org.wpilib.command3.button.CommandGamepad)
+         */
+        public interface Translation {
             double DEADBAND = 0.05;
-            double RC = 0.05;
+            Time LOW_PASS_TIME_CONSTANT = Seconds.of(0.05);
             int POWER = 2;
         }
 
-        public interface Turn {
+        /**
+         * Default settings for {@link com.stuypulse.robot.util.swerve.SwerveRotationInputProcessor}.
+         *
+         * @see
+         *     com.stuypulse.robot.util.swerve.SwerveRotationInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
+         * @see
+         *     com.stuypulse.robot.commands.subsystems.SwerveCommands#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve,
+         *     org.wpilib.command3.button.CommandGamepad)
+         */
+        public interface Rotation {
             double DEADBAND = 0.05;
-            double RC = 0.05;
+            Time LOW_PASS_TIME_CONSTANT = Seconds.of(0.05);
             int POWER = 2;
         }
     }

@@ -16,14 +16,12 @@ import java.util.function.Function;
 import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 
 /**
- *
- *
- * <h2>BLine Utility</h2>
+ * Utility methods for loading BLine paths and registering autonomous routines.
  *
  * <p>Loads BLine path (.json) files from the deploy directory and builds named autonomous routines
  * from those paths.
  *
- * <h3>Usage</h3>
+ * <h2>Usage</h2>
  *
  * <p>For example, inside {@link com.stuypulse.robot.Robot#configureAutons()}, you can create a
  * {@link BLineConfig}, pass in the auton name, factory method, and path names, then register it
@@ -53,18 +51,13 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  */
 public final class BLineUtil {
     private BLineUtil() {
-        throw new UnsupportedOperationException(
-                "This is a utility class and cannot be instantiated");
+        throw new UnsupportedOperationException("This class cannot be instantiated");
     }
 
     /**
-     *
-     *
-     * <h2>BLine Configuration</h2>
-     *
-     * <p>Associates an autonomous routine name and one or more BLine path names with a factory
-     * method that creates the corresponding {@link BLineAuton}. Create one configuration for each
-     * routine, then call one of the {@code register} methods to add it to an autonomous chooser.
+     * Associates an autonomous routine name and BLine path names with a factory method that creates
+     * the corresponding {@link BLineAuton}. Create one configuration for each routine, then call
+     * one of the {@code register} methods to add it to an autonomous chooser.
      */
     public static class BLineConfig {
 
@@ -75,12 +68,10 @@ public final class BLineUtil {
         private final String[] paths;
 
         /**
+         * Constructs the config for a BLineAuton.
          *
-         *
-         * <h4>Constructor for a BLineConfig</h4>
-         *
-         * <p>Stores the routine name, path names, and factory. Checks if every path exists and
-         * reports missing paths and suggested closest matches to the Driver Station.
+         * <p>This stores the routine name, path names, and factory. It checks if every path exists
+         * and reports missing paths and suggested closest matches to the Driver Station.
          *
          * @param name The name to display for this autonomous routine
          * @param auton Factory that creates the routine from the loaded paths
@@ -108,12 +99,13 @@ public final class BLineUtil {
         }
 
         /**
-         * Loads the configured paths and passes them to the routine factory.
+         * Loads the configured paths and passes them to the routine factory. Entries for failed
+         * loads are {@code null}.
          *
          * @return The autonomous routine created from the configured paths
          */
         private BLineAuton buildBLineAuton() {
-            return auton.apply(loadPaths(paths)); // pass names straight through, no pre-loading
+            return auton.apply(loadPaths(paths));
         }
 
         /**
