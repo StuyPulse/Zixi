@@ -17,9 +17,9 @@ import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.Time;
 
 /**
- * Processes driver joystick input into a filtered angular velocity.
+ * Processes driver joystick input into a filtered swerve angular velocity value.
  *
- * <p>It is intended to replace StuyLib's IStream and Filters and use pure WPILib and Java.
+ * <p>This is intended to replace StuyLib's IStream and Filters and use pure WPILib and Java.
  *
  * <p>Each update processes the right joystick X axis in the following order:
  *
@@ -36,7 +36,7 @@ import org.wpilib.units.measure.Time;
  *
  * @author Faizaan (https://github.com/Faizaan-J)
  */
-public class DriveTurnInputProcessor {
+public class SwerveRotationInputProcessor {
     private final CommandGamepad controller;
     private final double deadband;
     private final double power;
@@ -49,7 +49,7 @@ public class DriveTurnInputProcessor {
     private double processedAngularVelocity;
 
     /**
-     * Constructs a new DriveTurnInputProcessor with the specified parameters.
+     * Constructs a new SwerveRotationInputProcessor with the specified parameters.
      *
      * @param controller The controller to read input from
      * @param deadband The deadband to apply to the input (0-1)
@@ -58,7 +58,7 @@ public class DriveTurnInputProcessor {
      *     second, to scale the input
      * @param lowPassTimeConstantSeconds The time constant, in seconds, for the low pass filter
      */
-    public DriveTurnInputProcessor(
+    public SwerveRotationInputProcessor(
             CommandGamepad controller,
             double deadband,
             double power,
@@ -77,7 +77,7 @@ public class DriveTurnInputProcessor {
     }
 
     /**
-     * Constructs a new DriveTurnInputProcessor with the specified parameters.
+     * Constructs a new SwerveRotationInputProcessor with the specified parameters.
      *
      * @param controller The controller to read input from
      * @param deadband The deadband to apply to the input (0-1)
@@ -85,7 +85,7 @@ public class DriveTurnInputProcessor {
      * @param maxAngularVelocity The maximum angular velocity to scale the input to
      * @param lowPassTimeConstant The time constant for the low-pass filter
      */
-    public DriveTurnInputProcessor(
+    public SwerveRotationInputProcessor(
             CommandGamepad controller,
             double deadband,
             double power,
@@ -100,19 +100,19 @@ public class DriveTurnInputProcessor {
     }
 
     /**
-     * Constructs a default DriveTurnInputProcessor based on {@link
+     * Constructs a default SwerveRotationInputProcessor based on {@link
      * com.stuypulse.robot.constants.DriverConstants} settings.
      *
      * @param controller The controller to read input from
-     * @return A DriveTurnInputProcessor with default settings
+     * @return A SwerveRotationInputProcessor with default settings
      */
-    public static DriveTurnInputProcessor getDefaultProcessor(CommandGamepad controller) {
-        return new DriveTurnInputProcessor(
+    public static SwerveRotationInputProcessor getDefaultProcessor(CommandGamepad controller) {
+        return new SwerveRotationInputProcessor(
                 controller,
-                DriverConstants.Driver.Turn.DEADBAND,
-                DriverConstants.Driver.Turn.POWER,
+                DriverConstants.Driver.Rotation.DEADBAND,
+                DriverConstants.Driver.Rotation.POWER,
                 DriverConstants.DriveConstraints.MAX_ANGULAR_VEL,
-                DriverConstants.Driver.Turn.LOW_PASS_TIME_CONSTANT);
+                DriverConstants.Driver.Rotation.LOW_PASS_TIME_CONSTANT);
     }
 
     /**
@@ -121,7 +121,7 @@ public class DriveTurnInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveTurnInputProcessor getRightX() {
+    private SwerveRotationInputProcessor getRightX() {
         this.processedAngularVelocity = controller.getRightX();
         return this;
     }
@@ -131,7 +131,7 @@ public class DriveTurnInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveTurnInputProcessor applyDeadband() {
+    private SwerveRotationInputProcessor applyDeadband() {
         this.processedAngularVelocity =
                 MathUtil.applyDeadband(this.processedAngularVelocity, deadband);
         return this;
@@ -142,7 +142,7 @@ public class DriveTurnInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveTurnInputProcessor applyPowerCurve() {
+    private SwerveRotationInputProcessor applyPowerCurve() {
         this.processedAngularVelocity =
                 Math.pow(Math.abs(this.processedAngularVelocity), power)
                         * Math.signum(this.processedAngularVelocity);
@@ -154,7 +154,7 @@ public class DriveTurnInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveTurnInputProcessor applyScalingToMaxAngularVelocity() {
+    private SwerveRotationInputProcessor applyScalingToMaxAngularVelocity() {
         this.processedAngularVelocity =
                 this.processedAngularVelocity * maxAngularVelocityRadiansPerSecond;
         return this;
@@ -166,7 +166,7 @@ public class DriveTurnInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveTurnInputProcessor applyLowPassFilter() {
+    private SwerveRotationInputProcessor applyLowPassFilter() {
         this.processedAngularVelocity = lowPassFilter.calculate(this.processedAngularVelocity);
         return this;
     }

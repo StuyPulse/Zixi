@@ -21,9 +21,9 @@ import org.wpilib.units.measure.LinearVelocity;
 import org.wpilib.units.measure.Time;
 
 /**
- * Processes driver joystick input into a filtered linear velocity vector.
+ * Processes driver joystick input into a filtered swerve translation velocity vector.
  *
- * <p>It is intended to replace StuyLib's VStream and Filters and use pure WPILib and Java.
+ * <p>This is intended to replace StuyLib's VStream and Filters and use pure WPILib and Java.
  *
  * <p>Each update processes the left joystick input in the following order:
  *
@@ -42,7 +42,7 @@ import org.wpilib.units.measure.Time;
  *
  * @author Faizaan (https://github.com/Faizaan-J)
  */
-public class DriveInputProcessor {
+public class SwerveTranslationInputProcessor {
     private final CommandGamepad controller;
     private final double deadband;
     private final double power;
@@ -59,7 +59,7 @@ public class DriveInputProcessor {
     private Translation2d processedSpeed;
 
     /**
-     * Constructs a new DriveInputProcessor with the specified parameters.
+     * Constructs a new SwerveTranslationInputProcessor with the specified parameters.
      *
      * @param controller The controller to read input from
      * @param deadband The deadband to apply to the input (0-1)
@@ -70,7 +70,7 @@ public class DriveInputProcessor {
      *     squared, to apply to the input
      * @param lowPassTimeConstantSeconds The time constant, in seconds, for the low pass filter
      */
-    public DriveInputProcessor(
+    public SwerveTranslationInputProcessor(
             CommandGamepad controller,
             double deadband,
             double power,
@@ -95,7 +95,7 @@ public class DriveInputProcessor {
     }
 
     /**
-     * Constructs a new DriveInputProcessor with the specified parameters.
+     * Constructs a new SwerveTranslationInputProcessor with the specified parameters.
      *
      * @param controller The controller to read input from
      * @param deadband The deadband to apply to the input (0-1)
@@ -104,7 +104,7 @@ public class DriveInputProcessor {
      * @param maxAcceleration The maximum acceleration on each axis
      * @param lowPassTimeConstant The time constant for the low-pass filter
      */
-    public DriveInputProcessor(
+    public SwerveTranslationInputProcessor(
             CommandGamepad controller,
             double deadband,
             double power,
@@ -121,20 +121,20 @@ public class DriveInputProcessor {
     }
 
     /**
-     * Constructs a default DriveInputProcessor based on {@link
+     * Constructs a default SwerveTranslationInputProcessor based on {@link
      * com.stuypulse.robot.constants.DriverConstants} settings.
      *
      * @param controller The controller to read input from
-     * @return A DriveInputProcessor with default settings
+     * @return A SwerveTranslationInputProcessor with default settings
      */
-    public static DriveInputProcessor getDefaultProcessor(CommandGamepad controller) {
-        return new DriveInputProcessor(
+    public static SwerveTranslationInputProcessor getDefaultProcessor(CommandGamepad controller) {
+        return new SwerveTranslationInputProcessor(
                 controller,
-                DriverConstants.Driver.Drive.DEADBAND,
-                DriverConstants.Driver.Drive.POWER,
+                DriverConstants.Driver.Translation.DEADBAND,
+                DriverConstants.Driver.Translation.POWER,
                 DriverConstants.DriveConstraints.MAX_VELOCITY,
                 DriverConstants.DriveConstraints.MAX_ACCEL,
-                DriverConstants.Driver.Drive.LOW_PASS_TIME_CONSTANT);
+                DriverConstants.Driver.Translation.LOW_PASS_TIME_CONSTANT);
     }
 
     /**
@@ -142,7 +142,7 @@ public class DriveInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveInputProcessor getDriverInputAsVelocity() {
+    private SwerveTranslationInputProcessor getDriverInputAsVelocity() {
         this.processedSpeed = new Translation2d(-controller.getLeftY(), -controller.getLeftX());
         return this;
     }
@@ -153,7 +153,7 @@ public class DriveInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveInputProcessor applyDeadband() {
+    private SwerveTranslationInputProcessor applyDeadband() {
         double deadbandX = MathUtil.applyDeadband(this.processedSpeed.getX(), deadband);
         double deadbandY = MathUtil.applyDeadband(this.processedSpeed.getY(), deadband);
         this.processedSpeed = new Translation2d(deadbandX, deadbandY);
@@ -165,7 +165,7 @@ public class DriveInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveInputProcessor applyLimitMagnitudeToOne() {
+    private SwerveTranslationInputProcessor applyLimitMagnitudeToOne() {
         double magnitude = this.processedSpeed.getNorm();
 
         if (magnitude > 1.0) {
@@ -181,7 +181,7 @@ public class DriveInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveInputProcessor applyPowerCurve() {
+    private SwerveTranslationInputProcessor applyPowerCurve() {
         this.processedSpeed =
                 this.processedSpeed.times(Math.pow(this.processedSpeed.getNorm(), power - 1));
         return this;
@@ -193,7 +193,7 @@ public class DriveInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveInputProcessor applyScalingToMaxVelocity() {
+    private SwerveTranslationInputProcessor applyScalingToMaxVelocity() {
         this.processedSpeed = this.processedSpeed.times(maxVelocityMetersPerSecond);
         return this;
     }
@@ -204,7 +204,7 @@ public class DriveInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveInputProcessor applyRateLimit() {
+    private SwerveTranslationInputProcessor applyRateLimit() {
         double limitedX = xRateLimiter.calculate(this.processedSpeed.getX());
         double limitedY = yRateLimiter.calculate(this.processedSpeed.getY());
         this.processedSpeed = new Translation2d(limitedX, limitedY);
@@ -217,7 +217,7 @@ public class DriveInputProcessor {
      *
      * @return This instance of the class
      */
-    private DriveInputProcessor applyLowPassFilter() {
+    private SwerveTranslationInputProcessor applyLowPassFilter() {
         double filteredX = xLowPassFilter.calculate(this.processedSpeed.getX());
         double filteredY = yLowPassFilter.calculate(this.processedSpeed.getY());
         this.processedSpeed = new Translation2d(filteredX, filteredY);

@@ -13,8 +13,8 @@ import static org.wpilib.units.Units.Seconds;
 import com.stuypulse.robot.Robot;
 import com.stuypulse.robot.subsystems.swerve.Swerve;
 import com.stuypulse.robot.subsystems.swerve.SwerveConstants;
-import com.stuypulse.robot.util.swerve.DriveInputProcessor;
-import com.stuypulse.robot.util.swerve.DriveTurnInputProcessor;
+import com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor;
+import com.stuypulse.robot.util.swerve.SwerveRotationInputProcessor;
 
 import org.wpilib.command3.*;
 import org.wpilib.command3.button.CommandGamepad;
@@ -60,19 +60,19 @@ public final class SwerveCommands {
      * Field relative drive command using two joysticks (controlling linear and angular velocities).
      */
     public static Command joystickDrive(Swerve swerve, CommandGamepad driver) {
-        DriveInputProcessor driveInputProcessor = DriveInputProcessor.getDefaultProcessor(driver);
-        DriveTurnInputProcessor driveTurnInputProcessor =
-                DriveTurnInputProcessor.getDefaultProcessor(driver);
+        SwerveTranslationInputProcessor translationProcessor = SwerveTranslationInputProcessor.getDefaultProcessor(driver);
+        SwerveRotationInputProcessor rotationProcessor =
+                SwerveRotationInputProcessor.getDefaultProcessor(driver);
 
         return swerve.runRepeatedly(
                         () -> {
-                            driveInputProcessor.update();
-                            driveTurnInputProcessor.update();
+                            translationProcessor.update();
+                            rotationProcessor.update();
                             // Get linear velocity
-                            Translation2d linearVelocity = driveInputProcessor.get();
+                            Translation2d linearVelocity = translationProcessor.get();
 
                             // Get angular velocity
-                            AngularVelocity angularVelocity = driveTurnInputProcessor.get();
+                            AngularVelocity angularVelocity = rotationProcessor.get();
 
                             // Convert to field relative speeds & send command
                             ChassisVelocities speeds =

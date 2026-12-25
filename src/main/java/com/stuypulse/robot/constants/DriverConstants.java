@@ -22,30 +22,30 @@ public interface DriverConstants {
         double BUZZ_INTENSITY = 1.0;
 
         /**
-         * Default settings for {@link com.stuypulse.robot.util.swerve.DriveInputProcessor}.
+         * Default settings for {@link com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor}.
          *
          * @see
-         *     com.stuypulse.robot.util.swerve.DriveInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
+         *     com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
          * @see
          *     com.stuypulse.robot.commands.subsystems.SwerveCommands#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve,
          *     org.wpilib.command3.button.CommandGamepad)
          */
-        public interface Drive {
+        public interface Translation {
             double DEADBAND = 0.05;
             Time LOW_PASS_TIME_CONSTANT = Seconds.of(0.05);
             int POWER = 2;
         }
 
         /**
-         * Default settings for {@link com.stuypulse.robot.util.swerve.DriveTurnInputProcessor}.
+         * Default settings for {@link com.stuypulse.robot.util.swerve.SwerveRotationInputProcessor}.
          *
          * @see
-         *     com.stuypulse.robot.util.swerve.DriveTurnInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
+         *     com.stuypulse.robot.util.swerve.SwerveRotationInputProcessor#getDefaultProcessor(org.wpilib.command3.button.CommandGamepad)
          * @see
          *     com.stuypulse.robot.commands.subsystems.SwerveCommands#joystickDrive(com.stuypulse.robot.subsystems.swerve.Swerve,
          *     org.wpilib.command3.button.CommandGamepad)
          */
-        public interface Turn {
+        public interface Rotation {
             double DEADBAND = 0.05;
             Time LOW_PASS_TIME_CONSTANT = Seconds.of(0.05);
             int POWER = 2;
