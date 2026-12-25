@@ -27,7 +27,9 @@ import org.littletonrobotics.junction.LogTable;
  * @author Faizaan (https://github.com/Faizaan-J)
  */
 public final class LogTableUtil {
-    private LogTableUtil() {}
+    private LogTableUtil() {
+        throw new UnsupportedOperationException("This class cannot be instantiated");
+    }
 
     /**
      * Puts a value into a {@code LogTable} with the given key, automatically handling the type of
