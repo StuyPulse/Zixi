@@ -4,8 +4,9 @@
 /**************************************************************/
 package com.stuypulse.robot.commands.auton;
 
-import com.stuypulse.robot.Robot;
+import com.stuypulse.robot.opmodes.AutonOpMode;
 
+import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 import org.wpilib.command3.Command;
 
 /**
@@ -22,31 +23,57 @@ import org.wpilib.command3.Command;
  *
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
  */
-public interface Auton {
+public class Auton {
+    public final String name;
+    private final Command auton;
+
+    public Auton(String name, Command auton) {
+        this.name = name;
+        this.auton = auton;
+    }
+
     /** Display auton path trajectories on elastic */
-    public default void displayPaths() {}
+    public void displayPaths() {};
 
     /** Clear auton path trajectories from elastic */
-    public default void clearPaths() {}
+    public void clearPaths() {};
+
+    /**
+     * Registers this routine with {@link AutonOpMode}'s internal chooser.
+     */
+    public final void register() {
+        AutonOpMode.addAuton(name, this);
+    }
+
+    /**
+     * Adds this routine to a {@link LoggedNetworkChooser}.
+     *
+     * @param chooser The chooser that will display this routine
+     */
+    public final void register(LoggedNetworkChooser<Auton> chooser) {
+        chooser.add(name, this);
+    }
+
+    /**
+     * Registers this routine as the default with {@link AutonOpMode}'s internal chooser.
+     */
+    public final void registerDefault() {
+        AutonOpMode.addDefaultAuton(name, this);
+    }
+
+    /**
+     * Adds this routine to a {@link LoggedNetworkChooser} as its default option.
+     *
+     * @param chooser The chooser that will display this routine
+     */
+    public final void registerDefault(LoggedNetworkChooser<Auton> chooser) {
+        chooser.addDefault(name, this);
+    }
 
     /**
      * @return The auton command to be scheduled
      */
-    public default Command getCommand() {
-        return Command.sequence().named("Do Nothing");
-    }
-
-    /**
-     * Used to construct autons with no paths such as sysid characterization routines
-     *
-     * @param command The command to run in the auton
-     */
-    public static Auton noPaths(Command command) {
-        return new Auton() {
-            @Override
-            public Command getCommand() {
-                return command;
-            }
-        };
-    }
+    public Command getCommand() {
+        return this.auton;
+    };
 }

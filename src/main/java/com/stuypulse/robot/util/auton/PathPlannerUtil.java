@@ -4,16 +4,16 @@
 /**************************************************************/
 package com.stuypulse.robot.util.auton;
 
-import com.stuypulse.robot.commands.auton.Auton;
 import com.stuypulse.robot.commands.auton.PathPlannerAuton;
-import com.stuypulse.robot.opmodes.AutonOpMode;
 import com.stuypulse.robot.util.auton.AutonUtil.AutonType;
 
 import org.wpilib.driverstation.DriverStationErrors;
+import org.json.simple.parser.ParseException;
 
 import com.pathplanner.lib.path.PathPlannerPath;
-import java.util.function.Function;
-import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
+import com.pathplanner.lib.util.FileVersionException;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
 /**
  * Utility methods for loading PathPlanner paths and registering autonomous routines.
@@ -48,124 +48,22 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  * Driver Station with a suggested closest match when one is available.
  */
 public final class PathPlannerUtil {
-    private PathPlannerUtil() {
-        throw new UnsupportedOperationException("This class cannot be instantiated");
-    }
+    private PathPlannerUtil() {}
 
     /**
-     * Associates an autonomous routine name and PathPlanner path names with a factory method that
-     * creates the corresponding {@link PathPlannerAuton}. Create one configuration for each
-     * routine, then call one of the {@code register} methods to add it to an autonomous chooser.
-     */
-    public static class PathPlannerConfig {
-
-        private final String name;
-
-        private final Function<PathPlannerPath[], PathPlannerAuton> auton;
-
-        private final String[] paths;
-
-        /**
-         * Constructs the config for a PathPlannerAuton.
-         *
-         * <p>This stores the routine name, path names, and factory. It checks if every path exists
-         * and reports missing paths and suggested closest matches to the Driver Station.
-         *
-         * @param name The name to display for this autonomous routine
-         * @param auton Factory that creates the routine from the loaded paths
-         * @param paths PathPlanner path names used by the routine, in the order expected by the
-         *     factory
-         */
-        public PathPlannerConfig(
-                String name, Function<PathPlannerPath[], PathPlannerAuton> auton, String... paths) {
-            this.name = name;
-            this.auton = auton;
-            this.paths = paths;
-            for (String path : paths) {
-                try {
-                    PathPlannerPath.fromPathFile(path);
-                } catch (Exception e) {
-                    DriverStationErrors.reportError(
-                            "Path \""
-                                    + path
-                                    + "\" not found. Did you mean \""
-                                    + AutonUtil.findClosestMatch(
-                                            AutonUtil.getPathFileNames(AutonType.PATHPLANNER), path)
-                                    + "\"?",
-                            false);
-                }
-            }
-        }
-
-        /**
-         * Loads the configured paths and passes them to the routine factory. Entries for failed
-         * loads are {@code null}.
-         *
-         * @return The autonomous routine created from the configured paths
-         */
-        private PathPlannerAuton buildPathPlannerAuton() {
-            return auton.apply(loadPaths(paths));
-        }
-
-        /**
-         * Adds this routine to a {@link LoggedNetworkChooser} under the configured name.
-         *
-         * @param chooser The chooser that will display this routine
-         * @return This instance of the class, for method chaining
-         */
-        public PathPlannerConfig register(LoggedNetworkChooser<Auton> chooser) {
-            chooser.add(name, buildPathPlannerAuton());
-            return this;
-        }
-
-        /**
-         * Registers this routine with {@link AutonOpMode}'s internal chooser.
-         *
-         * @return This instance of the class, for method chaining
-         */
-        public PathPlannerConfig register() {
-            AutonOpMode.addAuton(name, buildPathPlannerAuton());
-            return this;
-        }
-
-        /**
-         * Adds this routine to a {@link LoggedNetworkChooser} as its default option.
-         *
-         * @param chooser The chooser that will display this routine.
-         * @return This instance of the class, for method chaining
-         */
-        public PathPlannerConfig registerDefault(LoggedNetworkChooser<Auton> chooser) {
-            chooser.addDefault(name, buildPathPlannerAuton());
-            return this;
-        }
-
-        /**
-         * Registers this routine as the default with {@link AutonOpMode}'s internal chooser.
-         *
-         * @return This instance of the class, for method chaining
-         */
-        public PathPlannerConfig registerDefault() {
-            AutonOpMode.addDefaultAuton(name, buildPathPlannerAuton());
-            return this;
-        }
-    }
-
-    // PATH LOADING METHODS
-
-    /**
-     * Loads multiple PathPlanner paths in the order given. Each name is passed to {@link
+     * Loads multiple PathPlanner paths in the order given. Each path name is passed to {@link
      * #load(String)}.
      *
      * <p>If a path cannot be loaded or found, an error is reported to the Driver Station, and null
      * is returned in the corresponding position.
      *
-     * @param names PathPlanner path names to load
-     * @return The corresponding paths where entries that fail to load are {@code null}
+     * @param paths PathPlanner path names to load
+     * @return The corresponding paths, where entries that fail to load are {@code null}
      */
-    public static PathPlannerPath[] loadPaths(String... names) {
-        PathPlannerPath[] output = new PathPlannerPath[names.length];
-        for (int i = 0; i < names.length; i++) {
-            output[i] = load(names[i]);
+    public static PathPlannerPath[] loadPaths(String... paths) {
+        PathPlannerPath[] output = new PathPlannerPath[paths.length];
+        for (int i = 0; i < paths.length; i++) {
+            output[i] = load(paths[i]);
         }
         return output;
     }
@@ -176,15 +74,55 @@ public final class PathPlannerUtil {
      * <p>If the path cannot be loaded or found, an error is reported to the Driver Station, and
      * null is returned.
      *
-     * @param name PathPlanner path name
+     * @param pathName PathPlanner path name
      * @return The loaded path, or {@code null} if not found
      */
-    public static PathPlannerPath load(String name) {
+    public static PathPlannerPath load(String pathName) {
         try {
-            return PathPlannerPath.fromPathFile(name);
+            PathPlannerPath path = PathPlannerPath.fromPathFile(pathName);
+            return path;
+        } catch (FileNotFoundException notFoundE) {
+            DriverStationErrors.reportError(
+                        "[PathPlanner] "
+                        + "Path \""
+                                + pathName
+                                + "\" not found. Did you mean \""
+                                + AutonUtil.findClosestMatch(
+                                        AutonUtil.getPathFileNames(AutonType.PATHPLANNER), pathName)
+                                + "\"?",
+                        false);
+        } catch (ParseException parseE) {
+            DriverStationErrors.reportError(
+                "[PathPlanner] "
+                + "PathPlannerLib failed to parse path \""
+                + pathName
+                + "\"",
+                false);
+        } catch (IOException ioE) {
+            DriverStationErrors.reportError(
+                "[PathPlanner] "
+                + "Failed to read path \""
+                + pathName
+                + "\"",
+                false);
+        } catch (FileVersionException fileVerE) {
+            DriverStationErrors.reportError(
+                "[PathPlanner] "
+                + "Version mismatch detected for path \""
+                + pathName
+                + "\": "
+                + fileVerE.getMessage(),
+                false);
         } catch (Exception e) {
-            DriverStationErrors.reportError("PathPlanner path \"" + name + "\" not found.", false);
-            return null;
+            DriverStationErrors.reportError(
+                "[PathPlanner] "
+                + "Unknown exception; failed to load path \""
+                + pathName
+                + "\": "
+                + e.getMessage()
+            , false);
         }
+
+        return null;
     }
 }

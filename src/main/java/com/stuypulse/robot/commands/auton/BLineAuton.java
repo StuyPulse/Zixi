@@ -6,37 +6,26 @@ package com.stuypulse.robot.commands.auton;
 
 import com.stuypulse.robot.Robot;
 import com.stuypulse.robot.constants.FieldConstants;
+import com.stuypulse.robot.util.auton.BLineUtil;
 
 import org.wpilib.command3.Command;
 
 import bline.field.BLineField;
 import bline.path.Path;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.function.Function;
 
 /**
  * Implementation of {@link Auton} using BLine paths
  *
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
  */
-public class BLineAuton implements Auton {
-    private final List<Path> paths = new ArrayList<>();
+public class BLineAuton extends Auton {
+    private final Path[] paths;
 
-    private final Command command;
-
-    /**
-     * Creates an auton that previews the given paths and runs the given commands
-     *
-     * @param paths Paths to preview
-     * @param name Name of auton command given to scheduler
-     * @param commands Auton command seqeunce
-     */
-    public BLineAuton(Path[] paths, String name, Command... commands) {
-        for (Path path : paths) {
-            this.paths.add(path.copy());
-        }
-
-        this.command = Command.sequence(commands).named(name);
+    public BLineAuton(String name, Function<Path[], Command> commandFactory, String... paths) {
+        Path[] blinePaths = BLineUtil.loadPaths(paths);
+        super(name, commandFactory.apply(blinePaths));
+        this.paths = blinePaths;
     }
 
     @Override
@@ -54,10 +43,5 @@ public class BLineAuton implements Auton {
                     .getObject(BLineField.drawPath(FieldConstants.FIELD_2D, path))
                     .setPoses();
         }
-    }
-
-    @Override
-    public Command getCommand() {
-        return command;
     }
 }

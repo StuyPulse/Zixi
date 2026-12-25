@@ -4,16 +4,15 @@
 /**************************************************************/
 package com.stuypulse.robot.util.auton;
 
-import com.stuypulse.robot.commands.auton.Auton;
 import com.stuypulse.robot.commands.auton.BLineAuton;
-import com.stuypulse.robot.opmodes.AutonOpMode;
 import com.stuypulse.robot.util.auton.AutonUtil.AutonType;
 
 import org.wpilib.driverstation.DriverStationErrors;
 
 import bline.path.Path;
-import java.util.function.Function;
-import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import org.json.simple.parser.ParseException;
 
 /**
  * Utility methods for loading BLine paths and registering autonomous routines.
@@ -50,108 +49,7 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  * @author Taryn Huang (https://github.com/7arymisu)
  */
 public final class BLineUtil {
-    private BLineUtil() {
-        throw new UnsupportedOperationException("This class cannot be instantiated");
-    }
-
-    /**
-     * Associates an autonomous routine name and BLine path names with a factory method that creates
-     * the corresponding {@link BLineAuton}. Create one configuration for each routine, then call
-     * one of the {@code register} methods to add it to an autonomous chooser.
-     */
-    public static class BLineConfig {
-
-        private final String name;
-
-        private final Function<Path[], BLineAuton> auton;
-
-        private final String[] paths;
-
-        /**
-         * Constructs the config for a BLineAuton.
-         *
-         * <p>This stores the routine name, path names, and factory. It checks if every path exists
-         * and reports missing paths and suggested closest matches to the Driver Station.
-         *
-         * @param name The name to display for this autonomous routine
-         * @param auton Factory that creates the routine from the loaded paths
-         * @param paths BLine path names used by the routine, in the order expected by the factory
-         */
-        public BLineConfig(String name, Function<Path[], BLineAuton> auton, String... paths) {
-            this.name = name;
-            this.auton = auton;
-            this.paths = paths;
-
-            for (String path : paths) {
-                try {
-                    new Path(path);
-                } catch (Exception e) {
-                    DriverStationErrors.reportError(
-                            "BLine path \""
-                                    + path
-                                    + "\" not found. Did you mean \""
-                                    + AutonUtil.findClosestMatch(
-                                            AutonUtil.getPathFileNames(AutonType.BLINE), path)
-                                    + "\"?",
-                            false);
-                }
-            }
-        }
-
-        /**
-         * Loads the configured paths and passes them to the routine factory. Entries for failed
-         * loads are {@code null}.
-         *
-         * @return The autonomous routine created from the configured paths
-         */
-        private BLineAuton buildBLineAuton() {
-            return auton.apply(loadPaths(paths));
-        }
-
-        /**
-         * Adds this routine to a {@link LoggedNetworkChooser} under the configured name.
-         *
-         * @param chooser The chooser that will display this routine
-         * @return This instance of the class, for method chaining
-         */
-        public BLineConfig register(LoggedNetworkChooser<Auton> chooser) {
-            chooser.add(name, buildBLineAuton());
-            return this;
-        }
-
-        /**
-         * Registers this routine with {@link AutonOpMode}'s internal chooser.
-         *
-         * @return This instance of the class, for method chaining
-         */
-        public BLineConfig register() {
-            AutonOpMode.addAuton(name, buildBLineAuton());
-            return this;
-        }
-
-        /**
-         * Adds this routine as the default option in a {@link LoggedNetworkChooser}.
-         *
-         * @param chooser The chooser that will display this routine
-         * @return This instance of the class, for method chaining
-         */
-        public BLineConfig registerDefault(LoggedNetworkChooser<Auton> chooser) {
-            chooser.addDefault(name, buildBLineAuton());
-            return this;
-        }
-
-        /**
-         * Registers this routine as the default with {@link AutonOpMode}'s internal chooser.
-         *
-         * @return This instance of the class, for method chaining
-         */
-        public BLineConfig registerDefault() {
-            AutonOpMode.addDefaultAuton(name, buildBLineAuton());
-            return this;
-        }
-    }
-
-    // PATH LOADING METHODS
+    private BLineUtil() {}
 
     /**
      * Loads multiple BLine paths in the order given. Each name is passed to {@link #load(String)}.
@@ -159,13 +57,13 @@ public final class BLineUtil {
      * <p>If a path cannot be loaded or found, an error is reported to the Driver Station, and null
      * is returned in the corresponding position.
      *
-     * @param names BLine path names to load
-     * @return The corresponding paths where entries that fail to load are {@code null}
+     * @param paths BLine path names to load
+     * @return The corresponding paths, where entries that fail to load are {@code null}
      */
-    public static Path[] loadPaths(String... names) {
-        Path[] output = new Path[names.length];
-        for (int i = 0; i < names.length; i++) {
-            output[i] = load(names[i]);
+    public static Path[] loadPaths(String... paths) {
+        Path[] output = new Path[paths.length];
+        for (int i = 0; i < paths.length; i++) {
+            output[i] = load(paths[i]);
         }
         return output;
     }
@@ -176,15 +74,55 @@ public final class BLineUtil {
      * <p>If the path cannot be loaded or found, an error is reported to the Driver Station, and
      * null is returned.
      *
-     * @param name BLine path name
+     * @param pathName BLine path name
      * @return The loaded path, or {@code null} if not found
      */
-    public static Path load(String name) {
+    public static Path load(String pathName) {
         try {
-            return new Path(name);
-        } catch (Exception e) {
-            DriverStationErrors.reportError("BLine path \"" + name + "\" not found.", false);
-            return null;
+            Path path = new Path(pathName);
+            return path;
+        } catch (IllegalArgumentException e) {
+            Throwable cause = e.getCause();
+
+            switch (cause) {
+                case FileNotFoundException _ -> {
+                    DriverStationErrors.reportError(
+                            "[BLine] "
+                            + "Path \""
+                                    + pathName
+                                    + "\" not found. Did you mean \""
+                                    + AutonUtil.findClosestMatch(
+                                            AutonUtil.getPathFileNames(AutonType.BLINE), pathName)
+                                    + "\"?",
+                            false);
+                }
+                case ParseException _ -> {
+                    DriverStationErrors.reportError(
+                        "[BLine] "
+                        + "BLine Lib failed to parse path \""
+                        + pathName
+                        + "\"",
+                        false);
+                }
+                case IOException _ -> {
+                    DriverStationErrors.reportError(
+                        "[BLine] "
+                        + "Failed to read path \""
+                        + pathName
+                        + "\"",
+                    false);
+                }
+                default -> {
+                    DriverStationErrors.reportError(
+                        "[BLine] "
+                        + "Unknown exception; failed to load path \""
+                        + pathName
+                        + "\": "
+                        + e.getMessage(),
+                        false);
+                }
+            }
         }
+        return null;
     }
 }

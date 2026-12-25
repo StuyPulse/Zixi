@@ -4,6 +4,7 @@
 /**************************************************************/
 package com.stuypulse.robot;
 
+import com.stuypulse.robot.commands.auton.Auton;
 import com.stuypulse.robot.commands.auton.AutonFactory;
 import com.stuypulse.robot.commands.subsystems.SwerveCommands;
 import com.stuypulse.robot.constants.DriverConstants;
@@ -229,7 +230,8 @@ public class Robot extends LoggedOpModeRobot {
     private void configureAutons() {
         AutonFactory autonFactory = new AutonFactory(swerve, vision);
 
-        AutonOpMode.addDefaultAuton("Do Nothing", autonFactory.doNothingAuton());
+        Auton doNothingAuton = new Auton("Do Nothing", autonFactory.doNothingAuton());
+        doNothingAuton.register();
 
         addOpMode(RobotMode.AUTONOMOUS, "Chooser Auton", () -> new AutonOpMode(this));
     }
