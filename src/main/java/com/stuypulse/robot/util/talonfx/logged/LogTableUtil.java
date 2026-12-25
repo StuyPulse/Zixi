@@ -17,8 +17,8 @@ import org.littletonrobotics.junction.LogTable;
  * Contains utility methods for reading and writing dynamically typed values to and from a {@link
  * LogTable}.
  *
- * <p>This centralizes type handling without having to duplicate the same type checking logic in multiple
- * places.
+ * <p>This centralizes type handling without having to duplicate the same type checking logic in
+ * multiple places.
  *
  * @author Faizaan (https://github.com/Faizaan-J)
  */

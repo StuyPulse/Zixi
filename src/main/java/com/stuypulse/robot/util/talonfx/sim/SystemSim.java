@@ -14,7 +14,7 @@ import org.wpilib.units.measure.*;
 
 /**
  * A common interface for WPILib linear system simulations.
- * 
+ *
  * <p>This interface defines the contract for a system simulation, which is used to abstract the
  * behavior of all WPILib linear system sims in one interface.
  */

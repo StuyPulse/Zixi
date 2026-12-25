@@ -14,12 +14,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 
-/**
- * Shared utilities for discovering and comparing autonomous path names.
- */
+/** Shared utilities for discovering and comparing autonomous path names. */
 public final class AutonUtil {
     private AutonUtil() {
         throw new UnsupportedOperationException("This class cannot be instantiated");
@@ -72,10 +69,9 @@ public final class AutonUtil {
         try (DirectoryStream<Path> stream =
                 Files.newDirectoryStream(pathsDir.toPath(), "*." + autonType.getExtension())) {
             for (Path file : stream) {
+                String name = file.getFileName().toString();
                 fileList.add(
-                        file.getFileName()
-                                .toString()
-                                .replaceFirst("." + autonType.getExtension(), ""));
+                        name.substring(0, name.length() - autonType.getExtension().length() - 1));
             }
         } catch (IOException err) {
             DriverStationErrors.reportError(err.getMessage(), false);
@@ -85,88 +81,58 @@ public final class AutonUtil {
     }
 
     /**
-     * Finds the listed path name with the smallest character-based distance from an input.
+     * Finds the path name with the smallest Levenshtein distance from an input.
      *
      * @param paths The possible path names to compare
      * @param input The path name to match
      * @return The closest candidate, or an empty string when no candidate is selected
      */
     public static String findClosestMatch(List<String> paths, String input) {
-        double closestValue = 10.0;
+        int closestDistance = Integer.MAX_VALUE;
         String matching = "";
 
-        for (String fileName : paths) {
-            HashMap<Character, Integer> fileChars = countChars(fileName.toCharArray());
-            HashMap<Character, Integer> inputChars = countChars(input.toCharArray());
-
-            double proximity = compareNameProximity(fileChars, inputChars);
-            closestValue = Math.min(proximity, closestValue);
-
-            if (proximity == closestValue) {
-                matching = fileName;
+        for (String path : paths) {
+            int distance = levenshteinDistance(path, input);
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                matching = path;
             }
         }
-
         return matching;
     }
 
     /**
-     * Counts the occurrences of each character in an array.
+     * Uses Levenshtein distance to calculate the number of single-character changes needed to turn
+     * the first string into the second one, in order to check how similar a string is to the other.
      *
-     * <p>This is mainly used for {@link #findClosestMatch(List, String)}.
-     *
-     * @param chars Characters to count
-     * @return A map from each encountered character to its amount of occurences
+     * @param first The first string
+     * @param second The second string
+     * @return The Levenshtein distance
+     * @see <a href="https://en.wikipedia.org/wiki/Levenshtein_distance"></a>
+     * @see <a
+     *     href="https://medium.com/@erayaraz10/the-levenshtein-distance-algorithm-cf6407d25d16"></a>
      */
-    public static HashMap<Character, Integer> countChars(char[] chars) {
-        HashMap<Character, Integer> letterMap = new HashMap<>();
-        for (char i = 'a'; i <= 'z'; i++) letterMap.put(i, 0);
-        for (char i = 'a'; i <= 'z'; i++) letterMap.put(i, 0);
-        letterMap.put('(', 0);
-        letterMap.put(' ', 0);
-        letterMap.put(')', 0);
-        for (char letter : chars) {
-            if (letterMap.containsKey(letter)) {
-                letterMap.put(letter, letterMap.get(letter));
-            } else {
-                letterMap.put(letter, 1);
-            }
+    private static int levenshteinDistance(String first, String second) {
+        int[] previous = new int[second.length() + 1];
+        int[] current = new int[second.length() + 1];
+        for (int secondIndex = 0; secondIndex <= second.length(); secondIndex++) {
+            previous[secondIndex] = secondIndex;
         }
-        return letterMap;
-    }
 
-    /**
-     * Computes a character-count distance between two names.
-     *
-     * <p>Smaller values indicate closer names, while larger values indicate more distant names.
-     *
-     * <p>This is mainly used for {@link #findClosestMatch(List, String)}.
-     *
-     * @param list1 Character counts for the first name
-     * @param list2 Character counts for the second name
-     * @return The calculated distance between the names
-     */
-    public static double compareNameProximity(
-            HashMap<Character, Integer> list1, HashMap<Character, Integer> list2) {
-        double proximity = 0.0;
-        int list1sum = 0, list2sum = 0;
-        for (char key : list1.keySet()) {
-            if (!list2.containsKey(key)) {
-                proximity += 0.1;
-                continue;
+        for (int firstIndex = 1; firstIndex <= first.length(); firstIndex++) {
+            current[0] = firstIndex;
+            for (int secondIndex = 1; secondIndex <= second.length(); secondIndex++) {
+                int substitutionCost =
+                        first.charAt(firstIndex - 1) == second.charAt(secondIndex - 1) ? 0 : 1;
+                current[secondIndex] =
+                        Math.min(
+                                Math.min(previous[secondIndex] + 1, current[secondIndex - 1] + 1),
+                                previous[secondIndex - 1] + substitutionCost);
             }
-            proximity += 0.05 * Math.abs(list1.get(key) - list2.get(key));
+            int[] swap = previous;
+            previous = current;
+            current = swap;
         }
-        for (char key : list2.keySet()) {
-            if (!list1.containsKey(key)) {
-                proximity += 0.1;
-                continue;
-            }
-            proximity += 0.05 * Math.abs(list1.get(key) - list2.get(key));
-        }
-        for (int count : list1.values()) list1sum += count;
-        for (int count : list2.values()) list2sum += count;
-        proximity += 0.4 * Math.abs(list2sum - list1sum);
-        return proximity;
+        return previous[second.length()];
     }
 }

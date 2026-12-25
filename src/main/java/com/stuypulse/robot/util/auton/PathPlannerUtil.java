@@ -53,10 +53,9 @@ public final class PathPlannerUtil {
     }
 
     /**
-     * Associates an autonomous routine name and PathPlanner path names with a
-     * factory method that creates the corresponding {@link PathPlannerAuton}. Create one
-     * configuration for each routine, then call one of the {@code register} methods to add it to an
-     * autonomous chooser.
+     * Associates an autonomous routine name and PathPlanner path names with a factory method that
+     * creates the corresponding {@link PathPlannerAuton}. Create one configuration for each
+     * routine, then call one of the {@code register} methods to add it to an autonomous chooser.
      */
     public static class PathPlannerConfig {
 
@@ -68,9 +67,9 @@ public final class PathPlannerUtil {
 
         /**
          * Constructs the config for a PathPlannerAuton.
-         * 
-         * <p>This stores the routine name, path names, and factory. It checks if every path exists and
-         * reports missing paths and suggested closest matches to the Driver Station.
+         *
+         * <p>This stores the routine name, path names, and factory. It checks if every path exists
+         * and reports missing paths and suggested closest matches to the Driver Station.
          *
          * @param name The name to display for this autonomous routine
          * @param auton Factory that creates the routine from the loaded paths

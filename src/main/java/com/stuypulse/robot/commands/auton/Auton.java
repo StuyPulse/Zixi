@@ -9,7 +9,8 @@ import com.stuypulse.robot.Robot;
 import org.wpilib.command3.Command;
 
 /**
- * An autonomous routine that can display its selected paths in a {@link org.wpilib.smartdashboard.Field2d}.
+ * An autonomous routine that can display its selected paths in a {@link
+ * org.wpilib.smartdashboard.Field2d}.
  *
  * <p>The selected path disappears when a different auton is selected or when the robot is enabled
  *
