@@ -54,9 +54,12 @@ public class PathPlannerAuton extends Auton {
     public PathPlannerAuton(
             String name, Function<PathPlannerPath[], Command> commandFactory, String... paths) {
         PathPlannerPath[] loadedPaths = PathPlannerUtil.loadPaths(paths);
+        
+        boolean allPathsSuccessful = validatePaths(name, loadedPaths, paths);
+        Command auton = allPathsSuccessful ? commandFactory.apply(loadedPaths) : null;
         super(
                 name,
-                validatePaths(name, loadedPaths, paths) ? commandFactory.apply(loadedPaths) : null);
+                auton);
         this.paths = loadedPaths;
     }
 

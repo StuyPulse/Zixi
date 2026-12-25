@@ -54,9 +54,12 @@ public class BLineAuton extends Auton {
      */
     public BLineAuton(String name, Function<Path[], Command> commandFactory, String... paths) {
         Path[] loadedPaths = BLineUtil.loadPaths(paths);
+
+        boolean allPathsSuccessful = validatePaths(name, loadedPaths, paths);
+        Command auton = allPathsSuccessful ? commandFactory.apply(loadedPaths) : null;
         super(
                 name,
-                validatePaths(name, loadedPaths, paths) ? commandFactory.apply(loadedPaths) : null);
+                auton);
         this.paths = loadedPaths;
     }
 
