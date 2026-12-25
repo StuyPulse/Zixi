@@ -23,8 +23,7 @@ import org.wpilib.units.measure.Time;
 /**
  * Processes driver joystick input into a filtered linear velocity vector.
  *
- * <p>It is intended to replace StuyLib's
- * VStream and Filters and use pure WPILib and Java.
+ * <p>It is intended to replace StuyLib's VStream and Filters and use pure WPILib and Java.
  *
  * <p>Each update processes the left joystick input in the following order:
  *

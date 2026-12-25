@@ -19,8 +19,7 @@ import org.wpilib.units.measure.Time;
 /**
  * Processes driver joystick input into a filtered angular velocity.
  *
- * <p>It is intended to replace StuyLib's
- * IStream and Filters and use pure WPILib and Java.
+ * <p>It is intended to replace StuyLib's IStream and Filters and use pure WPILib and Java.
  *
  * <p>Each update processes the right joystick X axis in the following order:
  *
