@@ -6,8 +6,6 @@ package com.stuypulse.robot.util.auton.path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.stuypulse.robot.util.auton.path.PathUtil;
-
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
