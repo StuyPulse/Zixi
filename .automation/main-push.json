@@ -1,7 +1,7 @@
 {
-  "message": "feat: auton null safety by not registering auton when paths fail to load (#65)\n\n* feat: don't register auton when one path fails to load\n\n* fix: path failures not corresponding to index of path names\n\n* refactor: split path validation ternary outside of super constructor\n\n* style: spotless\n\n* refactor: register auton directly instead of storing variable for",
-  "hash": "e3057f2df375ddea48f97c9aa9366055034ff61a",
-  "commitTimestamp": "2026-12-25T18:56:20-05:00",
-  "triggerTimestamp": "2026-12-25T23:56:26.017Z",
+  "message": "refactor: move Auton class and implementations to util/auton (#67)",
+  "hash": "c02e812ef9ead329f1f65a46ecc6723f8f180efd",
+  "commitTimestamp": "2026-12-25T20:43:25-05:00",
+  "triggerTimestamp": "2026-12-26T01:43:28.868Z",
   "manuallyTriggered": false
 }
