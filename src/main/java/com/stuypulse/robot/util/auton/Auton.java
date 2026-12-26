@@ -4,6 +4,7 @@
 /**************************************************************/
 package com.stuypulse.robot.util.auton;
 
+import com.stuypulse.robot.commands.auton.AutonFactory;
 import com.stuypulse.robot.opmodes.AutonOpMode;
 
 import org.wpilib.command3.Command;
@@ -16,8 +17,9 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 /**
  * A named autonomous routine containing a {@link Command}.
  *
- * <p>Create autons in {@code Robot.configureAutons()} using commands built by {@link AutonFactory}.
- * Each auton has a name and a command to execute during autonomous.
+ * <p>Create autons in {@code Robot.configureAutons()} using commands built by {@link
+ * com.stuypulse.robot.commands.auton.AutonFactory}. Each auton has a name and a command to execute
+ * during autonomous.
  *
  * <p>Use {@link #register()} or {@link #registerDefault()} to register the auton with {@link
  * AutonOpMode}'s internal chooser. To register it with a custom {@link LoggedNetworkChooser}, pass
