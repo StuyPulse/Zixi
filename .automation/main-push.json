@@ -1,7 +1,7 @@
 {
-  "message": "feat: find if any autons fail when run as CI",
-  "hash": "2f0b108d437e951c290594249eeb3598e6eb4d58",
-  "commitTimestamp": "2026-12-25T21:16:42-05:00",
-  "triggerTimestamp": "2026-12-26T02:16:49.818Z",
+  "message": "refactor: move Auton class and implementations to util/auton (#67)",
+  "hash": "c02e812ef9ead329f1f65a46ecc6723f8f180efd",
+  "commitTimestamp": "2026-12-25T20:43:25-05:00",
+  "triggerTimestamp": "2026-12-26T02:17:14.629Z",
   "manuallyTriggered": false
 }
