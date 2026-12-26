@@ -2,7 +2,7 @@
 /* Copyright (c) 2026 StuyPulse Robotics. All rights reserved.*/
 /* This work is licensed under the terms of the MIT license.  */
 /**************************************************************/
-package com.stuypulse.robot.util.auton;
+package com.stuypulse.robot.util.auton.path;
 
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.system.Filesystem;
@@ -17,8 +17,8 @@ import java.util.Collections;
 import java.util.List;
 
 /** Shared utilities for discovering and comparing autonomous path names. */
-public final class AutonUtil {
-    private AutonUtil() {
+public final class PathUtil {
+    private PathUtil() {
         throw new UnsupportedOperationException("This class cannot be instantiated");
     }
 

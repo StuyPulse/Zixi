@@ -2,9 +2,9 @@
 /* Copyright (c) 2026 StuyPulse Robotics. All rights reserved.*/
 /* This work is licensed under the terms of the MIT license.  */
 /**************************************************************/
-package com.stuypulse.robot.util.auton;
+package com.stuypulse.robot.util.auton.path;
 
-import com.stuypulse.robot.util.auton.AutonUtil.AutonType;
+import com.stuypulse.robot.util.auton.path.PathUtil.AutonType;
 
 import org.wpilib.driverstation.DriverStationErrors;
 
@@ -74,8 +74,8 @@ public final class PathPlannerPathLoader {
                             + "Path \""
                             + pathName
                             + "\" not found. Did you mean \""
-                            + AutonUtil.findClosestMatch(
-                                    AutonUtil.getPathFileNames(AutonType.PATHPLANNER), pathName)
+                            + PathUtil.findClosestMatch(
+                                    PathUtil.getPathFileNames(AutonType.PATHPLANNER), pathName)
                             + "\"?",
                     false);
         } catch (ParseException parseE) {
