@@ -1,7 +1,7 @@
 {
-  "message": "refactor: move Auton class and implementations to util/auton (#67)",
-  "hash": "c02e812ef9ead329f1f65a46ecc6723f8f180efd",
-  "commitTimestamp": "2026-12-25T20:43:25-05:00",
-  "triggerTimestamp": "2026-12-26T02:17:14.629Z",
+  "message": "ci: add a pr template (#71)",
+  "hash": "089a2cd1047f6530bee2406b0e17f634c78de459",
+  "commitTimestamp": "2026-12-26T12:56:39-05:00",
+  "triggerTimestamp": "2026-12-26T17:56:42.611Z",
   "manuallyTriggered": false
 }
