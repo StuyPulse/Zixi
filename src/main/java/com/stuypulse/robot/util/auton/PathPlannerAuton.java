@@ -37,7 +37,7 @@ import java.util.function.Function;
  * to display a field preview on {@link com.stuypulse.robot.constants.FieldConstants#FIELD_2D},
  * which can be viewed on any dashboard.
  *
- * @see AutonFactory
+ * @see com.stuypulse.robot.commands.auton.AutonFactory
  * @see PathPlannerPathLoader
  * @author Aiden Zhang (https://github.com/aidenzhang21345)
  * @author Faizaan (https://github.com/Faizaan-J)
