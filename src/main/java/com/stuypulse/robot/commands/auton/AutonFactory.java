@@ -65,15 +65,16 @@ import com.pathplanner.lib.path.PathPlannerPath;
  * }
  * }</pre>
  *
- * <p>For auton registration and scheduling, see {@link Auton} and {@link
- * com.stuypulse.robot.opmodes.AutonOpMode}.
+ * <p>For auton registration and scheduling, see {@link com.stuypulse.robot.util.auton.Auton} and
+ * {@link com.stuypulse.robot.opmodes.AutonOpMode}.
  *
- * <p>For path loading, command construction, and path displaying, see {@link BLineAuton} and {@link
- * PathPlannerAuton}.
+ * <p>For path loading, command construction, and path displaying, see {@link
+ * com.stuypulse.robot.util.auton.BLineAuton} and {@link
+ * com.stuypulse.robot.util.auton.PathPlannerAuton}.
  *
- * @see Auton
- * @see BLineAuton
- * @see PathPlannerAuton
+ * @see com.stuypulse.robot.util.auton.Auton
+ * @see com.stuypulse.robot.util.auton.BLineAuton
+ * @see com.stuypulse.robot.util.auton.PathPlannerAuton
  * @see com.stuypulse.robot.opmodes.AutonOpMode
  */
 public class AutonFactory {
