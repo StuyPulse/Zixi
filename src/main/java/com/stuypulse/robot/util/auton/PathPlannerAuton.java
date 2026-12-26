@@ -2,11 +2,11 @@
 /* Copyright (c) 2026 StuyPulse Robotics. All rights reserved.*/
 /* This work is licensed under the terms of the MIT license.  */
 /**************************************************************/
-package com.stuypulse.robot.commands.auton;
+package com.stuypulse.robot.util.auton;
 
 import com.stuypulse.robot.Robot;
 import com.stuypulse.robot.constants.FieldConstants;
-import com.stuypulse.robot.util.auton.PathPlannerPathLoader;
+import com.stuypulse.robot.util.auton.path.PathPlannerPathLoader;
 
 import org.wpilib.command3.Command;
 

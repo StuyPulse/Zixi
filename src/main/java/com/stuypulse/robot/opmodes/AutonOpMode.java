@@ -5,7 +5,7 @@
 package com.stuypulse.robot.opmodes;
 
 import com.stuypulse.robot.Robot;
-import com.stuypulse.robot.commands.auton.Auton;
+import com.stuypulse.robot.util.auton.Auton;
 
 import org.wpilib.opmode.OpMode;
 

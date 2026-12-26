@@ -4,7 +4,6 @@
 /**************************************************************/
 package com.stuypulse.robot;
 
-import com.stuypulse.robot.commands.auton.Auton;
 import com.stuypulse.robot.commands.auton.AutonFactory;
 import com.stuypulse.robot.commands.subsystems.SwerveCommands;
 import com.stuypulse.robot.constants.DriverConstants;
@@ -29,6 +28,7 @@ import com.stuypulse.robot.subsystems.vision.VisionIOLimelight;
 import com.stuypulse.robot.subsystems.vision.VisionIOPhoton;
 import com.stuypulse.robot.subsystems.vision.VisionIOPhotonSim;
 import com.stuypulse.robot.util.PeriodicSubsystem;
+import com.stuypulse.robot.util.auton.Auton;
 
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandGamepad;
