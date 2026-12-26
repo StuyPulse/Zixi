@@ -62,7 +62,9 @@ public class RobotTest {
         try {
             Field alertsField = Auton.class.getDeclaredField(ALERTS_LIST_FIELD_NAME);
             alertsField.setAccessible(true); // reflectively open the field
-            @SuppressWarnings("unchecked")
+            @SuppressWarnings(
+                    "unchecked") // checked by the catch block, no need for instanceof because it
+            // has the same effect as the other error
             List<Alert> alerts =
                     (List<Alert>) alertsField.get(null); // get with reflection and cast the value
 
@@ -72,6 +74,10 @@ public class RobotTest {
                     "This test may be out of date, check the files it accesses and the field name it checks, currently: "
                             + ALERTS_LIST_FIELD_NAME);
         } catch (IllegalAccessException _) {
+            throw new IllegalStateException(
+                    "Field should've been made accessible before getting it.");
+            // this cannot be thrown due to alertsField being set to accessible before .get() is
+            // called on it
         }
     }
 }
