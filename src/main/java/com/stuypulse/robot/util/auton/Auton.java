@@ -98,13 +98,13 @@ public class Auton {
     }
 
     /**
-     * In RobotTest.java, it tests to make sure that no autons fail to load. To
-     * do this, it checks the amount of alerts. If its zero, then this indicates 
-     * that all autons loaded properly; otherwise some must have failed.
-     * 
-     * @return A copy of the auton alerts
+     * In RobotTest.java, it tests to make sure that no autons fail to load when in a CI context. To
+     * do this, it checks the amount of alerts. If its zero, then this indicates that all autons
+     * loaded properly; otherwise some must have failed.
+     *
+     * @return The number of auton alerts
      */
-    public static int getAutonNumberOfAlerts() {
+    public static int getNumberOfAutonAlerts() {
         return failedAutonAlerts.size();
     }
 
