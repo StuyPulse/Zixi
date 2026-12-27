@@ -1,7 +1,7 @@
 {
-  "message": "test: fail if autons fail to initialize, only in CI (#68)\n\n* test: fail if autons fail to initialize, only in CI\n\n* docs: clarify reflection and error handling\n\n* fix: fix docs references for auton files (#69)\n\n* refactor: add method to retrieve auton alerts and update test to use it instead of using reflection\n\n* feat: fix such that we do not make a copy of the alerts list. the list is isolated within the pipeline so we did not need to worry about mutations. Because we are only interested in the size of the array and int is primitive this offers a solution to the only nit pick i found in my review.\n\n---------\n\nCo-authored-by: Faizaan Jamil <125227430+Faizaan-J@users.noreply.github.com>\nCo-authored-by: Ryan Bergman <rbergman80@stuy.edu>",
-  "hash": "405804f9f52b0daf48a69b1d55a11577980778a6",
-  "commitTimestamp": "2026-12-27T01:09:50-05:00",
-  "triggerTimestamp": "2026-12-27T06:09:53.471Z",
+  "message": "refactor(auton): rename method to getNumberOfAutonAlerts and fix docs",
+  "hash": "fb9eb914554891c6eb8a2ee8542cc90c13fff7dd",
+  "commitTimestamp": "2026-12-27T14:57:06-05:00",
+  "triggerTimestamp": "2026-12-27T19:57:19.388Z",
   "manuallyTriggered": false
 }
