@@ -104,8 +104,8 @@ public class Auton {
      * 
      * @return A copy of the auton alerts
      */
-    public static List<Alert> getAutonAlerts() {
-        return List.copyOf(failedAutonAlerts);
+    public static int getAutonNumberOfAlerts() {
+        return failedAutonAlerts.size();
     }
 
     /**

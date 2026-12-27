@@ -54,7 +54,6 @@ public class RobotTest {
             named = "CI",
             matches = "true") // uses the property provided by a Github Actions environment
     public void testNoAutonsFail() {
-        List<Alert> alerts = Auton.getAutonAlerts();
-        assertEquals(0, alerts.size());
+        assertEquals(0, Auton.getAutonNumberOfAlerts());
     }
 }
