@@ -98,6 +98,17 @@ public class Auton {
     }
 
     /**
+     * In RobotTest.java, it tests to make sure that no autons fail to load. To
+     * do this, it checks the amount of alerts. If its zero, then this indicates 
+     * that all autons loaded properly; otherwise some must have failed.
+     * 
+     * @return A copy of the auton alerts
+     */
+    public static List<Alert> getAutonAlerts() {
+        return List.copyOf(failedAutonAlerts);
+    }
+
+    /**
      * Display the auton's path trajectories on the field, {@link
      * com.stuypulse.robot.constants.FieldConstants#FIELD_2D} for previewing the auton.
      */

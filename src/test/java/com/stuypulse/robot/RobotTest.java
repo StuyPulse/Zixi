@@ -6,14 +6,12 @@ package com.stuypulse.robot;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import com.stuypulse.robot.util.auton.Auton;
 
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.util.Alert;
 
-import java.lang.reflect.Field;
 import java.util.List;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -47,37 +45,16 @@ public class RobotTest {
         robot.robotPeriodic();
     }
 
-    private static final String ALERTS_LIST_FIELD_NAME = "failedAutonAlerts";
-
     /**
-     * Checks if any autons have failed construction via reflection. Specifically targets a field
-     * with a name specified by {@link #ALERTS_LIST_FIELD_NAME}, to see if any alerts are created.
-     * Will fail if field or class information is out of date.
+     * Checks if any autons have failed construction. It checks to see if any alerts were created in the
+     * auton class to indicate if any failures occured. Will fail if any alerts exist.
      */
     @Test
     @EnabledIfEnvironmentVariable(
             named = "CI",
             matches = "true") // uses the property provided by a Github Actions environment
     public void testNoAutonsFail() {
-        try {
-            Field alertsField = Auton.class.getDeclaredField(ALERTS_LIST_FIELD_NAME);
-            alertsField.setAccessible(true); // reflectively open the field
-            @SuppressWarnings(
-                    "unchecked") // checked by the catch block, no need for instanceof because it
-            // has the same effect as the other error
-            List<Alert> alerts =
-                    (List<Alert>) alertsField.get(null); // get with reflection and cast the value
-
-            assertEquals(0, alerts.size()); // nothing should fail!
-        } catch (NoSuchFieldException | ClassCastException e) {
-            fail(
-                    "This test may be out of date, check the files it accesses and the field name it checks, currently: "
-                            + ALERTS_LIST_FIELD_NAME);
-        } catch (IllegalAccessException _) {
-            throw new IllegalStateException(
-                    "Field should've been made accessible before getting it.");
-            // this cannot be thrown due to alertsField being set to accessible before .get() is
-            // called on it
-        }
+        List<Alert> alerts = Auton.getAutonAlerts();
+        assertEquals(0, alerts.size());
     }
 }
