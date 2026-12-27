@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.util.auton, class: Auton">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798351895569" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798401549868" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -111,13 +111,13 @@
 <span class="source-line-no">098</span><span id="line-98">    }</span>
 <span class="source-line-no">099</span><span id="line-99"></span>
 <span class="source-line-no">100</span><span id="line-100">    /**</span>
-<span class="source-line-no">101</span><span id="line-101">     * In RobotTest.java, it tests to make sure that no autons fail to load. To do this, it checks</span>
-<span class="source-line-no">102</span><span id="line-102">     * the amount of alerts. If its zero, then this indicates that all autons loaded properly;</span>
-<span class="source-line-no">103</span><span id="line-103">     * otherwise some must have failed.</span>
+<span class="source-line-no">101</span><span id="line-101">     * In RobotTest.java, it tests to make sure that no autons fail to load when in a CI context. To</span>
+<span class="source-line-no">102</span><span id="line-102">     * do this, it checks the amount of alerts. If its zero, then this indicates that all autons</span>
+<span class="source-line-no">103</span><span id="line-103">     * loaded properly; otherwise some must have failed.</span>
 <span class="source-line-no">104</span><span id="line-104">     *</span>
-<span class="source-line-no">105</span><span id="line-105">     * @return A copy of the auton alerts</span>
+<span class="source-line-no">105</span><span id="line-105">     * @return The number of auton alerts</span>
 <span class="source-line-no">106</span><span id="line-106">     */</span>
-<span class="source-line-no">107</span><span id="line-107">    public static int getAutonNumberOfAlerts() {</span>
+<span class="source-line-no">107</span><span id="line-107">    public static int getNumberOfAutonAlerts() {</span>
 <span class="source-line-no">108</span><span id="line-108">        return failedAutonAlerts.size();</span>
 <span class="source-line-no">109</span><span id="line-109">    }</span>
 <span class="source-line-no">110</span><span id="line-110"></span>
