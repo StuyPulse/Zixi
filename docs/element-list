@@ -10,6 +10,7 @@ com.stuypulse.robot.subsystems.swerve
 com.stuypulse.robot.subsystems.vision
 com.stuypulse.robot.util
 com.stuypulse.robot.util.auton
+com.stuypulse.robot.util.auton.path
 com.stuypulse.robot.util.robotsimulation
 com.stuypulse.robot.util.swerve
 com.stuypulse.robot.util.talonfx.config
