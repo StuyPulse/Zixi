@@ -67,7 +67,7 @@ public class VisionIOLimelight implements VisionIO {
                             // 3D pose estimate
                             megaTagMode == MegaTagMode.MEGATAG_1
                                     ? rawSample.getRobotPose(PoseEstimateType.MT1_CENTERED)
-                                    : rawSample.getRobotPose(PoseEstimateType.MT1_CENTERED),
+                                    : rawSample.getRobotPose(PoseEstimateType.MT2_CENTERED),
                             ambiguity,
 
                             // Tag count
