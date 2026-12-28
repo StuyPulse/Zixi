@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.vision, class: VisionIOLimelight">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798401549867" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798471006874" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -47,86 +47,89 @@
 <span class="source-line-no">034</span><span id="line-34"></span>
 <span class="source-line-no">035</span><span id="line-35">        megaTagMode = MegaTagMode.MEGATAG_1;</span>
 <span class="source-line-no">036</span><span id="line-36"></span>
-<span class="source-line-no">037</span><span id="line-37">        camera.setCameraPose_RobotSpaceOverride(</span>
-<span class="source-line-no">038</span><span id="line-38">                new Pose3d(robotToCamera.getTranslation(), robotToCamera.getRotation()), false);</span>
+<span class="source-line-no">037</span><span id="line-37">        camera.setCameraPoseRobotSpaceOverride(</span>
+<span class="source-line-no">038</span><span id="line-38">                new Pose3d(robotToCamera.getTranslation(), robotToCamera.getRotation()));</span>
 <span class="source-line-no">039</span><span id="line-39">    }</span>
 <span class="source-line-no">040</span><span id="line-40"></span>
 <span class="source-line-no">041</span><span id="line-41">    @Override</span>
 <span class="source-line-no">042</span><span id="line-42">    public void updateInputs(VisionIOInputs inputs) {</span>
 <span class="source-line-no">043</span><span id="line-43">        inputs.connected = camera.isConnected();</span>
 <span class="source-line-no">044</span><span id="line-44"></span>
-<span class="source-line-no">045</span><span id="line-45">        inputs.currentPipeline = camera.getCurrentPipelineIndex();</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">        // Update target observation</span>
-<span class="source-line-no">048</span><span id="line-48">        inputs.latestTargetObservation =</span>
-<span class="source-line-no">049</span><span id="line-49">                new TargetObservation(</span>
-<span class="source-line-no">050</span><span id="line-50">                        Rotation2d.fromDegrees(camera.getTXDegrees()),</span>
-<span class="source-line-no">051</span><span id="line-51">                        Rotation2d.fromDegrees(camera.getTYDegrees()));</span>
-<span class="source-line-no">052</span><span id="line-52"></span>
-<span class="source-line-no">053</span><span id="line-53">        // Read new pose observations from NetworkTables</span>
-<span class="source-line-no">054</span><span id="line-54">        Set&lt;Integer&gt; tagIds = new HashSet&lt;&gt;();</span>
-<span class="source-line-no">055</span><span id="line-55">        List&lt;PoseObservation&gt; poseObservations = new ArrayList&lt;&gt;();</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">        for (LimelightResults rawSample : camera.readResultsQueue()) {</span>
-<span class="source-line-no">058</span><span id="line-58">            if (!rawSample.valid) { // ignore invalid results obv</span>
-<span class="source-line-no">059</span><span id="line-59">                continue;</span>
+<span class="source-line-no">045</span><span id="line-45">        // Read new pose observations from NetworkTables</span>
+<span class="source-line-no">046</span><span id="line-46">        Set&lt;Integer&gt; tagIds = new HashSet&lt;&gt;();</span>
+<span class="source-line-no">047</span><span id="line-47">        List&lt;PoseObservation&gt; poseObservations = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">048</span><span id="line-48"></span>
+<span class="source-line-no">049</span><span id="line-49">        for (LimelightResults rawSample : camera.readResultsQueue()) {</span>
+<span class="source-line-no">050</span><span id="line-50">            if (!rawSample.valid) { // ignore invalid results obv</span>
+<span class="source-line-no">051</span><span id="line-51">                continue;</span>
+<span class="source-line-no">052</span><span id="line-52">            }</span>
+<span class="source-line-no">053</span><span id="line-53">            for (FiducialTarget tag : rawSample.fiducialTargets) {</span>
+<span class="source-line-no">054</span><span id="line-54">                tagIds.add(tag.fiducialId);</span>
+<span class="source-line-no">055</span><span id="line-55">            }</span>
+<span class="source-line-no">056</span><span id="line-56">            double ambiguity = 0.0;</span>
+<span class="source-line-no">057</span><span id="line-57">            // Ambiguity, using only the first tag because ambiguity isn't applicable for multitag</span>
+<span class="source-line-no">058</span><span id="line-58">            if (megaTagMode == MegaTagMode.MEGATAG_1 &amp;&amp; rawSample.fiducialTargets.length == 1) {</span>
+<span class="source-line-no">059</span><span id="line-59">                ambiguity = rawSample.fiducialTargets[0].ambiguity;</span>
 <span class="source-line-no">060</span><span id="line-60">            }</span>
-<span class="source-line-no">061</span><span id="line-61">            for (FiducialTarget tag : rawSample.fiducialTargets) {</span>
-<span class="source-line-no">062</span><span id="line-62">                tagIds.add(tag.fiducialId);</span>
-<span class="source-line-no">063</span><span id="line-63">            }</span>
-<span class="source-line-no">064</span><span id="line-64">            double ambiguity = 0.0;</span>
-<span class="source-line-no">065</span><span id="line-65">            // Ambiguity, using only the first tag because ambiguity isn't applicable for multitag</span>
-<span class="source-line-no">066</span><span id="line-66">            if (megaTagMode == MegaTagMode.MEGATAG_1 &amp;&amp; rawSample.fiducialTargets.length == 1) {</span>
-<span class="source-line-no">067</span><span id="line-67">                ambiguity = rawSample.fiducialTargets[0].ambiguity;</span>
-<span class="source-line-no">068</span><span id="line-68">            }</span>
-<span class="source-line-no">069</span><span id="line-69">            poseObservations.add(</span>
-<span class="source-line-no">070</span><span id="line-70">                    new PoseObservation(</span>
-<span class="source-line-no">071</span><span id="line-71">                            // Timestamp, based on server timestamp of publish and latency</span>
-<span class="source-line-no">072</span><span id="line-72">                            rawSample.ntTimestampMicros * 1.0e-6</span>
-<span class="source-line-no">073</span><span id="line-73">                                    - rawSample.timestampMillis * 1.0e-3,</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">                            // 3D pose estimate</span>
-<span class="source-line-no">076</span><span id="line-76">                            megaTagMode == MegaTagMode.MEGATAG_1</span>
-<span class="source-line-no">077</span><span id="line-77">                                    ? rawSample.getRobotPose(PoseEstimateType.MT1_WPIBLUE)</span>
-<span class="source-line-no">078</span><span id="line-78">                                    : rawSample.getRobotPose(PoseEstimateType.MT2_WPIBLUE),</span>
-<span class="source-line-no">079</span><span id="line-79">                            ambiguity,</span>
-<span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">                            // Tag count</span>
-<span class="source-line-no">082</span><span id="line-82">                            rawSample.fiducialTargets.length,</span>
+<span class="source-line-no">061</span><span id="line-61">            poseObservations.add(</span>
+<span class="source-line-no">062</span><span id="line-62">                    new PoseObservation(</span>
+<span class="source-line-no">063</span><span id="line-63">                            // Timestamp, based on server timestamp of publish and latency</span>
+<span class="source-line-no">064</span><span id="line-64">                            rawSample.ntTimestampMicros * 1.0e-6</span>
+<span class="source-line-no">065</span><span id="line-65">                                    - rawSample.timestampMillis * 1.0e-3,</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">                            // 3D pose estimate</span>
+<span class="source-line-no">068</span><span id="line-68">                            megaTagMode == MegaTagMode.MEGATAG_1</span>
+<span class="source-line-no">069</span><span id="line-69">                                    ? rawSample.getRobotPose(PoseEstimateType.MT1_CENTERED)</span>
+<span class="source-line-no">070</span><span id="line-70">                                    : rawSample.getRobotPose(PoseEstimateType.MT2_CENTERED),</span>
+<span class="source-line-no">071</span><span id="line-71">                            ambiguity,</span>
+<span class="source-line-no">072</span><span id="line-72"></span>
+<span class="source-line-no">073</span><span id="line-73">                            // Tag count</span>
+<span class="source-line-no">074</span><span id="line-74">                            rawSample.fiducialTargets.length,</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">                            // Average tag distance</span>
+<span class="source-line-no">077</span><span id="line-77">                            rawSample.avgTagDistanceMeters,</span>
+<span class="source-line-no">078</span><span id="line-78"></span>
+<span class="source-line-no">079</span><span id="line-79">                            // Observation type</span>
+<span class="source-line-no">080</span><span id="line-80">                            megaTagMode == MegaTagMode.MEGATAG_1</span>
+<span class="source-line-no">081</span><span id="line-81">                                    ? PoseObservationType.MEGATAG_1</span>
+<span class="source-line-no">082</span><span id="line-82">                                    : PoseObservationType.MEGATAG_2));</span>
 <span class="source-line-no">083</span><span id="line-83"></span>
-<span class="source-line-no">084</span><span id="line-84">                            // Average tag distance</span>
-<span class="source-line-no">085</span><span id="line-85">                            rawSample.avgTagDistanceMeters,</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">                            // Observation type</span>
-<span class="source-line-no">088</span><span id="line-88">                            megaTagMode == MegaTagMode.MEGATAG_1</span>
-<span class="source-line-no">089</span><span id="line-89">                                    ? PoseObservationType.MEGATAG_1</span>
-<span class="source-line-no">090</span><span id="line-90">                                    : PoseObservationType.MEGATAG_2));</span>
-<span class="source-line-no">091</span><span id="line-91">        }</span>
-<span class="source-line-no">092</span><span id="line-92"></span>
-<span class="source-line-no">093</span><span id="line-93">        // Save pose observations to inputs object</span>
-<span class="source-line-no">094</span><span id="line-94">        inputs.poseObservations = new PoseObservation[poseObservations.size()];</span>
-<span class="source-line-no">095</span><span id="line-95">        for (int i = 0; i &lt; poseObservations.size(); i++) {</span>
-<span class="source-line-no">096</span><span id="line-96">            inputs.poseObservations[i] = poseObservations.get(i);</span>
-<span class="source-line-no">097</span><span id="line-97">        }</span>
-<span class="source-line-no">098</span><span id="line-98"></span>
-<span class="source-line-no">099</span><span id="line-99">        // Save tag IDs to inputs objects</span>
-<span class="source-line-no">100</span><span id="line-100">        inputs.tagIds = new int[tagIds.size()];</span>
-<span class="source-line-no">101</span><span id="line-101">        int i = 0;</span>
-<span class="source-line-no">102</span><span id="line-102">        for (int id : tagIds) {</span>
-<span class="source-line-no">103</span><span id="line-103">            inputs.tagIds[i++] = id;</span>
-<span class="source-line-no">104</span><span id="line-104">        }</span>
-<span class="source-line-no">105</span><span id="line-105">    }</span>
-<span class="source-line-no">106</span><span id="line-106"></span>
-<span class="source-line-no">107</span><span id="line-107">    @Override</span>
-<span class="source-line-no">108</span><span id="line-108">    public void applyOutputs(VisionIOOutputs outputs) {</span>
-<span class="source-line-no">109</span><span id="line-109">        camera.setPipelineIndex(outputs.pipeline);</span>
-<span class="source-line-no">110</span><span id="line-110"></span>
-<span class="source-line-no">111</span><span id="line-111">        this.megaTagMode = outputs.megaTagMode;</span>
-<span class="source-line-no">112</span><span id="line-112"></span>
-<span class="source-line-no">113</span><span id="line-113">        camera.setFiducialIDFiltersOverride(outputs.aprilTagAllowlist);</span>
-<span class="source-line-no">114</span><span id="line-114">        camera.setIMUMode(outputs.imuMode);</span>
-<span class="source-line-no">115</span><span id="line-115">    }</span>
-<span class="source-line-no">116</span><span id="line-116">}</span>
+<span class="source-line-no">084</span><span id="line-84">            // queue is oldest first, so these end up holding the newest stuff</span>
+<span class="source-line-no">085</span><span id="line-85"></span>
+<span class="source-line-no">086</span><span id="line-86">            // Update target observation</span>
+<span class="source-line-no">087</span><span id="line-87">            inputs.latestTargetObservation =</span>
+<span class="source-line-no">088</span><span id="line-88">                    new TargetObservation(</span>
+<span class="source-line-no">089</span><span id="line-89">                            Rotation2d.fromDegrees(rawSample.txDegrees),</span>
+<span class="source-line-no">090</span><span id="line-90">                            Rotation2d.fromDegrees(rawSample.tyDegrees));</span>
+<span class="source-line-no">091</span><span id="line-91"></span>
+<span class="source-line-no">092</span><span id="line-92">            inputs.currentPipeline =</span>
+<span class="source-line-no">093</span><span id="line-93">                    (int) rawSample.pipelineIndex; // why is it stored as a double what</span>
+<span class="source-line-no">094</span><span id="line-94">        }</span>
+<span class="source-line-no">095</span><span id="line-95"></span>
+<span class="source-line-no">096</span><span id="line-96">        // Save pose observations to inputs object</span>
+<span class="source-line-no">097</span><span id="line-97">        inputs.poseObservations = new PoseObservation[poseObservations.size()];</span>
+<span class="source-line-no">098</span><span id="line-98">        for (int i = 0; i &lt; poseObservations.size(); i++) {</span>
+<span class="source-line-no">099</span><span id="line-99">            inputs.poseObservations[i] = poseObservations.get(i);</span>
+<span class="source-line-no">100</span><span id="line-100">        }</span>
+<span class="source-line-no">101</span><span id="line-101"></span>
+<span class="source-line-no">102</span><span id="line-102">        // Save tag IDs to inputs objects</span>
+<span class="source-line-no">103</span><span id="line-103">        inputs.tagIds = new int[tagIds.size()];</span>
+<span class="source-line-no">104</span><span id="line-104">        int i = 0;</span>
+<span class="source-line-no">105</span><span id="line-105">        for (int id : tagIds) {</span>
+<span class="source-line-no">106</span><span id="line-106">            inputs.tagIds[i++] = id;</span>
+<span class="source-line-no">107</span><span id="line-107">        }</span>
+<span class="source-line-no">108</span><span id="line-108">    }</span>
+<span class="source-line-no">109</span><span id="line-109"></span>
+<span class="source-line-no">110</span><span id="line-110">    @Override</span>
+<span class="source-line-no">111</span><span id="line-111">    public void applyOutputs(VisionIOOutputs outputs) {</span>
+<span class="source-line-no">112</span><span id="line-112">        camera.setPipelineIndex(outputs.pipeline);</span>
+<span class="source-line-no">113</span><span id="line-113"></span>
+<span class="source-line-no">114</span><span id="line-114">        this.megaTagMode = outputs.megaTagMode;</span>
+<span class="source-line-no">115</span><span id="line-115"></span>
+<span class="source-line-no">116</span><span id="line-116">        camera.setFiducialIdFiltersOverride(outputs.aprilTagAllowlist);</span>
+<span class="source-line-no">117</span><span id="line-117">        camera.setIMUMode(outputs.imuMode);</span>
+<span class="source-line-no">118</span><span id="line-118">    }</span>
+<span class="source-line-no">119</span><span id="line-119">}</span>
 
 
 

@@ -12,7 +12,7 @@
 <script type="text/javascript" src="script-files/script.js"></script>
 <script type="text/javascript" src="script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798401549854" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798471006816" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
 <body class="index-page">
 <script type="text/javascript">const pathtoroot = "./";
 loadScripts(document, 'script');</script>
@@ -831,8 +831,8 @@ subsystem.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalSettings.EnabledSubsystems.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">GlobalSettings.EnabledSubsystems</a> - Interface in <a href="com/stuypulse/robot/constants/package-summary.html">com.stuypulse.robot.constants</a></dt>
 <dd>
-<div class="block">Uses a <code>LoggedNetworkBoolean</code> for each subsystem to add subsystem toggling
-functionality from external dashboards.</div>
+<div class="block">Uses a <code>TunableBoolean</code> for each subsystem to add subsystem toggling functionality from
+external dashboards.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html" class="type-name-link" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a> - Enum Class in <a href="com/stuypulse/robot/constants/package-summary.html">com.stuypulse.robot.constants</a></dt>
 <dd>&nbsp;</dd>
@@ -1450,17 +1450,17 @@ the value.</div>
 <dd>
 <div class="block">Registers this routine with <a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes"><code>AutonOpMode</code></a>'s internal chooser.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/Auton.html#register(org.littletonrobotics.junction.networktables.LoggedNetworkChooser)" class="member-name-link">register(LoggedNetworkChooser)</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/Auton.html" title="class in com.stuypulse.robot.util.auton">Auton</a></dt>
+<dt><a href="com/stuypulse/robot/util/auton/Auton.html#register(org.wpilib.tunable.Selectable)" class="member-name-link">register(Selectable)</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/Auton.html" title="class in com.stuypulse.robot.util.auton">Auton</a></dt>
 <dd>
-<div class="block">Adds this routine to a <code>LoggedNetworkChooser</code>.</div>
+<div class="block">Adds this routine to a <code>Selectable</code>.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/util/auton/Auton.html#registerDefault()" class="member-name-link">registerDefault()</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/Auton.html" title="class in com.stuypulse.robot.util.auton">Auton</a></dt>
 <dd>
 <div class="block">Registers this routine as the default with <a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes"><code>AutonOpMode</code></a>'s internal chooser.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/util/auton/Auton.html#registerDefault(org.littletonrobotics.junction.networktables.LoggedNetworkChooser)" class="member-name-link">registerDefault(LoggedNetworkChooser)</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/Auton.html" title="class in com.stuypulse.robot.util.auton">Auton</a></dt>
+<dt><a href="com/stuypulse/robot/util/auton/Auton.html#registerDefault(org.wpilib.tunable.Selectable)" class="member-name-link">registerDefault(Selectable)</a> - Method in class com.stuypulse.robot.util.auton.<a href="com/stuypulse/robot/util/auton/Auton.html" title="class in com.stuypulse.robot.util.auton">Auton</a></dt>
 <dd>
-<div class="block">Adds this routine to a <code>LoggedNetworkChooser</code> as its default option.</div>
+<div class="block">Adds this routine to a <code>Selectable</code> as its default option.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/PhoenixOdometryThread.html#registerSignal(com.ctre.phoenix6.StatusSignal)" class="member-name-link">registerSignal(StatusSignal)</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/PhoenixOdometryThread.html" title="class in com.stuypulse.robot.subsystems.swerve">PhoenixOdometryThread</a></dt>
 <dd>
@@ -1547,11 +1547,13 @@ the value.</div>
 </dl>
 <h2 class="title" id="I:S">S</h2>
 <dl class="index">
+<dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#selectablePublishError" class="member-name-link">selectablePublishError</a> - Static variable in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#setAprilTagAllowlist(int%5B%5D)" class="member-name-link">setAprilTagAllowlist(int[])</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>
 <div class="block">Sets the AprilTag allowlist for all cameras via a command.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#setAuto(com.stuypulse.robot.util.auton.Auton)" class="member-name-link">setAuto(Auton)</a> - Method in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
+<dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#setAuto(java.lang.String,com.stuypulse.robot.util.auton.Auton)" class="member-name-link">setAuto(String, Auton)</a> - Method in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/AsymmetricDebouncer.html#setDebounceTime(double,double)" class="member-name-link">setDebounceTime(double, double)</a> - Method in class com.stuypulse.robot.util.<a href="com/stuypulse/robot/util/AsymmetricDebouncer.html" title="class in com.stuypulse.robot.util">AsymmetricDebouncer</a></dt>
 <dd>

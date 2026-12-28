@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.swerve, class: ModuleIOTalonFXS">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798401549862" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798471006864" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -19,7 +19,7 @@
 <span class="source-line-no">006</span><span id="line-6"></span>
 <span class="source-line-no">007</span><span id="line-7">import org.wpilib.math.filter.Debouncer;</span>
 <span class="source-line-no">008</span><span id="line-8">import org.wpilib.math.geometry.Rotation2d;</span>
-<span class="source-line-no">009</span><span id="line-9">import org.wpilib.math.util.Units;</span>
+<span class="source-line-no">009</span><span id="line-9">import org.wpilib.math.util.UnitConversions;</span>
 <span class="source-line-no">010</span><span id="line-10">import org.wpilib.units.measure.Angle;</span>
 <span class="source-line-no">011</span><span id="line-11">import org.wpilib.units.measure.AngularVelocity;</span>
 <span class="source-line-no">012</span><span id="line-12">import org.wpilib.units.measure.Current;</span>
@@ -220,59 +220,62 @@
 <span class="source-line-no">207</span><span id="line-207"></span>
 <span class="source-line-no">208</span><span id="line-208">        // Update drive inputs</span>
 <span class="source-line-no">209</span><span id="line-209">        inputs.driveConnected = driveConnectedDebounce.calculate(driveStatus.isOK());</span>
-<span class="source-line-no">210</span><span id="line-210">        inputs.drivePositionRad = Units.rotationsToRadians(drivePosition.getValueAsDouble());</span>
-<span class="source-line-no">211</span><span id="line-211">        inputs.driveVelocityRadPerSec = Units.rotationsToRadians(driveVelocity.getValueAsDouble());</span>
-<span class="source-line-no">212</span><span id="line-212">        inputs.driveAppliedVolts = driveAppliedVolts.getValueAsDouble();</span>
-<span class="source-line-no">213</span><span id="line-213">        inputs.driveCurrentAmps = driveCurrent.getValueAsDouble();</span>
-<span class="source-line-no">214</span><span id="line-214"></span>
-<span class="source-line-no">215</span><span id="line-215">        // Update turn inputs</span>
-<span class="source-line-no">216</span><span id="line-216">        inputs.turnConnected = turnConnectedDebounce.calculate(turnStatus.isOK());</span>
-<span class="source-line-no">217</span><span id="line-217">        inputs.turnEncoderConnected =</span>
-<span class="source-line-no">218</span><span id="line-218">                turnEncoderConnectedDebounce.calculate(turnEncoderStatus.isOK());</span>
-<span class="source-line-no">219</span><span id="line-219">        inputs.turnAbsolutePosition =</span>
-<span class="source-line-no">220</span><span id="line-220">                Rotation2d.fromRotations(turnAbsolutePosition.getValueAsDouble());</span>
-<span class="source-line-no">221</span><span id="line-221">        inputs.turnPosition = Rotation2d.fromRotations(turnPosition.getValueAsDouble());</span>
-<span class="source-line-no">222</span><span id="line-222">        inputs.turnVelocityRadPerSec = Units.rotationsToRadians(turnVelocity.getValueAsDouble());</span>
-<span class="source-line-no">223</span><span id="line-223">        inputs.turnAppliedVolts = turnAppliedVolts.getValueAsDouble();</span>
-<span class="source-line-no">224</span><span id="line-224">        inputs.turnCurrentAmps = turnCurrent.getValueAsDouble();</span>
-<span class="source-line-no">225</span><span id="line-225"></span>
-<span class="source-line-no">226</span><span id="line-226">        // Update odometry inputs</span>
-<span class="source-line-no">227</span><span id="line-227">        inputs.odometryTimestamps =</span>
-<span class="source-line-no">228</span><span id="line-228">                timestampQueue.stream().mapToDouble((Double value) -&gt; value).toArray();</span>
-<span class="source-line-no">229</span><span id="line-229">        inputs.odometryDrivePositionsRad =</span>
-<span class="source-line-no">230</span><span id="line-230">                drivePositionQueue.stream()</span>
-<span class="source-line-no">231</span><span id="line-231">                        .mapToDouble((Double value) -&gt; Units.rotationsToRadians(value))</span>
-<span class="source-line-no">232</span><span id="line-232">                        .toArray();</span>
-<span class="source-line-no">233</span><span id="line-233">        inputs.odometryTurnPositions =</span>
-<span class="source-line-no">234</span><span id="line-234">                turnPositionQueue.stream()</span>
-<span class="source-line-no">235</span><span id="line-235">                        .map((Double value) -&gt; Rotation2d.fromRotations(value))</span>
-<span class="source-line-no">236</span><span id="line-236">                        .toArray(Rotation2d[]::new);</span>
-<span class="source-line-no">237</span><span id="line-237">        timestampQueue.clear();</span>
-<span class="source-line-no">238</span><span id="line-238">        drivePositionQueue.clear();</span>
-<span class="source-line-no">239</span><span id="line-239">        turnPositionQueue.clear();</span>
-<span class="source-line-no">240</span><span id="line-240">    }</span>
-<span class="source-line-no">241</span><span id="line-241"></span>
-<span class="source-line-no">242</span><span id="line-242">    @Override</span>
-<span class="source-line-no">243</span><span id="line-243">    public void setDriveOpenLoop(double output) {</span>
-<span class="source-line-no">244</span><span id="line-244">        driveTalon.setControl(voltageRequest.withOutput(output));</span>
-<span class="source-line-no">245</span><span id="line-245">    }</span>
-<span class="source-line-no">246</span><span id="line-246"></span>
-<span class="source-line-no">247</span><span id="line-247">    @Override</span>
-<span class="source-line-no">248</span><span id="line-248">    public void setTurnOpenLoop(double output) {</span>
-<span class="source-line-no">249</span><span id="line-249">        turnTalon.setControl(voltageRequest.withOutput(output));</span>
-<span class="source-line-no">250</span><span id="line-250">    }</span>
-<span class="source-line-no">251</span><span id="line-251"></span>
-<span class="source-line-no">252</span><span id="line-252">    @Override</span>
-<span class="source-line-no">253</span><span id="line-253">    public void setDriveVelocity(double velocityRadPerSec) {</span>
-<span class="source-line-no">254</span><span id="line-254">        double velocityRotPerSec = Units.radiansToRotations(velocityRadPerSec);</span>
-<span class="source-line-no">255</span><span id="line-255">        driveTalon.setControl(velocityVoltageRequest.withVelocity(velocityRotPerSec));</span>
-<span class="source-line-no">256</span><span id="line-256">    }</span>
-<span class="source-line-no">257</span><span id="line-257"></span>
-<span class="source-line-no">258</span><span id="line-258">    @Override</span>
-<span class="source-line-no">259</span><span id="line-259">    public void setTurnPosition(Rotation2d rotation) {</span>
-<span class="source-line-no">260</span><span id="line-260">        turnTalon.setControl(positionVoltageRequest.withPosition(rotation.getRotations()));</span>
-<span class="source-line-no">261</span><span id="line-261">    }</span>
-<span class="source-line-no">262</span><span id="line-262">}</span>
+<span class="source-line-no">210</span><span id="line-210">        inputs.drivePositionRad =</span>
+<span class="source-line-no">211</span><span id="line-211">                UnitConversions.rotationsToRadians(drivePosition.getValueAsDouble());</span>
+<span class="source-line-no">212</span><span id="line-212">        inputs.driveVelocityRadPerSec =</span>
+<span class="source-line-no">213</span><span id="line-213">                UnitConversions.rotationsToRadians(driveVelocity.getValueAsDouble());</span>
+<span class="source-line-no">214</span><span id="line-214">        inputs.driveAppliedVolts = driveAppliedVolts.getValueAsDouble();</span>
+<span class="source-line-no">215</span><span id="line-215">        inputs.driveCurrentAmps = driveCurrent.getValueAsDouble();</span>
+<span class="source-line-no">216</span><span id="line-216"></span>
+<span class="source-line-no">217</span><span id="line-217">        // Update turn inputs</span>
+<span class="source-line-no">218</span><span id="line-218">        inputs.turnConnected = turnConnectedDebounce.calculate(turnStatus.isOK());</span>
+<span class="source-line-no">219</span><span id="line-219">        inputs.turnEncoderConnected =</span>
+<span class="source-line-no">220</span><span id="line-220">                turnEncoderConnectedDebounce.calculate(turnEncoderStatus.isOK());</span>
+<span class="source-line-no">221</span><span id="line-221">        inputs.turnAbsolutePosition =</span>
+<span class="source-line-no">222</span><span id="line-222">                Rotation2d.fromRotations(turnAbsolutePosition.getValueAsDouble());</span>
+<span class="source-line-no">223</span><span id="line-223">        inputs.turnPosition = Rotation2d.fromRotations(turnPosition.getValueAsDouble());</span>
+<span class="source-line-no">224</span><span id="line-224">        inputs.turnVelocityRadPerSec =</span>
+<span class="source-line-no">225</span><span id="line-225">                UnitConversions.rotationsToRadians(turnVelocity.getValueAsDouble());</span>
+<span class="source-line-no">226</span><span id="line-226">        inputs.turnAppliedVolts = turnAppliedVolts.getValueAsDouble();</span>
+<span class="source-line-no">227</span><span id="line-227">        inputs.turnCurrentAmps = turnCurrent.getValueAsDouble();</span>
+<span class="source-line-no">228</span><span id="line-228"></span>
+<span class="source-line-no">229</span><span id="line-229">        // Update odometry inputs</span>
+<span class="source-line-no">230</span><span id="line-230">        inputs.odometryTimestamps =</span>
+<span class="source-line-no">231</span><span id="line-231">                timestampQueue.stream().mapToDouble((Double value) -&gt; value).toArray();</span>
+<span class="source-line-no">232</span><span id="line-232">        inputs.odometryDrivePositionsRad =</span>
+<span class="source-line-no">233</span><span id="line-233">                drivePositionQueue.stream()</span>
+<span class="source-line-no">234</span><span id="line-234">                        .mapToDouble((Double value) -&gt; UnitConversions.rotationsToRadians(value))</span>
+<span class="source-line-no">235</span><span id="line-235">                        .toArray();</span>
+<span class="source-line-no">236</span><span id="line-236">        inputs.odometryTurnPositions =</span>
+<span class="source-line-no">237</span><span id="line-237">                turnPositionQueue.stream()</span>
+<span class="source-line-no">238</span><span id="line-238">                        .map((Double value) -&gt; Rotation2d.fromRotations(value))</span>
+<span class="source-line-no">239</span><span id="line-239">                        .toArray(Rotation2d[]::new);</span>
+<span class="source-line-no">240</span><span id="line-240">        timestampQueue.clear();</span>
+<span class="source-line-no">241</span><span id="line-241">        drivePositionQueue.clear();</span>
+<span class="source-line-no">242</span><span id="line-242">        turnPositionQueue.clear();</span>
+<span class="source-line-no">243</span><span id="line-243">    }</span>
+<span class="source-line-no">244</span><span id="line-244"></span>
+<span class="source-line-no">245</span><span id="line-245">    @Override</span>
+<span class="source-line-no">246</span><span id="line-246">    public void setDriveOpenLoop(double output) {</span>
+<span class="source-line-no">247</span><span id="line-247">        driveTalon.setControl(voltageRequest.withOutput(output));</span>
+<span class="source-line-no">248</span><span id="line-248">    }</span>
+<span class="source-line-no">249</span><span id="line-249"></span>
+<span class="source-line-no">250</span><span id="line-250">    @Override</span>
+<span class="source-line-no">251</span><span id="line-251">    public void setTurnOpenLoop(double output) {</span>
+<span class="source-line-no">252</span><span id="line-252">        turnTalon.setControl(voltageRequest.withOutput(output));</span>
+<span class="source-line-no">253</span><span id="line-253">    }</span>
+<span class="source-line-no">254</span><span id="line-254"></span>
+<span class="source-line-no">255</span><span id="line-255">    @Override</span>
+<span class="source-line-no">256</span><span id="line-256">    public void setDriveVelocity(double velocityRadPerSec) {</span>
+<span class="source-line-no">257</span><span id="line-257">        double velocityRotPerSec = UnitConversions.radiansToRotations(velocityRadPerSec);</span>
+<span class="source-line-no">258</span><span id="line-258">        driveTalon.setControl(velocityVoltageRequest.withVelocity(velocityRotPerSec));</span>
+<span class="source-line-no">259</span><span id="line-259">    }</span>
+<span class="source-line-no">260</span><span id="line-260"></span>
+<span class="source-line-no">261</span><span id="line-261">    @Override</span>
+<span class="source-line-no">262</span><span id="line-262">    public void setTurnPosition(Rotation2d rotation) {</span>
+<span class="source-line-no">263</span><span id="line-263">        turnTalon.setControl(positionVoltageRequest.withPosition(rotation.getRotations()));</span>
+<span class="source-line-no">264</span><span id="line-264">    }</span>
+<span class="source-line-no">265</span><span id="line-265">}</span>
 
 
 

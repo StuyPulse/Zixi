@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.swerve, class: ModuleIOSim">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798401549862" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798471006861" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -21,7 +21,7 @@
 <span class="source-line-no">008</span><span id="line-8">import org.wpilib.math.geometry.Rotation2d;</span>
 <span class="source-line-no">009</span><span id="line-9">import org.wpilib.math.system.DCMotor;</span>
 <span class="source-line-no">010</span><span id="line-10">import org.wpilib.math.system.Models;</span>
-<span class="source-line-no">011</span><span id="line-11">import org.wpilib.math.util.Units;</span>
+<span class="source-line-no">011</span><span id="line-11">import org.wpilib.math.util.UnitConversions;</span>
 <span class="source-line-no">012</span><span id="line-12">import org.wpilib.simulation.DCMotorSim;</span>
 <span class="source-line-no">013</span><span id="line-13">import org.wpilib.system.Timer;</span>
 <span class="source-line-no">014</span><span id="line-14"></span>
@@ -41,38 +41,38 @@
 <span class="source-line-no">028</span><span id="line-28">    private static final double DRIVE_KS = 0.0;</span>
 <span class="source-line-no">029</span><span id="line-29">    private static final double DRIVE_KV_ROT =</span>
 <span class="source-line-no">030</span><span id="line-30">            0.91035; // Same units as TunerConstants: (volt * secs) / rotation</span>
-<span class="source-line-no">031</span><span id="line-31">    private static final double DRIVE_KV = 1.0 / Units.rotationsToRadians(1.0 / DRIVE_KV_ROT);</span>
-<span class="source-line-no">032</span><span id="line-32">    private static final double TURN_KP = 8.0;</span>
-<span class="source-line-no">033</span><span id="line-33">    private static final double TURN_KD = 0.0;</span>
-<span class="source-line-no">034</span><span id="line-34">    private static final DCMotor DRIVE_GEARBOX = DCMotor.getKrakenX60Foc(1);</span>
-<span class="source-line-no">035</span><span id="line-35">    private static final DCMotor TURN_GEARBOX = DCMotor.getKrakenX60Foc(1);</span>
-<span class="source-line-no">036</span><span id="line-36"></span>
-<span class="source-line-no">037</span><span id="line-37">    private final DCMotorSim driveSim;</span>
-<span class="source-line-no">038</span><span id="line-38">    private final DCMotorSim turnSim;</span>
-<span class="source-line-no">039</span><span id="line-39"></span>
-<span class="source-line-no">040</span><span id="line-40">    private boolean driveClosedLoop = false;</span>
-<span class="source-line-no">041</span><span id="line-41">    private boolean turnClosedLoop = false;</span>
-<span class="source-line-no">042</span><span id="line-42">    private PIDController driveController = new PIDController(DRIVE_KP, 0, DRIVE_KD);</span>
-<span class="source-line-no">043</span><span id="line-43">    private PIDController turnController = new PIDController(TURN_KP, 0, TURN_KD);</span>
-<span class="source-line-no">044</span><span id="line-44">    private double driveFFVolts = 0.0;</span>
-<span class="source-line-no">045</span><span id="line-45">    private double driveAppliedVolts = 0.0;</span>
-<span class="source-line-no">046</span><span id="line-46">    private double turnAppliedVolts = 0.0;</span>
-<span class="source-line-no">047</span><span id="line-47"></span>
-<span class="source-line-no">048</span><span id="line-48">    public ModuleIOSim(</span>
-<span class="source-line-no">049</span><span id="line-49">            SwerveModuleConstants&lt;TalonFXConfiguration, TalonFXConfiguration, CANcoderConfiguration&gt;</span>
-<span class="source-line-no">050</span><span id="line-50">                    constants) {</span>
-<span class="source-line-no">051</span><span id="line-51">        // Create drive and turn sim models</span>
-<span class="source-line-no">052</span><span id="line-52">        driveSim =</span>
-<span class="source-line-no">053</span><span id="line-53">                new DCMotorSim(</span>
-<span class="source-line-no">054</span><span id="line-54">                        Models.singleJointedArmFromPhysicalConstants( // Recommended model by</span>
-<span class="source-line-no">055</span><span id="line-55">                                // documentation</span>
+<span class="source-line-no">031</span><span id="line-31">    private static final double DRIVE_KV =</span>
+<span class="source-line-no">032</span><span id="line-32">            1.0 / UnitConversions.rotationsToRadians(1.0 / DRIVE_KV_ROT);</span>
+<span class="source-line-no">033</span><span id="line-33">    private static final double TURN_KP = 8.0;</span>
+<span class="source-line-no">034</span><span id="line-34">    private static final double TURN_KD = 0.0;</span>
+<span class="source-line-no">035</span><span id="line-35">    private static final DCMotor DRIVE_GEARBOX = DCMotor.getKrakenX60Foc(1);</span>
+<span class="source-line-no">036</span><span id="line-36">    private static final DCMotor TURN_GEARBOX = DCMotor.getKrakenX60Foc(1);</span>
+<span class="source-line-no">037</span><span id="line-37"></span>
+<span class="source-line-no">038</span><span id="line-38">    private final DCMotorSim driveSim;</span>
+<span class="source-line-no">039</span><span id="line-39">    private final DCMotorSim turnSim;</span>
+<span class="source-line-no">040</span><span id="line-40"></span>
+<span class="source-line-no">041</span><span id="line-41">    private boolean driveClosedLoop = false;</span>
+<span class="source-line-no">042</span><span id="line-42">    private boolean turnClosedLoop = false;</span>
+<span class="source-line-no">043</span><span id="line-43">    private PIDController driveController = new PIDController(DRIVE_KP, 0, DRIVE_KD);</span>
+<span class="source-line-no">044</span><span id="line-44">    private PIDController turnController = new PIDController(TURN_KP, 0, TURN_KD);</span>
+<span class="source-line-no">045</span><span id="line-45">    private double driveFFVolts = 0.0;</span>
+<span class="source-line-no">046</span><span id="line-46">    private double driveAppliedVolts = 0.0;</span>
+<span class="source-line-no">047</span><span id="line-47">    private double turnAppliedVolts = 0.0;</span>
+<span class="source-line-no">048</span><span id="line-48"></span>
+<span class="source-line-no">049</span><span id="line-49">    public ModuleIOSim(</span>
+<span class="source-line-no">050</span><span id="line-50">            SwerveModuleConstants&lt;TalonFXConfiguration, TalonFXConfiguration, CANcoderConfiguration&gt;</span>
+<span class="source-line-no">051</span><span id="line-51">                    constants) {</span>
+<span class="source-line-no">052</span><span id="line-52">        // Create drive and turn sim models</span>
+<span class="source-line-no">053</span><span id="line-53">        driveSim =</span>
+<span class="source-line-no">054</span><span id="line-54">                new DCMotorSim(</span>
+<span class="source-line-no">055</span><span id="line-55">                        Models.angularPositionFromPhysicalConstants(</span>
 <span class="source-line-no">056</span><span id="line-56">                                DRIVE_GEARBOX,</span>
 <span class="source-line-no">057</span><span id="line-57">                                constants.DriveInertia,</span>
 <span class="source-line-no">058</span><span id="line-58">                                constants.DriveMotorGearRatio),</span>
 <span class="source-line-no">059</span><span id="line-59">                        DRIVE_GEARBOX);</span>
 <span class="source-line-no">060</span><span id="line-60">        turnSim =</span>
 <span class="source-line-no">061</span><span id="line-61">                new DCMotorSim(</span>
-<span class="source-line-no">062</span><span id="line-62">                        Models.singleJointedArmFromPhysicalConstants(</span>
+<span class="source-line-no">062</span><span id="line-62">                        Models.angularPositionFromPhysicalConstants(</span>
 <span class="source-line-no">063</span><span id="line-63">                                TURN_GEARBOX,</span>
 <span class="source-line-no">064</span><span id="line-64">                                constants.SteerInertia,</span>
 <span class="source-line-no">065</span><span id="line-65">                                constants.SteerMotorGearRatio),</span>
@@ -108,7 +108,7 @@
 <span class="source-line-no">095</span><span id="line-95">        inputs.drivePositionRad = driveSim.getAngularPosition();</span>
 <span class="source-line-no">096</span><span id="line-96">        inputs.driveVelocityRadPerSec = driveSim.getAngularVelocity();</span>
 <span class="source-line-no">097</span><span id="line-97">        inputs.driveAppliedVolts = driveAppliedVolts;</span>
-<span class="source-line-no">098</span><span id="line-98">        inputs.driveCurrentAmps = Math.abs(driveSim.getCurrentDraw());</span>
+<span class="source-line-no">098</span><span id="line-98">        inputs.driveCurrentAmps = Math.abs(driveSim.getSupplyCurrent());</span>
 <span class="source-line-no">099</span><span id="line-99"></span>
 <span class="source-line-no">100</span><span id="line-100">        // Update turn inputs</span>
 <span class="source-line-no">101</span><span id="line-101">        inputs.turnConnected = true;</span>
@@ -117,7 +117,7 @@
 <span class="source-line-no">104</span><span id="line-104">        inputs.turnPosition = new Rotation2d(turnSim.getAngularPosition());</span>
 <span class="source-line-no">105</span><span id="line-105">        inputs.turnVelocityRadPerSec = turnSim.getAngularVelocity();</span>
 <span class="source-line-no">106</span><span id="line-106">        inputs.turnAppliedVolts = turnAppliedVolts;</span>
-<span class="source-line-no">107</span><span id="line-107">        inputs.turnCurrentAmps = Math.abs(turnSim.getCurrentDraw());</span>
+<span class="source-line-no">107</span><span id="line-107">        inputs.turnCurrentAmps = Math.abs(turnSim.getSupplyCurrent());</span>
 <span class="source-line-no">108</span><span id="line-108"></span>
 <span class="source-line-no">109</span><span id="line-109">        // Update odometry inputs (50Hz because high-frequency odometry in sim doesn't</span>
 <span class="source-line-no">110</span><span id="line-110">        // matter)</span>

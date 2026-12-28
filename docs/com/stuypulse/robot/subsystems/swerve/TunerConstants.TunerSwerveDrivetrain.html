@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798401549843" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798471006524" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -73,7 +73,7 @@ loadScripts(document, 'script');</script>
 <h1 title="Class TunerConstants.TunerSwerveDrivetrain" class="title">Class TunerConstants.TunerSwerveDrivetrain</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
-<div class="inheritance">com.ctre.phoenix6.swerve.SwerveDrivetrain&lt;com.ctre.phoenix6.hardware.TalonFX, com.ctre.phoenix6.hardware.TalonFX, com.ctre.phoenix6.hardware.CANcoder&gt;
+<div class="inheritance">com.ctre.phoenix6.swerve.SwerveDrivetrain&lt;com.ctre.phoenix6.hardware.TalonFX, com.ctre.phoenix6.hardware.TalonFX, com.ctre.phoenix6.hardware.CANcoder, com.ctre.phoenix6.hardware.Pigeon2&gt;
 <div class="inheritance">com.stuypulse.robot.subsystems.swerve.TunerConstants.TunerSwerveDrivetrain</div>
 </div>
 </div>
@@ -89,7 +89,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public static class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.html#line-259">TunerConstants.TunerSwerveDrivetrain</a></span>
-<span class="extends-implements">extends com.ctre.phoenix6.swerve.SwerveDrivetrain&lt;com.ctre.phoenix6.hardware.TalonFX, com.ctre.phoenix6.hardware.TalonFX, com.ctre.phoenix6.hardware.CANcoder&gt;</span></div>
+<span class="extends-implements">extends com.ctre.phoenix6.swerve.SwerveDrivetrain&lt;com.ctre.phoenix6.hardware.TalonFX, com.ctre.phoenix6.hardware.TalonFX, com.ctre.phoenix6.hardware.CANcoder, com.ctre.phoenix6.hardware.Pigeon2&gt;</span></div>
 <div class="block">Swerve Drive class utilizing CTR Electronics' Phoenix 6 API with the selected device types.</div>
 </div>
 </section>
@@ -121,13 +121,13 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,double,com.ctre.phoenix6.swerve.SwerveModuleConstants...)" class="member-name-link">TunerSwerveDrivetrain</a><wbr>(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,double,com.ctre.phoenix6.swerve.SwerveModuleConstants...)" class="member-name-link">TunerSwerveDrivetrain</a><wbr>(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&lt;com.ctre.phoenix6.configs.Pigeon2Configuration&gt;&nbsp;drivetrainConstants,
  double&nbsp;odometryUpdateFrequency,
  com.ctre.phoenix6.swerve.SwerveModuleConstants&lt;?,<wbr>?,<wbr>?&gt;...&nbsp;modules)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Constructs a CTRE SwerveDrivetrain using the specified constants.</div>
 </div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,double,org.wpilib.math.linalg.Matrix,org.wpilib.math.linalg.Matrix,com.ctre.phoenix6.swerve.SwerveModuleConstants...)" class="member-name-link">TunerSwerveDrivetrain</a><wbr>(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,double,org.wpilib.math.linalg.Matrix,org.wpilib.math.linalg.Matrix,com.ctre.phoenix6.swerve.SwerveModuleConstants...)" class="member-name-link">TunerSwerveDrivetrain</a><wbr>(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&lt;com.ctre.phoenix6.configs.Pigeon2Configuration&gt;&nbsp;drivetrainConstants,
  double&nbsp;odometryUpdateFrequency,
  org.wpilib.math.linalg.Matrix&lt;org.wpilib.math.numbers.N3, org.wpilib.math.numbers.N1&gt;&nbsp;odometryStandardDeviation,
  org.wpilib.math.linalg.Matrix&lt;org.wpilib.math.numbers.N3, org.wpilib.math.numbers.N1&gt;&nbsp;visionStandardDeviation,
@@ -135,7 +135,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Constructs a CTRE SwerveDrivetrain using the specified constants.</div>
 </div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,com.ctre.phoenix6.swerve.SwerveModuleConstants...)" class="member-name-link">TunerSwerveDrivetrain</a><wbr>(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,com.ctre.phoenix6.swerve.SwerveModuleConstants...)" class="member-name-link">TunerSwerveDrivetrain</a><wbr>(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&lt;com.ctre.phoenix6.configs.Pigeon2Configuration&gt;&nbsp;drivetrainConstants,
  com.ctre.phoenix6.swerve.SwerveModuleConstants&lt;?,<wbr>?,<wbr>?&gt;...&nbsp;modules)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Constructs a CTRE SwerveDrivetrain using the specified constants.</div>
@@ -149,7 +149,7 @@ loadScripts(document, 'script');</script>
 <h2>Method Summary</h2>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-com.ctre.phoenix6.swerve.SwerveDrivetrain">Methods inherited from class&nbsp;com.ctre.phoenix6.swerve.SwerveDrivetrain</h3>
-<code>addVisionMeasurement, addVisionMeasurement, close, configNeutralMode, configNeutralMode, getKinematics, getModule, getModuleLocations, getModules, getOdometryFrequency, getOdometryFrequencyMeasure, getOdometryThread, getOperatorForwardDirection, getPigeon2, getRotation3d, getState, getStateCopy, isOdometryValid, isOnCANFD, optimizeBusUtilization, optimizeBusUtilization, optimizeBusUtilization, registerTelemetry, resetPose, resetRotation, resetTranslation, samplePoseAt, seedFieldCentric, seedFieldCentric, setControl, setOperatorForwardDirection, setStateStdDevs, setVisionMeasurementStdDevs, tareEverything, updateSimState</code></div>
+<code>addVisionMeasurement, addVisionMeasurement, close, configNeutralMode, configNeutralMode, getKinematics, getModule, getModuleLocations, getModules, getOdometryFrequency, getOdometryFrequencyMeasure, getOdometryThread, getOperatorForwardDirection, getPigeon, getQuaternion, getRotation3d, getState, getStateCopy, isOdometryValid, isOnCANFD, optimizeBusUtilization, optimizeBusUtilization, optimizeBusUtilization, registerTelemetry, resetPose, resetRotation, resetTranslation, samplePoseAt, seedFieldCentric, seedFieldCentric, setControl, setDriveDynamicCurrentLimits, setOperatorForwardDirection, setOperatorForwardDirectionCustom, setStateStdDevs, setVisionMeasurementStdDevs, tareEverything, updateSimState</code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -168,7 +168,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,com.ctre.phoenix6.swerve.SwerveModuleConstants...)">
 <h3>TunerSwerveDrivetrain</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-270">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-271">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&lt;com.ctre.phoenix6.configs.Pigeon2Configuration&gt;&nbsp;drivetrainConstants,
  com.ctre.phoenix6.swerve.SwerveModuleConstants&lt;?,<wbr>?,<wbr>?&gt;...&nbsp;modules)</span></div>
 <div class="block">Constructs a CTRE SwerveDrivetrain using the specified constants.
 
@@ -187,7 +187,7 @@ classes.</div>
 <section class="detail" id="&lt;init&gt;(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,double,com.ctre.phoenix6.swerve.SwerveModuleConstants...)">
 <h3>TunerSwerveDrivetrain</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-288">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-295">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&lt;com.ctre.phoenix6.configs.Pigeon2Configuration&gt;&nbsp;drivetrainConstants,
  double&nbsp;odometryUpdateFrequency,
  com.ctre.phoenix6.swerve.SwerveModuleConstants&lt;?,<wbr>?,<wbr>?&gt;...&nbsp;modules)</span></div>
 <div class="block">Constructs a CTRE SwerveDrivetrain using the specified constants.
@@ -209,7 +209,7 @@ classes.</div>
 <section class="detail" id="&lt;init&gt;(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,double,org.wpilib.math.linalg.Matrix,org.wpilib.math.linalg.Matrix,com.ctre.phoenix6.swerve.SwerveModuleConstants...)">
 <h3>TunerSwerveDrivetrain</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-317">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-325">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&lt;com.ctre.phoenix6.configs.Pigeon2Configuration&gt;&nbsp;drivetrainConstants,
  double&nbsp;odometryUpdateFrequency,
  org.wpilib.math.linalg.Matrix&lt;org.wpilib.math.numbers.N3, org.wpilib.math.numbers.N1&gt;&nbsp;odometryStandardDeviation,
  org.wpilib.math.linalg.Matrix&lt;org.wpilib.math.numbers.N3, org.wpilib.math.numbers.N1&gt;&nbsp;visionStandardDeviation,

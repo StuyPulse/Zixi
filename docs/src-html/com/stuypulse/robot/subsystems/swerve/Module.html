@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.swerve, class: Module">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798401549861" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798471006858" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -20,7 +20,7 @@
 <span class="source-line-no">007</span><span id="line-7">import org.wpilib.math.geometry.Rotation2d;</span>
 <span class="source-line-no">008</span><span id="line-8">import org.wpilib.math.kinematics.SwerveModulePosition;</span>
 <span class="source-line-no">009</span><span id="line-9">import org.wpilib.math.kinematics.SwerveModuleVelocity;</span>
-<span class="source-line-no">010</span><span id="line-10">import org.wpilib.math.util.Units;</span>
+<span class="source-line-no">010</span><span id="line-10">import org.wpilib.math.util.UnitConversions;</span>
 <span class="source-line-no">011</span><span id="line-11">import org.wpilib.util.Alert;</span>
 <span class="source-line-no">012</span><span id="line-12"></span>
 <span class="source-line-no">013</span><span id="line-13">import com.ctre.phoenix6.configs.CANcoderConfiguration;</span>
@@ -156,7 +156,7 @@
 <span class="source-line-no">143</span><span id="line-143"></span>
 <span class="source-line-no">144</span><span id="line-144">    /** Returns the module velocity in rotations/sec (Phoenix native units). */</span>
 <span class="source-line-no">145</span><span id="line-145">    public double getFFCharacterizationVelocity() {</span>
-<span class="source-line-no">146</span><span id="line-146">        return Units.radiansToRotations(inputs.driveVelocityRadPerSec);</span>
+<span class="source-line-no">146</span><span id="line-146">        return UnitConversions.radiansToRotations(inputs.driveVelocityRadPerSec);</span>
 <span class="source-line-no">147</span><span id="line-147">    }</span>
 <span class="source-line-no">148</span><span id="line-148">}</span>
 

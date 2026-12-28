@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.vision, interface: VisionConstants">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798401549866" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798471006872" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -21,22 +21,22 @@
 <span class="source-line-no">008</span><span id="line-8"></span>
 <span class="source-line-no">009</span><span id="line-9">import org.wpilib.math.geometry.Rotation3d;</span>
 <span class="source-line-no">010</span><span id="line-10">import org.wpilib.math.geometry.Transform3d;</span>
-<span class="source-line-no">011</span><span id="line-11">import org.wpilib.units.measure.Time;</span>
-<span class="source-line-no">012</span><span id="line-12">import org.wpilib.util.option.Option;</span>
-<span class="source-line-no">013</span><span id="line-13"></span>
-<span class="source-line-no">014</span><span id="line-14">import com.limelightvision.IMUMode;</span>
-<span class="source-line-no">015</span><span id="line-15">import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;</span>
-<span class="source-line-no">016</span><span id="line-16"></span>
-<span class="source-line-no">017</span><span id="line-17">public interface VisionConstants {</span>
-<span class="source-line-no">018</span><span id="line-18">    public interface VisionSettings {</span>
-<span class="source-line-no">019</span><span id="line-19">        /**</span>
-<span class="source-line-no">020</span><span id="line-20">         * Boolean field that is toggleable via NetworkTables that determines whether HDR pipeline</span>
-<span class="source-line-no">021</span><span id="line-21">         * switching is utilized. HDR allows cameras to function effectively in a greater range of</span>
-<span class="source-line-no">022</span><span id="line-22">         * lighting by switching rapidly between a variety of low, medium, and high lighting</span>
-<span class="source-line-no">023</span><span id="line-23">         * pipelines.</span>
-<span class="source-line-no">024</span><span id="line-24">         */</span>
-<span class="source-line-no">025</span><span id="line-25">        LoggedNetworkBoolean HDR_ENABLED =</span>
-<span class="source-line-no">026</span><span id="line-26">                new LoggedNetworkBoolean("/Tuning/Vision/HDR Enabled", false);</span>
+<span class="source-line-no">011</span><span id="line-11">import org.wpilib.tunable.TunableBoolean;</span>
+<span class="source-line-no">012</span><span id="line-12">import org.wpilib.tunable.Tunables;</span>
+<span class="source-line-no">013</span><span id="line-13">import org.wpilib.units.measure.Time;</span>
+<span class="source-line-no">014</span><span id="line-14">import org.wpilib.util.option.Option;</span>
+<span class="source-line-no">015</span><span id="line-15"></span>
+<span class="source-line-no">016</span><span id="line-16">import com.limelightvision.IMUMode;</span>
+<span class="source-line-no">017</span><span id="line-17"></span>
+<span class="source-line-no">018</span><span id="line-18">public interface VisionConstants {</span>
+<span class="source-line-no">019</span><span id="line-19">    public interface VisionSettings {</span>
+<span class="source-line-no">020</span><span id="line-20">        /**</span>
+<span class="source-line-no">021</span><span id="line-21">         * Boolean field that is toggleable via NetworkTables that determines whether HDR pipeline</span>
+<span class="source-line-no">022</span><span id="line-22">         * switching is utilized. HDR allows cameras to function effectively in a greater range of</span>
+<span class="source-line-no">023</span><span id="line-23">         * lighting by switching rapidly between a variety of low, medium, and high lighting</span>
+<span class="source-line-no">024</span><span id="line-24">         * pipelines.</span>
+<span class="source-line-no">025</span><span id="line-25">         */</span>
+<span class="source-line-no">026</span><span id="line-26">        TunableBoolean HDR_ENABLED = Tunables.addBoolean("/Tuning/Vision/HDR Enabled", false);</span>
 <span class="source-line-no">027</span><span id="line-27"></span>
 <span class="source-line-no">028</span><span id="line-28">        Time HDR_SWITCHING_INTERVAL = Seconds.of(0.5);</span>
 <span class="source-line-no">029</span><span id="line-29"></span>
