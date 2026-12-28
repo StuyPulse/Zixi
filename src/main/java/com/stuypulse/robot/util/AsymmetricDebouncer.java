@@ -10,21 +10,21 @@ import org.wpilib.system.Timer;
 import org.wpilib.units.measure.Time;
 
 /**
- * An assymetric debouncer for boolean streams that uses independent durations between rising (false
- * -> true) and falling edge (true -> false) transitions.
+ * An asymmetric debouncer for boolean streams that uses independent durations between rising edge
+ * (false -> true) and falling edge (true -> false) transitions.
  *
  * <p>Similar to {@link org.wpilib.math.filter.Debouncer} with {@link
  * org.wpilib.math.filter.Debouncer.DebounceType#BOTH}, that allows rising and falling edge
  * transitions to be evaluated against different time thresholds.
  */
 public class AsymmetricDebouncer {
-    private double riseTime;
-    private double fallTime;
+    private double riseTimeSeconds;
+    private double fallTimeSeconds;
     private final Timer timer = new Timer();
     private boolean baseline = false;
 
     /**
-     * Instantiates a DualDebouncer.
+     * Constructs an AsymmetricDebouncer.
      *
      * @param riseSeconds The time, in seconds, that the input must remain true to transition to
      *     true
@@ -32,13 +32,13 @@ public class AsymmetricDebouncer {
      *     false
      */
     public AsymmetricDebouncer(double riseSeconds, double fallSeconds) {
-        riseTime = riseSeconds;
-        fallTime = fallSeconds;
+        riseTimeSeconds = riseSeconds;
+        fallTimeSeconds = fallSeconds;
         timer.start();
     }
 
     /**
-     * Instantiates a DualDebouncer.
+     * Constructs an AsymmetricDebouncer.
      *
      * @param riseTime The time that the input must remain true to transition to true
      * @param fallTime The time that the input must remain false to transition to false
@@ -58,7 +58,7 @@ public class AsymmetricDebouncer {
             // no change from current output, reset the timer
             timer.reset();
         } else {
-            double requiredTime = input ? riseTime : fallTime;
+            double requiredTime = input ? riseTimeSeconds : fallTimeSeconds;
             if (timer.hasElapsed(requiredTime)) {
                 baseline = input;
                 timer.reset();
@@ -70,22 +70,22 @@ public class AsymmetricDebouncer {
     /**
      * Sets new durations, in seconds, of the debouncer.
      *
-     * @param riseSeconds The time, in seconds, the value must change from baseline for the filtered
-     *     value to change from false to true
-     * @param fallSeconds The time, in seconds, the value must change from the baseline for the
+     * @param riseTimeSeconds The time, in seconds, the value must differ from baseline for the
+     *     filtered value to change from false to true
+     * @param fallTimeSeconds The time, in seconds, the value must differ from the baseline for the
      *     filtered value to change from true to false
      */
-    public void setDebounceTime(double riseSeconds, double fallSeconds) {
-        this.riseTime = riseSeconds;
-        this.fallTime = fallSeconds;
+    public void setDebounceTime(double riseTimeSeconds, double fallTimeSeconds) {
+        this.riseTimeSeconds = riseTimeSeconds;
+        this.fallTimeSeconds = fallTimeSeconds;
     }
 
     /**
      * Sets new durations of the debouncer.
      *
-     * @param riseTime The time the value must change from baseline for the filtered value to change
+     * @param riseTime The time the value must differ from baseline for the filtered value to change
      *     from false to true
-     * @param fallTime The time the value must change from the baseline for the filtered value to
+     * @param fallTime The time the value must differ from the baseline for the filtered value to
      *     change from true to false
      */
     public void setDebounceTime(Time riseTime, Time fallTime) {
@@ -98,8 +98,18 @@ public class AsymmetricDebouncer {
      * @return The number of seconds the value must change from baseline for the filtered value to
      *     change from false to true
      */
-    public double getRisingTime() {
-        return this.riseTime;
+    public double getRiseTimeSeconds() {
+        return this.riseTimeSeconds;
+    }
+
+    /**
+     * Gets the time of the rising edge duration.
+     *
+     * @return The time the value must change from baseline for the filtered value to change from
+     *     false to true
+     */
+    public Time getRiseTime() {
+        return Seconds.of(riseTimeSeconds);
     }
 
     /**
@@ -108,7 +118,17 @@ public class AsymmetricDebouncer {
      * @return The number of seconds the value must change from baseline for the filtered value to
      *     change from true to false
      */
-    public double getFallingTime() {
-        return this.fallTime;
+    public double getFallTimeSeconds() {
+        return this.fallTimeSeconds;
+    }
+
+    /**
+     * Gets the time of the falling edge duration.
+     *
+     * @return The time the value must change from baseline for the filtered value to change from
+     *     true to false
+     */
+    public Time getFallTime() {
+        return Seconds.of(fallTimeSeconds);
     }
 }

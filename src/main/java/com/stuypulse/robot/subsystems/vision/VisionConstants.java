@@ -11,11 +11,18 @@ import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.tunable.TunableBoolean;
 import org.wpilib.tunable.Tunables;
 import org.wpilib.units.measure.Time;
+import org.wpilib.util.option.Option;
 
 import com.limelightvision.IMUMode;
 
 public interface VisionConstants {
     public interface VisionSettings {
+        /**
+         * Boolean field that is toggleable via NetworkTables that determines whether HDR pipeline
+         * switching is utilized. HDR allows cameras to function effectively in a greater range of
+         * lighting by switching rapidly between a variety of low, medium, and high lighting
+         * pipelines.
+         */
         TunableBoolean HDR_ENABLED = Tunables.addBoolean("/Tuning/Vision/HDR Enabled", false);
 
         Time HDR_SWITCHING_INTERVAL = Seconds.of(0.5);
@@ -48,6 +55,7 @@ public interface VisionConstants {
      */
     public enum Camera {
         ;
+
         private final String name;
         private final Transform3d robotToCamera;
         private final double stdDevFactor;
@@ -99,6 +107,17 @@ public interface VisionConstants {
         public int getIndex() {
             return index;
         }
+
+        private static final Pipeline[] CACHED_VALS = values();
+
+        public static Option<Pipeline> fromIndex(int index) {
+            for (Pipeline pipeline : CACHED_VALS) {
+                if (pipeline.getIndex() == index) {
+                    return Option.some(pipeline);
+                }
+            }
+            return Option.none();
+        }
     }
 
     /** Represents the vision software backend used by a camera or observation. */
@@ -106,6 +125,6 @@ public interface VisionConstants {
         /** Limelight lib backend using {@link VisionIOLimelight} */
         LIMELIGHT,
         /** Photon lib backend using {@link VisionIOPhoton} */
-        PHOTONVISION
+        PHOTONVISION,
     }
 }

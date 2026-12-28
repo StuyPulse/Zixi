@@ -29,8 +29,8 @@ public interface VisionIO {
         @AutoLogOutput(key = "Vision/Target Pipeline Index")
         public int pipeline = 0;
 
-        @AutoLogOutput(key = "Vision/AprilTag Whitelist")
-        public int[] aprilTagWhitelist = new int[0];
+        @AutoLogOutput(key = "Vision/AprilTag Allowlist")
+        public int[] aprilTagAllowlist = new int[0];
 
         @AutoLogOutput(key = "Vision/IMU Mode")
         public IMUMode imuMode = IMUMode.EXTERNAL_SEED_INTERNAL;
@@ -48,9 +48,13 @@ public interface VisionIO {
             double averageTagDistance,
             PoseObservationType type) {}
 
+    /** AprilTag localization algorithm type. */
     enum PoseObservationType {
+        /** Limelight proprietary algorithm */
         MEGATAG_1,
+        /** Limelight proprietary algorithm */
         MEGATAG_2,
+        /** Photonlib algorithm */
         PHOTONVISION
     }
 

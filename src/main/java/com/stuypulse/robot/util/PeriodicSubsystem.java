@@ -48,14 +48,13 @@ public abstract class PeriodicSubsystem implements Mechanism {
     }
 
     /**
-     * This method is called periodically after {@link Scheduler#run}, and should be overriden for
+     * This method is called periodically after {@link Scheduler#run}, and should be overridden for
      * applying outputs.
      */
     protected void periodicAfterScheduler() {}
-    ;
 
     /**
-     * This method is called periodically before {@link Scheduler#run}, and should be overriden for
+     * This method is called periodically before {@link Scheduler#run}, and should be overridden for
      * processing inputs.
      */
     protected abstract void periodic();

@@ -5,7 +5,7 @@
 package com.stuypulse.robot;
 
 import com.stuypulse.robot.commands.auton.AutonFactory;
-import com.stuypulse.robot.commands.subsystems.DriveCommands;
+import com.stuypulse.robot.commands.subsystems.SwerveCommands;
 import com.stuypulse.robot.constants.DriverConstants;
 import com.stuypulse.robot.constants.FieldConstants;
 import com.stuypulse.robot.constants.GlobalSettings;
@@ -28,6 +28,7 @@ import com.stuypulse.robot.subsystems.vision.VisionIOLimelight;
 import com.stuypulse.robot.subsystems.vision.VisionIOPhoton;
 import com.stuypulse.robot.subsystems.vision.VisionIOPhotonSim;
 import com.stuypulse.robot.util.PeriodicSubsystem;
+import com.stuypulse.robot.util.auton.Auton;
 
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandGamepad;
@@ -52,9 +53,11 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 /**
  * Robot Class
  *
- * <p>This is the main class for robot code, instantiated in {@link com.stuypulse.robot.Main} It
- * extends TimedRobot, meaning that the methods in this class are called automatically during
- * specific states of the robot.
+ * <p>This is the main class for robot code, instantiated in {@link com.stuypulse.robot.Main}. It
+ * extends LoggedOpModeRobot, which automatically manages OpMode selection, initialization, and
+ * lifecycle. OpModes are constructed when selected on the Driver Station and started when enabled.
+ * {@link #robotPeriodic()} runs every loop, regardless of robot state or selected OpMode.
+ * Mode-specific periodic logic should be handled within the respective OpMode class.
  */
 public class Robot extends LoggedOpModeRobot {
     private static final Alert allianceMissing =
@@ -217,17 +220,17 @@ public class Robot extends LoggedOpModeRobot {
     }
 
     private void configureDefaultCommands() {
-        swerve.setDefaultCommand(DriveCommands.joystickDrive(swerve, driver));
+        swerve.setDefaultCommand(SwerveCommands.joystickDrive(swerve, driver));
     }
 
     private void configureButtonBindings() {
-        driver.dpadUp().onTrue(DriveCommands.resetHeading(swerve, Rotation2d.ZERO));
+        driver.dpadUp().onTrue(SwerveCommands.resetHeading(swerve, Rotation2d.ZERO));
     }
 
     private void configureAutons() {
         AutonFactory autonFactory = new AutonFactory(swerve, vision);
 
-        AutonOpMode.addDefaultAuton("Do Nothing", autonFactory.doNothingAuton());
+        new Auton("Do Nothing", autonFactory.doNothingAuton()).register();
 
         addOpMode(RobotMode.AUTONOMOUS, "Chooser Auton", () -> new AutonOpMode(this));
     }
