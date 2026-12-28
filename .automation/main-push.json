@@ -1,7 +1,7 @@
 {
-  "message": "WPILib 2027.1.1 (#72)\n\n* feat: update to WPILib beta 1\n\n* feat: update limelightlib to beta 1\n\n* refactor: use field-center mt1 and mt2\n\n* chore: update photonlib for beta 1\n\n* feat: update to phoenix 6 beta 1\n\n* fix: make mode for mt2 actually use mt2\n\n* feat: update AdvantageKit to beta 1\n\n* chore: remove merge artefacts",
-  "hash": "44a18e0ff3d233fff8551c54e6dc5972885ecf6b",
-  "commitTimestamp": "2026-12-27T22:35:08-05:00",
-  "triggerTimestamp": "2026-12-28T03:35:11.630Z",
+  "message": "fix(auton): make name field private",
+  "hash": "132e3fd8452629b0bb704f0fac27386b0905ea4d",
+  "commitTimestamp": "2026-12-28T10:02:55-05:00",
+  "triggerTimestamp": "2026-12-28T15:02:58.496Z",
   "manuallyTriggered": false
 }
