@@ -8,11 +8,11 @@ import com.stuypulse.robot.commands.auton.AutonFactory;
 import com.stuypulse.robot.opmodes.AutonOpMode;
 
 import org.wpilib.command3.Command;
+import org.wpilib.tunable.Selectable;
 import org.wpilib.util.Alert;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 
 /**
  * A named autonomous routine containing a {@link Command}.
@@ -22,9 +22,8 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  * during autonomous.
  *
  * <p>Use {@link #register()} or {@link #registerDefault()} to register the auton with {@link
- * AutonOpMode}'s internal chooser. To register it with a custom {@link LoggedNetworkChooser}, pass
- * the chooser to {@link #register(LoggedNetworkChooser)} or {@link
- * #registerDefault(LoggedNetworkChooser)}.
+ * AutonOpMode}'s internal chooser. To register it with a custom {@link Selectable}, pass the
+ * chooser to {@link #register(Selectable)} or {@link #registerDefault(Selectable)}.
  *
  * <p>{@link com.stuypulse.robot.opmodes.AutonOpMode} schedules the selected command when autonomous
  * starts.
@@ -126,11 +125,11 @@ public class Auton {
     }
 
     /**
-     * Adds this routine to a {@link LoggedNetworkChooser}.
+     * Adds this routine to a {@link Selectable}.
      *
      * @param chooser The chooser that will display this routine
      */
-    public final void register(LoggedNetworkChooser<Auton> chooser) {
+    public final void register(Selectable<Auton> chooser) {
         if (auton != null) chooser.add(name, this);
     }
 
@@ -140,11 +139,11 @@ public class Auton {
     }
 
     /**
-     * Adds this routine to a {@link LoggedNetworkChooser} as its default option.
+     * Adds this routine to a {@link Selectable} as its default option.
      *
      * @param chooser The chooser that will display this routine
      */
-    public final void registerDefault(LoggedNetworkChooser<Auton> chooser) {
+    public final void registerDefault(Selectable<Auton> chooser) {
         if (auton != null) chooser.addDefault(name, this);
     }
 

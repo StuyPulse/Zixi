@@ -7,9 +7,9 @@ package com.stuypulse.robot.constants;
 import static org.wpilib.units.Units.*;
 
 import org.wpilib.framework.RobotBase;
+import org.wpilib.tunable.TunableBoolean;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.units.measure.*;
-
-import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
 
 /** File containing non-subsystem settings for the robot. */
 public interface GlobalSettings {
@@ -20,10 +20,8 @@ public interface GlobalSettings {
      * functionality from external dashboards.
      */
     interface EnabledSubsystems {
-        LoggedNetworkBoolean SWERVE =
-                new LoggedNetworkBoolean("/Tuning/Enabled Subsystems/Swerve", true);
-        LoggedNetworkBoolean VISION =
-                new LoggedNetworkBoolean("/Tuning/Enabled Subsystems/Vision", true);
+        TunableBoolean SWERVE = Tunables.addBoolean("/Tuning/Enabled Subsystems/Swerve", true);
+        TunableBoolean VISION = Tunables.addBoolean("/Tuning/Enabled Subsystems/Vision", true);
     }
 
     /** What mode the robot is in when running a simulation. */

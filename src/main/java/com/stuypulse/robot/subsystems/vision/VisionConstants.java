@@ -8,11 +8,12 @@ import static org.wpilib.units.Units.Seconds;
 
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
+import org.wpilib.tunable.TunableBoolean;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.units.measure.Time;
 import org.wpilib.util.option.Option;
 
 import com.limelightvision.IMUMode;
-import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
 
 public interface VisionConstants {
     public interface VisionSettings {
@@ -22,8 +23,7 @@ public interface VisionConstants {
          * lighting by switching rapidly between a variety of low, medium, and high lighting
          * pipelines.
          */
-        LoggedNetworkBoolean HDR_ENABLED =
-                new LoggedNetworkBoolean("/Tuning/Vision/HDR Enabled", false);
+        TunableBoolean HDR_ENABLED = Tunables.addBoolean("/Tuning/Vision/HDR Enabled", false);
 
         Time HDR_SWITCHING_INTERVAL = Seconds.of(0.5);
 
