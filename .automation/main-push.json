@@ -1,7 +1,7 @@
 {
-  "message": "fix(auton): make name field private",
-  "hash": "132e3fd8452629b0bb704f0fac27386b0905ea4d",
-  "commitTimestamp": "2026-12-28T10:02:55-05:00",
-  "triggerTimestamp": "2026-12-28T15:02:58.496Z",
+  "message": "fix(docs): change EnabledSubsystems reference to TunableBoolean",
+  "hash": "f291af75ebc24b8e1be9c0b01fd23153dfc3db2c",
+  "commitTimestamp": "2026-12-28T10:07:53-05:00",
+  "triggerTimestamp": "2026-12-28T15:07:55.623Z",
   "manuallyTriggered": false
 }
