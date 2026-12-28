@@ -14,6 +14,7 @@ import com.ctre.phoenix6.signals.*;
 
 /** Wrapper class for configuring TalonFX motors */
 public class TalonFXConfig {
+
     private final TalonFXConfiguration configuration = new TalonFXConfiguration();
     private final Slot0Configs slot0Configs = new Slot0Configs();
     private final Slot1Configs slot1Configs = new Slot1Configs();
@@ -145,6 +146,57 @@ public class TalonFXConfig {
                 break;
         }
         return this;
+    }
+
+    /**
+     * Modifies this configuration's IntegrAdapt constants. On kI-using mechanisms IntegrAdapt
+     * reacts to load changes by rapidly adapting the kI term.
+     *
+     * @param strength Scalar value within the range [0.0, 1.0], max reactiveness of IntegrAdapt.
+     * @param rampTimeSeconds Time in seconds for how long IntegrAdapt will take to ramp up to full
+     *     {@code strength}.
+     * @param slot The slot to apply the constants to.
+     * @return This instance of the class, for method chaining.
+     */
+    public TalonFXConfig withIntegrAdaptConstants(
+            double strength, double rampTimeSeconds, int slot) {
+        if (strength > 1 || strength < 0) {
+            throw new IllegalArgumentException("Strength not within range of [0.0, 1.0].");
+        }
+        switch (slot) {
+            case 0:
+                slot0Configs
+                        .withIntegrAdaptScalar(strength)
+                        .withIntegrAdaptRampTime(rampTimeSeconds);
+                configuration.withSlot0(slot0Configs);
+                break;
+            case 1:
+                slot1Configs
+                        .withIntegrAdaptScalar(strength)
+                        .withIntegrAdaptRampTime(rampTimeSeconds);
+                configuration.withSlot1(slot1Configs);
+                break;
+            case 2:
+                slot2Configs
+                        .withIntegrAdaptScalar(strength)
+                        .withIntegrAdaptRampTime(rampTimeSeconds);
+                configuration.withSlot2(slot2Configs);
+                break;
+        }
+        return this;
+    }
+
+    /**
+     * Modifies this configuration's IntegrAdapt constants. On kI-using mechanisms IntegrAdapt
+     * reacts to load changes by rapidly adapting the kI term.
+     *
+     * @param strength Scalar value within the range [0.0, 1.0], max reactiveness of IntegrAdapt.
+     * @param rampTime How long IntegrAdapt will take to ramp up to full {@code strength}.
+     * @param slot The slot to apply the constants to.
+     * @return This instance of the class, for method chaining.
+     */
+    public TalonFXConfig withIntegrAdaptConstants(int strength, Time rampTime, int slot) {
+        return this.withIntegrAdaptConstants(strength, rampTime.in(Seconds), slot);
     }
 
     /**
