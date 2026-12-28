@@ -96,6 +96,7 @@ public class LoggedTalonFX extends TalonFX {
     /**
      * Adds a status signal to be logged and replayed.
      *
+     * @param <T> The datatype the status signal stores
      * @param signal The status signal to log.
      * @return This instance of the class, for method chaining.
      */
