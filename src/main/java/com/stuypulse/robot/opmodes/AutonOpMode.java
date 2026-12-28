@@ -8,13 +8,26 @@ import com.stuypulse.robot.Robot;
 import com.stuypulse.robot.commands.auton.Auton;
 
 import org.wpilib.opmode.OpMode;
+import org.wpilib.tunable.Selectable;
+import org.wpilib.tunable.Tunables;
+import org.wpilib.util.Alert;
 
 import java.util.function.Consumer;
-import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 
 public class AutonOpMode implements OpMode {
-    protected static final LoggedNetworkChooser<Auton> chooser =
-            new LoggedNetworkChooser<>("Auton");
+
+    protected static final Selectable<Auton> chooser = new Selectable<Auton>();
+    private static final Alert selectablePublishError =
+            new Alert(
+                    "AutonChooserPublishFailure",
+                    "Could not publish the auton chooser Selectable to the backend",
+                    Alert.Level.HIGH);
+
+    static {
+        if (!Tunables.publish("Auton", chooser)) {
+            selectablePublishError.set(true);
+        }
+    }
 
     protected final Robot robot;
     protected Auton auto;
@@ -30,11 +43,11 @@ public class AutonOpMode implements OpMode {
     public AutonOpMode(Robot robot) {
         this.robot = robot;
 
-        setAuto(chooser.getSelected());
+        setAuto(chooser.getSelectedName(), chooser.getSelected());
         chooser.onChange(this::setAuto);
     }
 
-    private void setAuto(Auton auton) {
+    private void setAuto(String name, Auton auton) {
         ifNotNull(Auton::clearPaths);
         auto = auton;
         ifNotNull(Auton::displayPaths);

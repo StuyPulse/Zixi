@@ -10,10 +10,10 @@ import com.stuypulse.robot.opmodes.AutonOpMode;
 import com.stuypulse.robot.util.auton.AutonUtil.AutonType;
 
 import org.wpilib.driverstation.DriverStationErrors;
+import org.wpilib.tunable.Selectable;
 
 import com.pathplanner.lib.path.PathPlannerPath;
 import java.util.function.Function;
-import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 
 /**
  *
@@ -122,7 +122,7 @@ public final class PathPlannerUtil {
          * @param chooser The chooser that will display this routine
          * @return This instance of the class, for method chaining
          */
-        public PathPlannerConfig register(LoggedNetworkChooser<Auton> chooser) {
+        public PathPlannerConfig register(Selectable<Auton> chooser) {
             chooser.add(name, buildPathPlannerAuton());
             return this;
         }
@@ -143,7 +143,7 @@ public final class PathPlannerUtil {
          * @param chooser The chooser that will display this routine.
          * @return This instance of the class, for method chaining
          */
-        public PathPlannerConfig registerDefault(LoggedNetworkChooser<Auton> chooser) {
+        public PathPlannerConfig registerDefault(Selectable<Auton> chooser) {
             chooser.addDefault(name, buildPathPlannerAuton());
             return this;
         }

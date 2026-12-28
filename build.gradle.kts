@@ -76,7 +76,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
-    annotationProcessor("org.littletonrobotics.akit:akit-autolog:$akitVersion")
+    annotationProcessor("org.littletonrobotics.akit:akit-processor:$akitVersion")
 
     implementation("com.fasterxml.jackson.core:jackson-databind:2.22.4")
 }

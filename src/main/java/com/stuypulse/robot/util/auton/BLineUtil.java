@@ -10,10 +10,10 @@ import com.stuypulse.robot.opmodes.AutonOpMode;
 import com.stuypulse.robot.util.auton.AutonUtil.AutonType;
 
 import org.wpilib.driverstation.DriverStationErrors;
+import org.wpilib.tunable.Selectable;
 
 import bline.path.Path;
 import java.util.function.Function;
-import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
 
 /**
  *
@@ -43,8 +43,8 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
  * <p>The factory method receives the loaded paths in the order listed and returns a {@link
  * BLineAuton}. Use {@link BLineConfig#register()} for a regular option, or {@link
  * BLineConfig#registerDefault()} for the chooser's default option. A config can also register
- * directly with a {@link LoggedNetworkChooser} when a custom chooser is used. The methods without a
- * chooser register the routine with {@link AutonOpMode}.
+ * directly with a {@link Selectable} when a custom chooser is used. The methods without a chooser
+ * register the routine with {@link AutonOpMode}.
  *
  * <p>Path names are checked when the configuration is created. Missing paths are reported to the
  * Driver Station with a suggested closest match when one is available.
@@ -117,12 +117,12 @@ public final class BLineUtil {
         }
 
         /**
-         * Adds this routine to a {@link LoggedNetworkChooser} under the configured name.
+         * Adds this routine to a {@link Selectable} under the configured name.
          *
          * @param chooser The chooser that will display this routine
          * @return This instance of the class, for method chaining
          */
-        public BLineConfig register(LoggedNetworkChooser<Auton> chooser) {
+        public BLineConfig register(Selectable<Auton> chooser) {
             chooser.add(name, buildBLineAuton());
             return this;
         }
@@ -138,12 +138,12 @@ public final class BLineUtil {
         }
 
         /**
-         * Adds this routine as the default option in a {@link LoggedNetworkChooser}.
+         * Adds this routine as the default option in a {@link Selectable}.
          *
          * @param chooser The chooser that will display this routine
          * @return This instance of the class, for method chaining
          */
-        public BLineConfig registerDefault(LoggedNetworkChooser<Auton> chooser) {
+        public BLineConfig registerDefault(Selectable<Auton> chooser) {
             chooser.addDefault(name, buildBLineAuton());
             return this;
         }
