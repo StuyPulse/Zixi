@@ -50,7 +50,7 @@ public class Auton {
     /** Prevent resource leak warnings */
     private static final List<Alert> failedAutonAlerts = new ArrayList<>();
 
-    public final String name;
+    private final String name;
     private final Command auton;
 
     /**
