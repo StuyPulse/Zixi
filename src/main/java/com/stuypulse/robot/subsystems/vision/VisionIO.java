@@ -50,9 +50,8 @@ public interface VisionIO {
 
     /** AprilTag localization algorithm type. */
     enum PoseObservationType {
-        /** Limelight proprietary algorithm */
+        /** Limelight proprietary algorithms */
         MEGATAG_1,
-        /** Limelight proprietary algorithm */
         MEGATAG_2,
         /** Photonlib algorithm */
         PHOTONVISION
