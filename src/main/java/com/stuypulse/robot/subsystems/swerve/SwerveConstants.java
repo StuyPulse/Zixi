@@ -6,11 +6,12 @@ package com.stuypulse.robot.subsystems.swerve;
 
 import static org.wpilib.units.Units.*;
 
+import org.wpilib.hardware.imu.OnboardIMU.MountOrientation;
 import org.wpilib.units.*;
 import org.wpilib.units.measure.*;
 
 public interface SwerveConstants {
-    public interface Characterization {
+    interface Characterization {
         Time FF_START_DELAY = Seconds.of(1);
         double FF_RAMP_RATE = 1;
 
@@ -18,7 +19,17 @@ public interface SwerveConstants {
         AngularAcceleration WHEEL_RADIUS_RAMP_RATE = RadiansPerSecondPerSecond.of(0.05);
     }
 
-    public interface SwerveCharacterization {
+    enum GyroType {
+        PIGEON_2,
+        ONBOARD
+    }
+
+    interface GyroSettings {
+        MountOrientation SYSCORE_MOUNT_ORIENTATION = MountOrientation.FLAT;
+        GyroType GYRO_TYPE = GyroType.PIGEON_2;
+    }
+
+    interface SwerveCharacterization {
         Time FF_START_DELAY = Seconds.of(2.0);
         double FF_RAMP_RATE = 0.1;
 
