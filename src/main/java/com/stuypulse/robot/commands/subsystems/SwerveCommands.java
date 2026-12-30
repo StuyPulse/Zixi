@@ -41,7 +41,7 @@ public final class SwerveCommands {
                         coroutine -> {
                             swerve.resetPose(pose);
                         })
-                .named("Swerve ResetPose");
+                .named("Swerve Reset Pose");
     }
 
     public static Command resetHeading(Swerve swerve, Rotation2d heading) {
