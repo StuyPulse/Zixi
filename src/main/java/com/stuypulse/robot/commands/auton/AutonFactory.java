@@ -80,7 +80,6 @@ import com.pathplanner.lib.path.PathPlannerPath;
 public class AutonFactory {
     /** Inject robot subsystems into this constructor for access when making autons */
     private final Swerve swerve;
-
     private final Vision vision;
 
     public AutonFactory(Swerve swerve, Vision vision) {

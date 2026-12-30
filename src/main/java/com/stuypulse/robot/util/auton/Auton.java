@@ -67,7 +67,7 @@ public class Auton {
     /**
      * Checks loaded paths and alerts the driver station if any failed to load.
      *
-     * @param <T> The type of path, whether its a BLine {@link bline.path.Path} or a PathPlanner
+     * @param <T> The type of path, whether its BLine {@link bline.path.Path} or a PathPlanner
      *     {@link com.pathplanner.lib.path.PathPlannerPath}.
      * @param name The auton name
      * @param paths The loaded paths
