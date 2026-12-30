@@ -7,6 +7,7 @@ package com.stuypulse.robot.opmodes;
 import com.stuypulse.robot.Robot;
 import com.stuypulse.robot.util.auton.Auton;
 
+import org.wpilib.command3.Scheduler;
 import org.wpilib.opmode.OpMode;
 import org.wpilib.tunable.Selectable;
 import org.wpilib.tunable.Tunables;
@@ -65,7 +66,7 @@ public class AutonOpMode implements OpMode {
 
         auto = chooser.getSelected();
 
-        ifNotNull(a -> robot.defaultScheduler.schedule(a.getCommand()));
+        ifNotNull(a -> Scheduler.getDefault().schedule(a.getCommand()));
         this.startCallback();
     }
 
@@ -78,13 +79,13 @@ public class AutonOpMode implements OpMode {
 
     @Override
     public final void end() {
-        ifNotNull(a -> robot.defaultScheduler.cancel(a.getCommand()));
+        ifNotNull(a -> Scheduler.getDefault().cancel(a.getCommand()));
         this.endCallback();
     }
 
     @Override
     public final void close() {
-        ifNotNull(a -> robot.defaultScheduler.cancel(a.getCommand()));
+        ifNotNull(a -> Scheduler.getDefault().cancel(a.getCommand()));
         ifNotNull(Auton::clearPaths);
         chooser.onChange(null);
         this.closeCallback();
