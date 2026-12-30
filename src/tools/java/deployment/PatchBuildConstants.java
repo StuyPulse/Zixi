@@ -75,7 +75,7 @@ public class PatchBuildConstants {
                     message = getCommitMessage();
                     pushStatus = getCommitPushStatus();
 
-                    if (pushStatus == PushStatus.PUSHED) {
+                    if (pushStatus == PushStatus.PUSHED || pushStatus == PushStatus.POSSIBLY_PUSHED) {
                         commitLink = getCommitLink();
                     }
                 } else {
@@ -179,17 +179,19 @@ public class PatchBuildConstants {
 
     enum PushStatus {
         PUSHED,
+        POSSIBLY_PUSHED,
         NOT_PUSHED,
         STALE,
         UNKNOWN
     }
 
     private static PushStatus getCommitPushStatus() {
+        boolean refreshed = false;
         try {
-            git.fetch().setRemote("origin").setTimeout(5).call();
-
+            git.fetch().setRemote("origin").setTimeout(2).call();
+            refreshed = true;
         } catch (TransportException e) {
-            return PushStatus.STALE;
+            // Cached remote tracking refs can still indicate a push
         } catch (Exception e) {
             IO.println("Failed to fetch remote Git information: ");
             e.printStackTrace();
@@ -202,18 +204,18 @@ public class PatchBuildConstants {
             List<Ref> remoteBranches = git.branchList().setListMode(ListMode.REMOTE).call();
 
             for (Ref remoteRef : remoteBranches) {
-                if (remoteRef.getObjectId() == null) {
-                    continue;
-                }
+                if (!remoteRef.getName().startsWith("refs/remotes/origin/")
+                        || remoteRef.getObjectId() == null) continue;
 
                 RevCommit remoteCommit = walk.parseCommit(remoteRef.getObjectId());
 
                 if (walk.isMergedInto(localCommit, remoteCommit)) {
-                    return PushStatus.PUSHED;
+                    return refreshed ? PushStatus.PUSHED : PushStatus.POSSIBLY_PUSHED;
                 }
             }
 
-            return PushStatus.NOT_PUSHED;
+            // An absent cached match cannot establish that a commit was never pushed.
+            return refreshed ? PushStatus.NOT_PUSHED : PushStatus.STALE;
 
         } catch (Exception e) {
             IO.println("Failed to determine Git push status: ");
