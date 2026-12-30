@@ -74,12 +74,11 @@ public class Robot extends LoggedOpModeRobot {
      */
     public static boolean isBlue() {
         final Optional<Alliance> alliance = MatchState.getAlliance();
-        if (alliance.isPresent()) {
-            allianceMissing.set(false);
+        
+        allianceMissing.set(alliance.isEmpty());
+        if (!allianceMissing.get()) {
             return alliance.get() == Alliance.BLUE;
-        } else {
-            allianceMissing.set(true);
-        }
+        } 
         return false;
     }
 
