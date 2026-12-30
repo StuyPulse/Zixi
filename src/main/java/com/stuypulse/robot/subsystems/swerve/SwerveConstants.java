@@ -11,14 +11,6 @@ import org.wpilib.units.*;
 import org.wpilib.units.measure.*;
 
 public interface SwerveConstants {
-    interface Characterization {
-        Time FF_START_DELAY = Seconds.of(1);
-        double FF_RAMP_RATE = 1;
-
-        AngularVelocity WHEEL_RADIUS_MAX_VELOCITY = RadiansPerSecond.of(0.25);
-        AngularAcceleration WHEEL_RADIUS_RAMP_RATE = RadiansPerSecondPerSecond.of(0.05);
-    }
-
     enum GyroType {
         PIGEON_2,
         ONBOARD
@@ -35,8 +27,8 @@ public interface SwerveConstants {
         Time FF_START_DELAY = Seconds.of(2.0);
         double FF_RAMP_RATE = 0.1;
 
-        double WHEEL_RADIUS_MAX_VELOCITY = 0.25;
-        double WHEEL_RADIUS_RAMP_RATE = 0.05;
+        AngularVelocity WHEEL_RADIUS_MAX_VELOCITY = RadiansPerSecond.of(0.25);
+        AngularAcceleration WHEEL_RADIUS_RAMP_RATE = RadiansPerSecondPerSecond.of(0.05);
 
         Time SYSID_REST = Seconds.of(1.5);
 
