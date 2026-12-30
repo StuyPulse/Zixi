@@ -173,7 +173,8 @@ public class Robot extends LoggedOpModeRobot {
         Logger.recordMetadata(
                 "GitPushStatus",
                 switch (BuildConstants.GIT_PUSH_STATUS) {
-                    case "PUSHED" -> "Commit pushed to remote repository";
+                    case "PUSHED" -> "Commit verified on remote repository";
+                    case "POSSIBLY_PUSHED" -> "Commit found on remote repository (might be cached)";
                     case "NOT_PUSHED" -> "Local commit not pushed to remote repository";
                     case "STALE" -> "Could not verify push status. Cached information may be stale";
                     default -> "Unable to determine commit push status";
