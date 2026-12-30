@@ -26,6 +26,8 @@ public interface SwerveConstants {
 
     interface GyroSettings {
         MountOrientation SYSCORE_MOUNT_ORIENTATION = MountOrientation.FLAT;
+
+        /** Used in {@link com.stuypulse.robot.Robot} to determine which gyro IO to use */
         GyroType GYRO_TYPE = GyroType.PIGEON_2;
     }
 
