@@ -12,7 +12,7 @@
 <script type="text/javascript" src="script-files/script.js"></script>
 <script type="text/javascript" src="script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798471006816" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798609345986" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
 <body class="index-page">
 <script type="text/javascript">const pathtoroot = "./";
 loadScripts(document, 'script');</script>
@@ -576,11 +576,7 @@ routines and subsystem exposed state commands.</div>
 <dd>
 <div class="block">Measures the velocity feedforward constants for the drive motors.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.Characterization.html#FF_RAMP_RATE" class="member-name-link">FF_RAMP_RATE</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.Characterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.Characterization</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html#FF_RAMP_RATE" class="member-name-link">FF_RAMP_RATE</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.Characterization.html#FF_START_DELAY" class="member-name-link">FF_START_DELAY</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.Characterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.Characterization</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html#FF_START_DELAY" class="member-name-link">FF_START_DELAY</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization</a></dt>
 <dd>&nbsp;</dd>
@@ -836,6 +832,10 @@ external dashboards.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html" class="type-name-link" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a> - Enum Class in <a href="com/stuypulse/robot/constants/package-summary.html">com.stuypulse.robot.constants</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroSettings.html#GYRO_TYPE" class="member-name-link">GYRO_TYPE</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroSettings.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroSettings</a></dt>
+<dd>
+<div class="block">Used in <a href="com/stuypulse/robot/Robot.html" title="class in com.stuypulse.robot"><code>Robot</code></a> to determine which gyro IO to use</div>
+</dd>
 <dt><a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html#gyroDelta" class="member-name-link">gyroDelta</a> - Variable in class com.stuypulse.robot.commands.subsystems.<a href="com/stuypulse/robot/commands/subsystems/SwerveCommands.WheelRadiusCharacterizationState.html" title="class in com.stuypulse.robot.commands.subsystems">SwerveCommands.WheelRadiusCharacterizationState</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Swerve.html#gyroDisconnectedAlert" class="member-name-link">gyroDisconnectedAlert</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></dt>
@@ -850,11 +850,17 @@ external dashboards.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIO.GyroIOInputs.html#%3Cinit%3E()" class="member-name-link">GyroIOInputs()</a> - Constructor for class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIO.GyroIOInputs.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIO.GyroIOInputs</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOOnboard</a> - Class in <a href="com/stuypulse/robot/subsystems/swerve/package-summary.html">com.stuypulse.robot.subsystems.swerve</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html#%3Cinit%3E()" class="member-name-link">GyroIOOnboard()</a> - Constructor for class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOOnboard</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a> - Class in <a href="com/stuypulse/robot/subsystems/swerve/package-summary.html">com.stuypulse.robot.subsystems.swerve</a></dt>
 <dd>
 <div class="block">IO implementation for Pigeon 2.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html#%3Cinit%3E()" class="member-name-link">GyroIOPigeon2()</a> - Constructor for class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html#%3Cinit%3E()" class="member-name-link">GyroType()</a> - Constructor for enum class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html" title="enum class in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroType</a></dt>
 <dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:H">H</h2>
@@ -886,6 +892,8 @@ switching is utilized.</div>
 <h2 class="title" id="I:I">I</h2>
 <dl class="index">
 <dt><a href="com/stuypulse/robot/opmodes/AutonOpMode.html#ifNotNull(java.util.function.Consumer)" class="member-name-link">ifNotNull(Consumer)</a> - Method in class com.stuypulse.robot.opmodes.<a href="com/stuypulse/robot/opmodes/AutonOpMode.html" title="class in com.stuypulse.robot.opmodes">AutonOpMode</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html#imu" class="member-name-link">imu</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOOnboard</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html#imuMode" class="member-name-link">imuMode</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.VisionIOOutputs.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.VisionIOOutputs</a></dt>
 <dd>&nbsp;</dd>
@@ -1257,6 +1265,8 @@ and CANdi (PWM 1).</div>
 <dd>
 <div class="block">Constructs a <a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" title="interface in com.stuypulse.robot.util.talonfx.sim"><code>SystemSim</code></a> wrapper around a <code>SingleJointedArmSim</code>.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html#ONBOARD" class="member-name-link">ONBOARD</a> - Enum constant in enum class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html" title="enum class in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroType</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html#openLoopRampsConfigs" class="member-name-link">openLoopRampsConfigs</a> - Variable in class com.stuypulse.robot.util.talonfx.config.<a href="com/stuypulse/robot/util/talonfx/config/TalonFXConfig.html" title="class in com.stuypulse.robot.util.talonfx.config">TalonFXConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.CameraEntry.html#outputs" class="member-name-link">outputs</a> - Variable in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.CameraEntry.html" title="class in com.stuypulse.robot.subsystems.vision">Vision.CameraEntry</a></dt>
@@ -1348,6 +1358,8 @@ scheduler.</div>
 <div class="block">Photonlib algorithm</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html#pigeon" class="member-name-link">pigeon</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html#PIGEON_2" class="member-name-link">PIGEON_2</a> - Enum constant in enum class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html" title="enum class in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html#pigeonConfigs" class="member-name-link">pigeonConfigs</a> - Static variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/TunerConstants.html" title="class in com.stuypulse.robot.subsystems.swerve">TunerConstants</a></dt>
 <dd>&nbsp;</dd>
@@ -1734,7 +1746,9 @@ as a robot visualizer or 3D simulator.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants</a> - Interface in <a href="com/stuypulse/robot/subsystems/swerve/package-summary.html">com.stuypulse.robot.subsystems.swerve</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.Characterization.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.Characterization</a> - Interface in <a href="com/stuypulse/robot/subsystems/swerve/package-summary.html">com.stuypulse.robot.subsystems.swerve</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroSettings.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroSettings</a> - Interface in <a href="com/stuypulse/robot/subsystems/swerve/package-summary.html">com.stuypulse.robot.subsystems.swerve</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html" class="type-name-link" title="enum class in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroType</a> - Enum Class in <a href="com/stuypulse/robot/subsystems/swerve/package-summary.html">com.stuypulse.robot.subsystems.swerve</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization</a> - Interface in <a href="com/stuypulse/robot/subsystems/swerve/package-summary.html">com.stuypulse.robot.subsystems.swerve</a></dt>
 <dd>&nbsp;</dd>
@@ -1778,6 +1792,8 @@ as a robot visualizer or 3D simulator.</div>
 <dd>
 <div class="block">Constructs a new SwerveTranslationInputProcessor with the specified parameters.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroSettings.html#SYSCORE_MOUNT_ORIENTATION" class="member-name-link">SYSCORE_MOUNT_ORIENTATION</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroSettings.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroSettings</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html#SYSID_REST" class="member-name-link">SYSID_REST</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/sim/SystemSim.html" class="type-name-link" title="interface in com.stuypulse.robot.util.talonfx.sim">SystemSim&lt;T&gt;</a> - Interface in <a href="com/stuypulse/robot/util/talonfx/sim/package-summary.html">com.stuypulse.robot.util.talonfx.sim</a></dt>
@@ -2009,6 +2025,8 @@ last update.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIO.html#updateInputs(com.stuypulse.robot.subsystems.swerve.GyroIO.GyroIOInputs)" class="member-name-link">updateInputs(GyroIO.GyroIOInputs)</a> - Method in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">GyroIO</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html#updateInputs(com.stuypulse.robot.subsystems.swerve.GyroIO.GyroIOInputs)" class="member-name-link">updateInputs(GyroIO.GyroIOInputs)</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOOnboard</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html#updateInputs(com.stuypulse.robot.subsystems.swerve.GyroIO.GyroIOInputs)" class="member-name-link">updateInputs(GyroIO.GyroIOInputs)</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.html#updateInputs(com.stuypulse.robot.subsystems.swerve.ModuleIO.ModuleIOInputs)" class="member-name-link">updateInputs(ModuleIO.ModuleIOInputs)</a> - Method in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">ModuleIO</a></dt>
@@ -2048,6 +2066,10 @@ last update.</div>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html" title="enum class in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroType</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
@@ -2073,6 +2095,11 @@ last update.</div>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html#values()" class="member-name-link">values()</a> - Static method in enum class com.stuypulse.robot.constants.<a href="com/stuypulse/robot/constants/GlobalSettings.RobotMode.html" title="enum class in com.stuypulse.robot.constants">GlobalSettings.RobotMode</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html#values()" class="member-name-link">values()</a> - Static method in enum class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.GyroType.html" title="enum class in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroType</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
@@ -2210,11 +2237,7 @@ the order they are declared.</div>
 </dl>
 <h2 class="title" id="I:W">W</h2>
 <dl class="index">
-<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.Characterization.html#WHEEL_RADIUS_MAX_VELOCITY" class="member-name-link">WHEEL_RADIUS_MAX_VELOCITY</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.Characterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.Characterization</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html#WHEEL_RADIUS_MAX_VELOCITY" class="member-name-link">WHEEL_RADIUS_MAX_VELOCITY</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.Characterization.html#WHEEL_RADIUS_RAMP_RATE" class="member-name-link">WHEEL_RADIUS_RAMP_RATE</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.Characterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.Characterization</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html#WHEEL_RADIUS_RAMP_RATE" class="member-name-link">WHEEL_RADIUS_RAMP_RATE</a> - Static variable in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveCharacterization.html" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization</a></dt>
 <dd>&nbsp;</dd>
@@ -2412,7 +2435,11 @@ closed-loop control.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIO.GyroIOInputs.html#yawPosition" class="member-name-link">yawPosition</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIO.GyroIOInputs.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIO.GyroIOInputs</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html#yawPositionQueue" class="member-name-link">yawPositionQueue</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOOnboard</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html#yawPositionQueue" class="member-name-link">yawPositionQueue</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html#yawTimestampQueue" class="member-name-link">yawTimestampQueue</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOOnboard.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOOnboard</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html#yawTimestampQueue" class="member-name-link">yawTimestampQueue</a> - Variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/GyroIOPigeon2.html" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a></dt>
 <dd>&nbsp;</dd>

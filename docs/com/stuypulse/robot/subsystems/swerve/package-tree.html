@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798471006552" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798609345964" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script></head>
 <body class="package-tree-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -62,6 +62,7 @@ loadScripts(document, 'script');</script>
 <li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" class="type-name-link external-link" title="class or interface in java.lang">Object</a>
 <ul>
 <li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="GyroIO.GyroIOInputs.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.swerve">GyroIO.GyroIOInputs</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="GyroIOOnboard.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOOnboard</a> (implements com.stuypulse.robot.subsystems.swerve.<a href="GyroIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">GyroIO</a>)</li>
 <li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="GyroIOPigeon2.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.swerve">GyroIOPigeon2</a> (implements com.stuypulse.robot.subsystems.swerve.<a href="GyroIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">GyroIO</a>)</li>
 <li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="Module.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.swerve">Module</a></li>
 <li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="ModuleIO.ModuleIOInputs.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIO.ModuleIOInputs</a></li>
@@ -94,10 +95,24 @@ loadScripts(document, 'script');</script>
 <li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="GyroIO.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">GyroIO</a></li>
 <li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="ModuleIO.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">ModuleIO</a></li>
 <li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="SwerveConstants.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants</a></li>
-<li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="SwerveConstants.Characterization.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.Characterization</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="SwerveConstants.GyroSettings.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroSettings</a></li>
 <li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="SwerveConstants.SwerveCharacterization.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization</a></li>
 <li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="SwerveConstants.SwerveCharacterization.DriveSysId.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization.DriveSysId</a></li>
 <li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="SwerveConstants.SwerveCharacterization.SteerSysId.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.swerve">SwerveConstants.SwerveCharacterization.SteerSysId</a></li>
+</ul>
+</section>
+<section class="hierarchy">
+<h2 title="Enum Class Hierarchy">Enum Class Hierarchy</h2>
+<ul>
+<li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" class="type-name-link external-link" title="class or interface in java.lang">Object</a>
+<ul>
+<li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" class="type-name-link external-link" title="class or interface in java.lang">Enum</a>&lt;E&gt; (implements java.lang.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;T&gt;, java.lang.constant.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/constant/Constable.html" title="class or interface in java.lang.constant" class="external-link">Constable</a>, java.io.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a>)
+<ul>
+<li class="circle">com.stuypulse.robot.subsystems.swerve.<a href="SwerveConstants.GyroType.html" class="type-name-link" title="enum class in com.stuypulse.robot.subsystems.swerve">SwerveConstants.GyroType</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </section>
 </main>
