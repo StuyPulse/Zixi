@@ -75,9 +75,9 @@ public class LoggedTalonFX extends TalonFX {
     private final StatusSignal<Voltage> appliedVoltage;
     private final StatusSignal<AngularVelocity> velocity;
 
-    private final List<StatusSignal<?>> additionalSignals = new ArrayList<>();
+    private final List<StatusSignal<?>> additionalSignals;
     // keep references of alerts to stop java from complaining about resource leak
-    private final List<Alert> additionalSignalAlerts = new ArrayList<>();
+    private final List<Alert> additionalSignalAlerts;
 
     public LoggedTalonFX(int deviceId, CANBus bus) {
         super(deviceId, bus);
@@ -87,6 +87,8 @@ public class LoggedTalonFX extends TalonFX {
         position = getPosition();
         appliedVoltage = getMotorVoltage();
         velocity = getVelocity();
+        additionalSignals = new ArrayList<>();
+        additionalSignalAlerts = new ArrayList<>();
     }
 
     public LoggedTalonFX(int deviceId) {
