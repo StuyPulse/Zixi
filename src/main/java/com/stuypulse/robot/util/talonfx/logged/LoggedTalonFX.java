@@ -4,12 +4,14 @@
 /**************************************************************/
 package com.stuypulse.robot.util.talonfx.logged;
 
+import org.wpilib.tunable.Tunables;
 import org.wpilib.units.measure.*;
 import org.wpilib.util.Alert;
 
 import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.StatusSignal;
+import com.ctre.phoenix6.configs.SlotConfigs;
 import com.ctre.phoenix6.hardware.TalonFX;
 
 import java.util.ArrayList;
@@ -140,5 +142,35 @@ public class LoggedTalonFX extends TalonFX {
         inputs.position = position.getValue();
         inputs.appliedVoltage = appliedVoltage.getValue();
         inputs.velocity = velocity.getValue();
+    }
+
+    private boolean hasTunablePID = false;
+
+    /**
+     * Publishes tunables for each PID constant.
+     * @param name Name of the motor.
+     * @param slotNumber Gains slot to make tunable.
+     * @return This instance of the class, for method chaining.
+     */
+    public LoggedTalonFX withTunablePID(String name, int slotNumber) {
+        if (hasTunablePID) {
+            return this;
+        }
+        SlotConfigs config = new SlotConfigs();
+        config.SlotNumber = slotNumber;
+        Tunables.publishDouble(name + "/kP", () -> config.kP, kP -> {
+            config.withKD(kP);
+            this.getConfigurator().apply(config);
+        });
+        Tunables.publishDouble(name + "/kI", () -> config.kI, kI -> {
+            config.withKD(kI);
+            this.getConfigurator().apply(config);
+        });
+        Tunables.publishDouble(name + "/kD", () -> config.kD, kD -> {
+            config.withKD(kD);
+            this.getConfigurator().apply(config);
+        });
+        hasTunablePID = true;
+        return this;
     }
 }
