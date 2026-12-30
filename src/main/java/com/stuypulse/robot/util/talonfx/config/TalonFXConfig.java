@@ -195,7 +195,7 @@ public class TalonFXConfig {
      * @param slot The slot to apply the constants to.
      * @return This instance of the class, for method chaining.
      */
-    public TalonFXConfig withIntegrAdaptConstants(int strength, Time rampTime, int slot) {
+    public TalonFXConfig withIntegrAdaptConstants(double strength, Time rampTime, int slot) {
         return this.withIntegrAdaptConstants(strength, rampTime.in(Seconds), slot);
     }
 
