@@ -1,7 +1,7 @@
 {
-  "message": "feat: add onboard imu support (#79)",
-  "hash": "79af3bd80f023273eedffdeead75d2c5c7359a90",
-  "commitTimestamp": "2026-12-30T00:40:45-05:00",
-  "triggerTimestamp": "2026-12-30T05:40:48.472Z",
+  "message": "fix(logging): handle Git push status during offline deployments (#80)\n\n## Overview\nWhen deploying over FMS or to a field network, git fetching will always\nfail due to the lack of internet access, causing the push status to\nalways be STALE.\n\nNow, it checks cached remote-tracking refs with a new POSSIBLY_PUSHED\nstate when the commit was previously observed remotely. This allows\ntracking whether a commit was actually pushed, even without wifi. Like\nlets say you pushed a commit before queuing, now it would be useful to\nsee that you can get the url for the commit already if you had to check\nthe log to see what changes were made at the time.\n\n## Changes\n- Log separate `POSSIBLY_PUSHED` and `PUSHED` states for competition\nenvironments. Checks cached remote repository state to determine whether\na commit was pushed rather than instantly saying its stale.\n- Reduced fetch timeout from 5 seconds to 2 seconds",
+  "hash": "481fa5eb177bd4a52bc9ab1c65254e807fe8a5b8",
+  "commitTimestamp": "2026-12-30T00:43:18-05:00",
+  "triggerTimestamp": "2026-12-30T05:43:21.015Z",
   "manuallyTriggered": false
 }
