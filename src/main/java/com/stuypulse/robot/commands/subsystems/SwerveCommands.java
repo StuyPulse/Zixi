@@ -12,7 +12,7 @@ import static org.wpilib.units.Units.Seconds;
 
 import com.stuypulse.robot.Robot;
 import com.stuypulse.robot.subsystems.swerve.Swerve;
-import com.stuypulse.robot.subsystems.swerve.SwerveConstants;
+import com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveCharacterization;
 import com.stuypulse.robot.util.swerve.SwerveRotationInputProcessor;
 import com.stuypulse.robot.util.swerve.SwerveTranslationInputProcessor;
 
@@ -112,7 +112,7 @@ public final class SwerveCommands {
         Command orientModules =
                 drive.runRepeatedly(() -> drive.runCharacterization(0.0))
                         .named("Orient modules")
-                        .withTimeout(SwerveConstants.Characterization.FF_START_DELAY);
+                        .withTimeout(SwerveCharacterization.FF_START_DELAY);
 
         Command startTimer =
                 Command.noRequirements(coroutine -> timer.restart()).named("Start timer");
@@ -121,8 +121,7 @@ public final class SwerveCommands {
                 drive.runRepeatedly(
                                 () -> {
                                     double voltage =
-                                            timer.get()
-                                                    * SwerveConstants.Characterization.FF_RAMP_RATE;
+                                            timer.get() * SwerveCharacterization.FF_RAMP_RATE;
                                     drive.runCharacterization(voltage);
                                     velocitySamples.add(drive.getFFCharacterizationVelocity());
                                     voltageSamples.add(voltage);
@@ -162,7 +161,7 @@ public final class SwerveCommands {
     public static Command wheelRadiusCharacterization(Swerve drive) {
         SlewRateLimiter limiter =
                 new SlewRateLimiter(
-                        SwerveConstants.Characterization.WHEEL_RADIUS_RAMP_RATE.in(
+                        SwerveCharacterization.WHEEL_RADIUS_RAMP_RATE.in(
                                 RadiansPerSecondPerSecond));
         WheelRadiusCharacterizationState state = new WheelRadiusCharacterizationState();
 
@@ -181,8 +180,7 @@ public final class SwerveCommands {
                                                         () -> {
                                                             double speed =
                                                                     limiter.calculate(
-                                                                            SwerveConstants
-                                                                                    .Characterization
+                                                                            SwerveCharacterization
                                                                                     .WHEEL_RADIUS_MAX_VELOCITY
                                                                                     .in(
                                                                                             RadiansPerSecond));

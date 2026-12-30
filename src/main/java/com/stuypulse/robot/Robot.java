@@ -13,11 +13,14 @@ import com.stuypulse.robot.generated.BuildConstants;
 import com.stuypulse.robot.opmodes.AutonOpMode;
 import com.stuypulse.robot.opmodes.sysid.SwerveDriveSysId;
 import com.stuypulse.robot.subsystems.swerve.GyroIO;
+import com.stuypulse.robot.subsystems.swerve.GyroIOOnboard;
 import com.stuypulse.robot.subsystems.swerve.GyroIOPigeon2;
 import com.stuypulse.robot.subsystems.swerve.ModuleIO;
 import com.stuypulse.robot.subsystems.swerve.ModuleIOSim;
 import com.stuypulse.robot.subsystems.swerve.ModuleIOTalonFX;
 import com.stuypulse.robot.subsystems.swerve.Swerve;
+import com.stuypulse.robot.subsystems.swerve.SwerveConstants.GyroSettings;
+import com.stuypulse.robot.subsystems.swerve.SwerveConstants.GyroType;
 import com.stuypulse.robot.subsystems.swerve.TunerConstants;
 import com.stuypulse.robot.subsystems.vision.Vision;
 import com.stuypulse.robot.subsystems.vision.VisionConstants;
@@ -99,7 +102,9 @@ public class Robot extends LoggedOpModeRobot {
             case REAL -> {
                 swerve =
                         new Swerve(
-                                new GyroIOPigeon2(),
+                                GyroSettings.GYRO_TYPE == GyroType.PIGEON_2
+                                        ? new GyroIOPigeon2()
+                                        : new GyroIOOnboard(),
                                 new ModuleIOTalonFX(TunerConstants.FrontLeft),
                                 new ModuleIOTalonFX(TunerConstants.FrontRight),
                                 new ModuleIOTalonFX(TunerConstants.BackLeft),
