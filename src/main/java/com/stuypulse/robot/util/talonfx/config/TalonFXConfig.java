@@ -31,7 +31,7 @@ public class TalonFXConfig {
     private final VoltageConfigs voltageConfigs = new VoltageConfigs();
     private final TorqueCurrentConfigs torqueCurrentConfigs = new TorqueCurrentConfigs();
 
-    private final short CONFIG_SLOTS = 3;
+    private final byte CONFIG_SLOTS = 3;
 
     private final double[] lastKP = new double[CONFIG_SLOTS];
     private final double[] lastKI = new double[CONFIG_SLOTS];
