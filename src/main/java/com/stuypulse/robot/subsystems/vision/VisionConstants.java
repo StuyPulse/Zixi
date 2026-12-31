@@ -11,15 +11,17 @@ import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.tunable.TunableBoolean;
 import org.wpilib.tunable.Tunables;
 import org.wpilib.units.measure.Time;
-import org.wpilib.util.option.Option;
 
 import com.limelightvision.IMUMode;
 
 public interface VisionConstants {
     public interface VisionSettings {
         /**
-         * Boolean field that is toggleable via NetworkTables that determines whether HDR pipeline
-         * switching is utilized. HDR allows cameras to function effectively in a greater range of
+         * Boolean field that is toggleable via NetworkTables that determines, globally, whether HDR pipeline
+         * switching is utilized. If false, this will not run at all, overriding each camera's individual hdrEnabled 
+         * value.
+         * 
+         * HDR allows cameras to function effectively in a greater range of
          * lighting by switching rapidly between a variety of low, medium, and high lighting
          * pipelines.
          */
@@ -60,6 +62,7 @@ public interface VisionConstants {
         private final Transform3d robotToCamera;
         private final double stdDevFactor;
         private final CameraType type;
+        private final TunableBoolean hdrEnabled;
 
         /**
          * Internal constructor to setup a camera.
@@ -68,13 +71,15 @@ public interface VisionConstants {
          * @param robotToCamera transformation from the robot origin to the camera's position
          * @param stdDevFactor scalar factor to multiply the camera's standard deviations by
          * @param type the vision software backend used by the camera
+         * @param hdrEnabled whether HDR is enabled by default
          */
         private Camera(
-                String name, Transform3d robotToCamera, double stdDevFactor, CameraType type) {
+                String name, Transform3d robotToCamera, double stdDevFactor, CameraType type, boolean hdrEnabled) {
             this.name = name;
             this.robotToCamera = robotToCamera;
             this.stdDevFactor = stdDevFactor;
             this.type = type;
+            this.hdrEnabled = Tunables.addBoolean("/Tunables/Cameras/" + name + "/HDR Enabled", hdrEnabled);
         }
 
         public String getName() {
@@ -91,6 +96,14 @@ public interface VisionConstants {
 
         public CameraType getCameraType() {
             return this.type;
+        }
+
+        public boolean isHdrEnabled() {
+            return hdrEnabled.get();
+        }
+
+        public void setHdrEnabled(boolean enabled) {
+            hdrEnabled.set(enabled);
         }
     }
 
@@ -110,13 +123,13 @@ public interface VisionConstants {
 
         private static final Pipeline[] CACHED_VALS = values();
 
-        public static Option<Pipeline> fromIndex(int index) {
+        public static Pipeline fromIndex(int index) {
             for (Pipeline pipeline : CACHED_VALS) {
                 if (pipeline.getIndex() == index) {
-                    return Option.some(pipeline);
+                    return pipeline;
                 }
             }
-            return Option.none();
+            throw new IllegalArgumentException("Unknown pipeline index: " + index);
         }
     }
 

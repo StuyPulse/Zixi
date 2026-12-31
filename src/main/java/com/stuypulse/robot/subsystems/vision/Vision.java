@@ -25,14 +25,11 @@ import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
 import org.wpilib.system.Timer;
 import org.wpilib.util.Alert;
-import org.wpilib.util.option.Option;
-import org.wpilib.util.option.Some;
 
 import com.limelightvision.IMUMode;
 import com.limelightvision.Limelight;
 import java.util.ArrayList;
 import java.util.EnumMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
@@ -40,12 +37,6 @@ import java.util.function.Supplier;
 import org.littletonrobotics.junction.Logger;
 
 public class Vision extends PeriodicSubsystem {
-    private static final Alert pipelineDesync =
-            new Alert(
-                    "VisionPipelineDesync",
-                    "Not every camera instance has the same pipeline input value.",
-                    Alert.Level.LOW);
-
     /**
      * CameraEntry enforces coexistence of each camera's IO object, inputs, outputs, and alert.
      *
@@ -105,26 +96,12 @@ public class Vision extends PeriodicSubsystem {
     }
 
     /**
-     * Returns the pipeline, which may or may not be present.
+     * Returns the pipeline of a camera.
      *
-     * @return Pipeline index as an {@link Option}.
+     * @return The pipeline index
      */
-    public Option<Integer> getPipeline() {
-        Iterator<CameraEntry> iterator = cameras.values().iterator();
-        if (!iterator.hasNext()) { // if there are no cameras, there are no pipelines
-            return Option.none();
-        }
-        // find the first pipeline
-        int first = iterator.next().inputs().currentPipeline;
-        // check against first pipeline
-        boolean pipelinesAllSame =
-                cameras.values().stream().allMatch(i -> i.inputs().currentPipeline == first);
-        pipelineDesync.set(
-                !pipelinesAllSame); // set the alert to the opposite of whether all the pipelines
-        // are the same
-        // return the first pipeline regardless if all pipelines are the same, not too strict about
-        // it
-        return Option.some(first);
+    public int getPipeline(Camera camera) {
+        return cameras.get(camera).inputs().currentPipeline;
     }
 
     @Override
@@ -142,20 +119,22 @@ public class Vision extends PeriodicSubsystem {
             return;
         }
 
-        Option<Integer> pipelineOption = getPipeline();
+        /** Handles HDR for cameras */
+        if (VisionSettings.HDR_ENABLED.get() && hdrTimer.hasElapsed(VisionSettings.HDR_SWITCHING_INTERVAL)) {
+            for (Entry<Camera, CameraEntry> entry : cameras.entrySet()) {
+                Camera currentCamera = entry.getKey();
+                VisionIOOutputs currentOutputs = entry.getValue().outputs();
+                
+                if (!currentCamera.isHdrEnabled()) continue;
 
-        if (hdrTimer.hasElapsed(VisionConstants.VisionSettings.HDR_SWITCHING_INTERVAL)
-                && VisionConstants.VisionSettings.HDR_ENABLED.get()
-                && pipelineOption instanceof Some(Integer pipeline)) {
-            int nextPipeline =
+                int pipeline = getPipeline(currentCamera);
+                int nextPipeline = 
                     pipeline == Pipeline.HIGH_SUN.getIndex()
-                            ? Pipeline.LOW_SUN.getIndex()
-                            : Pipeline.HIGH_SUN.getIndex();
+                    ? Pipeline.LOW_SUN.getIndex()
+                    : Pipeline.HIGH_SUN.getIndex();
 
-            for (CameraEntry entry : cameras.values()) {
-                entry.outputs().pipeline = nextPipeline;
+                currentOutputs.pipeline = nextPipeline;
             }
-
             hdrTimer.reset();
         }
 
@@ -300,15 +279,14 @@ public class Vision extends PeriodicSubsystem {
     }
 
     /**
-     * Sets the next pipeline for all cameras.
+     * Sets the pipeline for a camera.
      *
-     * @param pipeline Next pipeline.
+     * @param Camera The camera to change the pipeline of 
+     * @param pipeline The new pipeline
      */
-    public Command setPipeline(int pipeline) {
+    public Command setPipeline(Camera camera, int pipeline) {
         return run(coroutine -> {
-                    for (CameraEntry entry : cameras.values()) {
-                        entry.outputs().pipeline = pipeline;
-                    }
+                    cameras.get(camera).outputs().pipeline = pipeline;
                 })
                 .named("Vision Set Pipeline");
     }
