@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798609886455" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798751210651" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -59,7 +59,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
-<li><a href="#pipelineDesync" tabindex="0">pipelineDesync</a></li>
 <li><a href="#consumer" tabindex="0">consumer</a></li>
 <li><a href="#cameras" tabindex="0">cameras</a></li>
 <li><a href="#rotationSupplier" tabindex="0">rotationSupplier</a></li>
@@ -74,12 +73,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getTargetX(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera)" tabindex="0">getTargetX(VisionConstants.Camera)</a></li>
-<li><a href="#getPipeline()" tabindex="0">getPipeline()</a></li>
+<li><a href="#getPipeline(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera)" tabindex="0">getPipeline(VisionConstants.Camera)</a></li>
 <li><a href="#periodic()" tabindex="0">periodic()</a></li>
 <li><a href="#periodicAfterScheduler()" tabindex="0">periodicAfterScheduler()</a></li>
 <li><a href="#enable()" tabindex="0">enable()</a></li>
 <li><a href="#disable()" tabindex="0">disable()</a></li>
-<li><a href="#setPipeline(int)" tabindex="0">setPipeline(int)</a></li>
+<li><a href="#setPipeline(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera,int)" tabindex="0">setPipeline(VisionConstants.Camera, int)</a></li>
 <li><a href="#setMegaTagMode(com.stuypulse.robot.subsystems.vision.VisionIO.MegaTagMode)" tabindex="0">setMegaTagMode(VisionIO.MegaTagMode)</a></li>
 <li><a href="#setVisionEnabled()" tabindex="0">setVisionEnabled()</a></li>
 <li><a href="#setVisionDisabled()" tabindex="0">setVisionDisabled()</a></li>
@@ -108,7 +107,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-42">Vision</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-39">Vision</a></span>
 <span class="extends-implements">extends <a href="../../util/PeriodicSubsystem.html" title="class in com.stuypulse.robot.util">PeriodicSubsystem</a></span></div>
 </div>
 </section>
@@ -154,12 +153,9 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>private final org.wpilib.system.Timer</code></div>
 <div class="col-second even-row-color"><code><a href="#hdrTimer" class="member-name-link">hdrTimer</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private static final org.wpilib.util.Alert</code></div>
-<div class="col-second odd-row-color"><code><a href="#pipelineDesync" class="member-name-link">pipelineDesync</a></code></div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a><wbr>&lt;org.wpilib.math.geometry.Rotation2d&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#rotationSupplier" class="member-name-link">rotationSupplier</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a><wbr>&lt;org.wpilib.math.geometry.Rotation2d&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#rotationSupplier" class="member-name-link">rotationSupplier</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -199,10 +195,10 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Enables vision via the global <a href="../../constants/GlobalSettings.EnabledSubsystems.html" title="interface in com.stuypulse.robot.constants"><code>GlobalSettings.EnabledSubsystems</code></a> entry.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.util.option.Option<wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPipeline()" class="member-name-link">getPipeline</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPipeline(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera)" class="member-name-link">getPipeline</a><wbr>(<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>&nbsp;camera)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the pipeline, which may or may not be present.</div>
+<div class="block">Returns the pipeline of a camera.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.geometry.Rotation2d</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTargetX(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera)" class="member-name-link">getTargetX</a><wbr>(<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>&nbsp;camera)</code></div>
@@ -248,9 +244,10 @@ applying outputs.</div>
 <div class="block">Sets the <a href="VisionIO.MegaTagMode.html" title="enum class in com.stuypulse.robot.subsystems.vision"><code>VisionIO.MegaTagMode</code></a> for all cameras, wrapped as a command.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.command3.Command</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPipeline(int)" class="member-name-link">setPipeline</a><wbr>(int&nbsp;pipeline)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPipeline(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera,int)" class="member-name-link">setPipeline</a><wbr>(<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>&nbsp;camera,
+ int&nbsp;pipeline)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets the next pipeline for all cameras.</div>
+<div class="block">Sets the pipeline for a camera.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.command3.Command</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setVisionDisabled()" class="member-name-link">setVisionDisabled</a>()</code></div>
@@ -286,18 +283,10 @@ applying outputs.</div>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="pipelineDesync">
-<h3>pipelineDesync</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">org.wpilib.util.Alert</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-43">pipelineDesync</a></span></div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="consumer">
 <h3>consumer</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="Vision.VisionConsumer.html" title="interface in com.stuypulse.robot.subsystems.vision">Vision.VisionConsumer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-74">consumer</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="Vision.VisionConsumer.html" title="interface in com.stuypulse.robot.subsystems.vision">Vision.VisionConsumer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-65">consumer</a></span></div>
 </div>
 </section>
 </li>
@@ -305,7 +294,7 @@ applying outputs.</div>
 <section class="detail" id="cameras">
 <h3>cameras</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumMap.html" title="class or interface in java.util" class="external-link">EnumMap</a>&lt;<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>, <a href="Vision.CameraEntry.html" title="class in com.stuypulse.robot.subsystems.vision">Vision.CameraEntry</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-75">cameras</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumMap.html" title="class or interface in java.util" class="external-link">EnumMap</a>&lt;<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>, <a href="Vision.CameraEntry.html" title="class in com.stuypulse.robot.subsystems.vision">Vision.CameraEntry</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-66">cameras</a></span></div>
 </div>
 </section>
 </li>
@@ -313,7 +302,7 @@ applying outputs.</div>
 <section class="detail" id="rotationSupplier">
 <h3>rotationSupplier</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.math.geometry.Rotation2d&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-76">rotationSupplier</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.math.geometry.Rotation2d&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-67">rotationSupplier</a></span></div>
 </div>
 </section>
 </li>
@@ -321,7 +310,7 @@ applying outputs.</div>
 <section class="detail" id="hdrTimer">
 <h3>hdrTimer</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.system.Timer</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-78">hdrTimer</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.system.Timer</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-69">hdrTimer</a></span></div>
 </div>
 </section>
 </li>
@@ -337,7 +326,7 @@ applying outputs.</div>
 <section class="detail" id="&lt;init&gt;(com.stuypulse.robot.subsystems.vision.Vision.VisionConsumer,java.util.EnumMap,java.util.function.Supplier)">
 <h3>Vision</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-80">Vision</a></span><wbr><span class="parameters">(<a href="Vision.VisionConsumer.html" title="interface in com.stuypulse.robot.subsystems.vision">Vision.VisionConsumer</a>&nbsp;consumer,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-71">Vision</a></span><wbr><span class="parameters">(<a href="Vision.VisionConsumer.html" title="interface in com.stuypulse.robot.subsystems.vision">Vision.VisionConsumer</a>&nbsp;consumer,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumMap.html" title="class or interface in java.util" class="external-link">EnumMap</a>&lt;<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>, <a href="VisionIO.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionIO</a>&gt;&nbsp;cameraIOMap,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.math.geometry.Rotation2d&gt;&nbsp;rotationSupplier)</span></div>
 </div>
@@ -355,7 +344,7 @@ applying outputs.</div>
 <section class="detail" id="getTargetX(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera)">
 <h3>getTargetX</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.math.geometry.Rotation2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-103">getTargetX</a></span><wbr><span class="parameters">(<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>&nbsp;camera)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.math.geometry.Rotation2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-94">getTargetX</a></span><wbr><span class="parameters">(<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>&nbsp;camera)</span></div>
 <div class="block">Returns the X angle to the best target, which can be used for simple servoing with vision.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -365,14 +354,14 @@ applying outputs.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="getPipeline()">
+<section class="detail" id="getPipeline(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera)">
 <h3>getPipeline</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.util.option.Option&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-112">getPipeline</a></span>()</div>
-<div class="block">Returns the pipeline, which may or may not be present.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-103">getPipeline</a></span><wbr><span class="parameters">(<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>&nbsp;camera)</span></div>
+<div class="block">Returns the pipeline of a camera.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Pipeline index as an <code>Option</code>.</dd>
+<dd>The pipeline index</dd>
 </dl>
 </div>
 </section>
@@ -381,7 +370,7 @@ applying outputs.</div>
 <section class="detail" id="periodic()">
 <h3>periodic</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-130">periodic</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-107">periodic</a></span>()</div>
 <div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="../../util/PeriodicSubsystem.html#periodic()">PeriodicSubsystem</a></code></span></div>
 <div class="block">This method is called periodically before <code>Scheduler.run()</code>, and should be overridden for
 processing inputs.</div>
@@ -396,7 +385,7 @@ processing inputs.</div>
 <section class="detail" id="periodicAfterScheduler()">
 <h3>periodicAfterScheduler</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-271">periodicAfterScheduler</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-249">periodicAfterScheduler</a></span>()</div>
 <div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="../../util/PeriodicSubsystem.html#periodicAfterScheduler()">PeriodicSubsystem</a></code></span></div>
 <div class="block">This method is called periodically after <code>Scheduler.run()</code>, and should be overridden for
 applying outputs.</div>
@@ -411,7 +400,7 @@ applying outputs.</div>
 <section class="detail" id="enable()">
 <h3>enable</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-295">enable</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-273">enable</a></span>()</div>
 <div class="block">Enables vision via the global <a href="../../constants/GlobalSettings.EnabledSubsystems.html" title="interface in com.stuypulse.robot.constants"><code>GlobalSettings.EnabledSubsystems</code></a> entry.</div>
 </div>
 </section>
@@ -420,20 +409,22 @@ applying outputs.</div>
 <section class="detail" id="disable()">
 <h3>disable</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-300">disable</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-278">disable</a></span>()</div>
 <div class="block">Disables vision via the global <a href="../../constants/GlobalSettings.EnabledSubsystems.html" title="interface in com.stuypulse.robot.constants"><code>GlobalSettings.EnabledSubsystems</code></a> entry.</div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="setPipeline(int)">
+<section class="detail" id="setPipeline(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera,int)">
 <h3>setPipeline</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-309">setPipeline</a></span><wbr><span class="parameters">(int&nbsp;pipeline)</span></div>
-<div class="block">Sets the next pipeline for all cameras.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-288">setPipeline</a></span><wbr><span class="parameters">(<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>&nbsp;camera,
+ int&nbsp;pipeline)</span></div>
+<div class="block">Sets the pipeline for a camera.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>pipeline</code> - Next pipeline.</dd>
+<dd><code>camera</code> - The camera to change the pipeline of</dd>
+<dd><code>pipeline</code> - The new pipeline</dd>
 </dl>
 </div>
 </section>
@@ -442,7 +433,7 @@ applying outputs.</div>
 <section class="detail" id="setMegaTagMode(com.stuypulse.robot.subsystems.vision.VisionIO.MegaTagMode)">
 <h3>setMegaTagMode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-324">setMegaTagMode</a></span><wbr><span class="parameters">(<a href="VisionIO.MegaTagMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionIO.MegaTagMode</a>&nbsp;mode)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-301">setMegaTagMode</a></span><wbr><span class="parameters">(<a href="VisionIO.MegaTagMode.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionIO.MegaTagMode</a>&nbsp;mode)</span></div>
 <div class="block">Sets the <a href="VisionIO.MegaTagMode.html" title="enum class in com.stuypulse.robot.subsystems.vision"><code>VisionIO.MegaTagMode</code></a> for all cameras, wrapped as a command.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -457,7 +448,7 @@ applying outputs.</div>
 <section class="detail" id="setVisionEnabled()">
 <h3>setVisionEnabled</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-338">setVisionEnabled</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-315">setVisionEnabled</a></span>()</div>
 <div class="block">Commands vision enabling via the global <a href="../../constants/GlobalSettings.EnabledSubsystems.html" title="interface in com.stuypulse.robot.constants"><code>GlobalSettings.EnabledSubsystems</code></a> entry.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -470,7 +461,7 @@ applying outputs.</div>
 <section class="detail" id="setVisionDisabled()">
 <h3>setVisionDisabled</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-350">setVisionDisabled</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-327">setVisionDisabled</a></span>()</div>
 <div class="block">Commands vision disabling via the global <a href="../../constants/GlobalSettings.EnabledSubsystems.html" title="interface in com.stuypulse.robot.constants"><code>GlobalSettings.EnabledSubsystems</code></a> entry.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -483,7 +474,7 @@ applying outputs.</div>
 <section class="detail" id="setAprilTagAllowlist(int[])">
 <h3>setAprilTagAllowlist</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-363">setAprilTagAllowlist</a></span><wbr><span class="parameters">(int[]&nbsp;allowlist)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-340">setAprilTagAllowlist</a></span><wbr><span class="parameters">(int[]&nbsp;allowlist)</span></div>
 <div class="block">Sets the AprilTag allowlist for all cameras via a command.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -498,7 +489,7 @@ applying outputs.</div>
 <section class="detail" id="setIMUMode(com.limelightvision.IMUMode,java.lang.String)">
 <h3>setIMUMode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-380">setIMUMode</a></span><wbr><span class="parameters">(com.limelightvision.IMUMode&nbsp;imuMode,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-357">setIMUMode</a></span><wbr><span class="parameters">(com.limelightvision.IMUMode&nbsp;imuMode,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Sets the IMU mode for all cameras via a command.</div>
 <dl class="notes">
@@ -521,7 +512,7 @@ applying outputs.</div>
 <section class="detail" id="setIMUMode(com.limelightvision.IMUMode)">
 <h3>setIMUMode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-396">setIMUMode</a></span><wbr><span class="parameters">(com.limelightvision.IMUMode&nbsp;imuMode)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-373">setIMUMode</a></span><wbr><span class="parameters">(com.limelightvision.IMUMode&nbsp;imuMode)</span></div>
 <div class="block">Sets the IMU mode for all cameras via a command.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -542,7 +533,7 @@ applying outputs.</div>
 <section class="detail" id="resetIMU()">
 <h3>resetIMU</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-406">resetIMU</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.command3.Command</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/Vision.html#line-383">resetIMU</a></span>()</div>
 <div class="block">Resets the IMU mode to the default for all cameras via a command.</div>
 <dl class="notes">
 <dt>Returns:</dt>

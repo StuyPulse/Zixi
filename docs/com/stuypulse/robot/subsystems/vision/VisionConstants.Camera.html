@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798609886456" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798751210652" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -64,11 +64,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#robotToCamera" tabindex="0">robotToCamera</a></li>
 <li><a href="#stdDevFactor" tabindex="0">stdDevFactor</a></li>
 <li><a href="#type" tabindex="0">type</a></li>
+<li><a href="#hdrEnabled" tabindex="0">hdrEnabled</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,double,com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType)" tabindex="0">Camera(String, Transform3d, double, VisionConstants.CameraType)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,double,com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType,boolean)" tabindex="0">Camera(String, Transform3d, double, VisionConstants.CameraType, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -79,6 +80,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#getRobotToCamera()" tabindex="0">getRobotToCamera()</a></li>
 <li><a href="#getStdDevFactor()" tabindex="0">getStdDevFactor()</a></li>
 <li><a href="#getCameraType()" tabindex="0">getCameraType()</a></li>
+<li><a href="#isHdrEnabled()" tabindex="0">isHdrEnabled()</a></li>
+<li><a href="#setHdrEnabled(boolean)" tabindex="0">setHdrEnabled(boolean)</a></li>
 </ol>
 </li>
 </ol>
@@ -104,7 +107,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.html#line-56">VisionConstants.Camera</a></span>
+<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.html#line-58">VisionConstants.Camera</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>&gt;</span></div>
 <div class="block">Represents a camera from its physical position and identified by name, which must be unique.
 
@@ -133,18 +136,21 @@ NAME("detailed name", <code>new Transform3d(x, y, z, rotation)</code>, 1.0, Came
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#name" class="member-name-link">name</a></code></div>
+<div class="col-first even-row-color"><code>private final org.wpilib.tunable.TunableBoolean</code></div>
+<div class="col-second even-row-color"><code><a href="#hdrEnabled" class="member-name-link">hdrEnabled</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final org.wpilib.math.geometry.Transform3d</code></div>
-<div class="col-second odd-row-color"><code><a href="#robotToCamera" class="member-name-link">robotToCamera</a></code></div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#name" class="member-name-link">name</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final double</code></div>
-<div class="col-second even-row-color"><code><a href="#stdDevFactor" class="member-name-link">stdDevFactor</a></code></div>
+<div class="col-first even-row-color"><code>private final org.wpilib.math.geometry.Transform3d</code></div>
+<div class="col-second even-row-color"><code><a href="#robotToCamera" class="member-name-link">robotToCamera</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final <a href="VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#type" class="member-name-link">type</a></code></div>
+<div class="col-first odd-row-color"><code>private final double</code></div>
+<div class="col-second odd-row-color"><code><a href="#stdDevFactor" class="member-name-link">stdDevFactor</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private final <a href="VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></code></div>
+<div class="col-second even-row-color"><code><a href="#type" class="member-name-link">type</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -158,10 +164,11 @@ NAME("detailed name", <code>new Transform3d(x, y, z, rotation)</code>, 1.0, Came
 <div class="table-header col-second">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>private </code></div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,double,com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType)" class="member-name-link">Camera</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,double,com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType,boolean)" class="member-name-link">Camera</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  org.wpilib.math.geometry.Transform3d&nbsp;robotToCamera,
  double&nbsp;stdDevFactor,
- <a href="VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a>&nbsp;type)</code></div>
+ <a href="VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a>&nbsp;type,
+ boolean&nbsp;hdrEnabled)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Internal constructor to setup a camera.</div>
 </div>
@@ -190,6 +197,12 @@ NAME("detailed name", <code>new Transform3d(x, y, z, rotation)</code>, 1.0, Came
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStdDevFactor()" class="member-name-link">getStdDevFactor</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isHdrEnabled()" class="member-name-link">isHdrEnabled</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHdrEnabled(boolean)" class="member-name-link">setHdrEnabled</a><wbr>(boolean&nbsp;enabled)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
@@ -226,7 +239,7 @@ the order they are declared.</div>
 <section class="detail" id="name">
 <h3>name</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-59">name</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-61">name</a></span></div>
 </div>
 </section>
 </li>
@@ -234,7 +247,7 @@ the order they are declared.</div>
 <section class="detail" id="robotToCamera">
 <h3>robotToCamera</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.math.geometry.Transform3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-60">robotToCamera</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.math.geometry.Transform3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-62">robotToCamera</a></span></div>
 </div>
 </section>
 </li>
@@ -242,7 +255,7 @@ the order they are declared.</div>
 <section class="detail" id="stdDevFactor">
 <h3>stdDevFactor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-61">stdDevFactor</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-63">stdDevFactor</a></span></div>
 </div>
 </section>
 </li>
@@ -250,7 +263,15 @@ the order they are declared.</div>
 <section class="detail" id="type">
 <h3>type</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-62">type</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-64">type</a></span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hdrEnabled">
+<h3>hdrEnabled</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.wpilib.tunable.TunableBoolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-65">hdrEnabled</a></span></div>
 </div>
 </section>
 </li>
@@ -263,13 +284,14 @@ the order they are declared.</div>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.lang.String,org.wpilib.math.geometry.Transform3d,double,com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType)">
+<section class="detail" id="&lt;init&gt;(java.lang.String,org.wpilib.math.geometry.Transform3d,double,com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType,boolean)">
 <h3>Camera</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-72">Camera</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-76">Camera</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  org.wpilib.math.geometry.Transform3d&nbsp;robotToCamera,
  double&nbsp;stdDevFactor,
- <a href="VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a>&nbsp;type)</span></div>
+ <a href="VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a>&nbsp;type,
+ boolean&nbsp;hdrEnabled)</span></div>
 <div class="block">Internal constructor to setup a camera.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -277,6 +299,7 @@ the order they are declared.</div>
 <dd><code>robotToCamera</code> - transformation from the robot origin to the camera's position</dd>
 <dd><code>stdDevFactor</code> - scalar factor to multiply the camera's standard deviations by</dd>
 <dd><code>type</code> - the vision software backend used by the camera</dd>
+<dd><code>hdrEnabled</code> - whether HDR is enabled by default</dd>
 </dl>
 </div>
 </section>
@@ -293,7 +316,7 @@ the order they are declared.</div>
 <section class="detail" id="values()">
 <h3>values</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-56">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-58">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -307,7 +330,7 @@ the order they are declared.</div>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-56">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-58">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -328,7 +351,7 @@ not permitted.)</div>
 <section class="detail" id="getName()">
 <h3>getName</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-80">getName</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-90">getName</a></span>()</div>
 </div>
 </section>
 </li>
@@ -336,7 +359,7 @@ not permitted.)</div>
 <section class="detail" id="getRobotToCamera()">
 <h3>getRobotToCamera</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.math.geometry.Transform3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-84">getRobotToCamera</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.math.geometry.Transform3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-94">getRobotToCamera</a></span>()</div>
 </div>
 </section>
 </li>
@@ -344,7 +367,7 @@ not permitted.)</div>
 <section class="detail" id="getStdDevFactor()">
 <h3>getStdDevFactor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-88">getStdDevFactor</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-98">getStdDevFactor</a></span>()</div>
 </div>
 </section>
 </li>
@@ -352,7 +375,23 @@ not permitted.)</div>
 <section class="detail" id="getCameraType()">
 <h3>getCameraType</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-92">getCameraType</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="VisionConstants.CameraType.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.CameraType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-102">getCameraType</a></span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isHdrEnabled()">
+<h3>isHdrEnabled</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-106">isHdrEnabled</a></span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setHdrEnabled(boolean)">
+<h3>setHdrEnabled</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#line-110">setHdrEnabled</a></span><wbr><span class="parameters">(boolean&nbsp;enabled)</span></div>
 </div>
 </section>
 </li>

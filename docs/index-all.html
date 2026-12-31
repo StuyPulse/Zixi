@@ -12,7 +12,7 @@
 <script type="text/javascript" src="script-files/script.js"></script>
 <script type="text/javascript" src="script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798609886474" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="betterjdocs.css"><link rel="icon" href="favicon.svg?t=1798751210679" type="image/x-icon"><script defer type="module" src="shared/hash-navigation.js"></script><script defer type="module" src="shared/svgs.js"></script><script defer type="module" src="shared/syntax-highlighting.js"></script><script defer type="module" src="shared/theme.js"></script><script defer type="module" src="shared/utils.js"></script></head>
 <body class="index-page">
 <script type="text/javascript">const pathtoroot = "./";
 loadScripts(document, 'script');</script>
@@ -226,7 +226,7 @@ axis.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html#camera" class="member-name-link">camera</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIOPhoton.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIOPhoton</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,double,com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType)" class="member-name-link">Camera(String, Transform3d, double, VisionConstants.CameraType)</a> - Constructor for enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#%3Cinit%3E(java.lang.String,org.wpilib.math.geometry.Transform3d,double,com.stuypulse.robot.subsystems.vision.VisionConstants.CameraType,boolean)" class="member-name-link">Camera(String, Transform3d, double, VisionConstants.CameraType, boolean)</a> - Constructor for enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
 <dd>
 <div class="block">Internal constructor to setup a camera.</div>
 </dd>
@@ -756,9 +756,9 @@ the value based on the provided default value.</div>
 <dd>
 <div class="block">Lists the available path names for an autonomous format.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#getPipeline()" class="member-name-link">getPipeline()</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#getPipeline(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera)" class="member-name-link">getPipeline(VisionConstants.Camera)</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>
-<div class="block">Returns the pipeline, which may or may not be present.</div>
+<div class="block">Returns the pipeline of a camera.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/Swerve.html#getPose()" class="member-name-link">getPose()</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></dt>
 <dd>
@@ -879,10 +879,12 @@ external dashboards.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#HDR_ENABLED" class="member-name-link">HDR_ENABLED</a> - Static variable in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionSettings</a></dt>
 <dd>
-<div class="block">Boolean field that is toggleable via NetworkTables that determines whether HDR pipeline
-switching is utilized.</div>
+<div class="block">Boolean field that is toggleable via NetworkTables that determines, globally, whether HDR
+pipeline switching is utilized.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html#HDR_SWITCHING_INTERVAL" class="member-name-link">HDR_SWITCHING_INTERVAL</a> - Static variable in interface com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.VisionSettings.html" title="interface in com.stuypulse.robot.subsystems.vision">VisionConstants.VisionSettings</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#hdrEnabled" class="member-name-link">hdrEnabled</a> - Variable in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#hdrTimer" class="member-name-link">hdrTimer</a> - Variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>&nbsp;</dd>
@@ -928,6 +930,8 @@ switching is utilized.</div>
 <div class="block">Checks the alliance the robot is on</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/PhoenixOdometryThread.html#isCANFD" class="member-name-link">isCANFD</a> - Static variable in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/PhoenixOdometryThread.html" title="class in com.stuypulse.robot.subsystems.swerve">PhoenixOdometryThread</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#isHdrEnabled()" class="member-name-link">isHdrEnabled()</a> - Method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html#isSupportedArrayType(java.lang.Object)" class="member-name-link">isSupportedArrayType(Object)</a> - Static method in class com.stuypulse.robot.util.talonfx.logged.<a href="com/stuypulse/robot/util/talonfx/logged/LogTableUtil.html" title="class in com.stuypulse.robot.util.talonfx.logged">LogTableUtil</a></dt>
 <dd>&nbsp;</dd>
@@ -1367,8 +1371,6 @@ scheduler.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html#%3Cinit%3E(int)" class="member-name-link">Pipeline(int)</a> - Constructor for enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Pipeline.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Pipeline</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#pipelineDesync" class="member-name-link">pipelineDesync</a> - Static variable in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html#pose" class="member-name-link">pose</a> - Variable in record class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionIO.PoseObservation.html" title="class in com.stuypulse.robot.subsystems.vision">VisionIO.PoseObservation</a></dt>
 <dd>
 <div class="block">The field for the <code>pose</code> record component.</div>
@@ -1595,6 +1597,8 @@ the value.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html#setDriveVelocity(double)" class="member-name-link">setDriveVelocity(double)</a> - Method in class com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIOTalonFXS.html" title="class in com.stuypulse.robot.subsystems.swerve">ModuleIOTalonFXS</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html#setHdrEnabled(boolean)" class="member-name-link">setHdrEnabled(boolean)</a> - Method in enum class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/VisionConstants.Camera.html" title="enum class in com.stuypulse.robot.subsystems.vision">VisionConstants.Camera</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#setIMUMode(com.limelightvision.IMUMode)" class="member-name-link">setIMUMode(IMUMode)</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>
 <div class="block">Sets the IMU mode for all cameras via a command.</div>
@@ -1615,9 +1619,9 @@ the value.</div>
 <dd>
 <div class="block">Sets the <a href="com/stuypulse/robot/subsystems/vision/VisionIO.MegaTagMode.html" title="enum class in com.stuypulse.robot.subsystems.vision"><code>VisionIO.MegaTagMode</code></a> for all cameras, wrapped as a command.</div>
 </dd>
-<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#setPipeline(int)" class="member-name-link">setPipeline(int)</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
+<dt><a href="com/stuypulse/robot/subsystems/vision/Vision.html#setPipeline(com.stuypulse.robot.subsystems.vision.VisionConstants.Camera,int)" class="member-name-link">setPipeline(VisionConstants.Camera, int)</a> - Method in class com.stuypulse.robot.subsystems.vision.<a href="com/stuypulse/robot/subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></dt>
 <dd>
-<div class="block">Sets the next pipeline for all cameras.</div>
+<div class="block">Sets the pipeline for a camera.</div>
 </dd>
 <dt><a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.html#setTurnOpenLoop(double)" class="member-name-link">setTurnOpenLoop(double)</a> - Method in interface com.stuypulse.robot.subsystems.swerve.<a href="com/stuypulse/robot/subsystems/swerve/ModuleIO.html" title="interface in com.stuypulse.robot.subsystems.swerve">ModuleIO</a></dt>
 <dd>
