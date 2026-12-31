@@ -281,7 +281,7 @@ public class Vision extends PeriodicSubsystem {
     /**
      * Sets the pipeline for a camera.
      *
-     * @param Camera The camera to change the pipeline of 
+     * @param camera The camera to change the pipeline of 
      * @param pipeline The new pipeline
      */
     public Command setPipeline(Camera camera, int pipeline) {
