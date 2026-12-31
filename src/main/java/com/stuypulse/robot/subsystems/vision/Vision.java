@@ -201,12 +201,10 @@ public class Vision extends PeriodicSubsystem {
                                                 .MAX_Z_ERROR // Must have realistic Z coordinate
 
                                 // Must be within the field boundaries
-                                || observation.pose().getX() < 0.0
-                                || observation.pose().getX()
-                                        > FieldConstants.FIELD_LAYOUT.getFieldLength()
-                                || observation.pose().getY() < 0.0
-                                || observation.pose().getY()
-                                        > FieldConstants.FIELD_LAYOUT.getFieldWidth();
+                                || Math.abs(observation.pose().getX())
+                                        > FieldConstants.FIELD_LAYOUT.getFieldLength() / 2.0
+                                || Math.abs(observation.pose().getY())
+                                        > FieldConstants.FIELD_LAYOUT.getFieldWidth() / 2.0;
 
                 // Add pose to log
                 robotPoses.add(observation.pose());

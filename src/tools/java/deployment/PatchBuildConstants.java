@@ -75,7 +75,8 @@ public class PatchBuildConstants {
                     message = getCommitMessage();
                     pushStatus = getCommitPushStatus();
 
-                    if (pushStatus == PushStatus.PUSHED || pushStatus == PushStatus.POSSIBLY_PUSHED) {
+                    if (pushStatus == PushStatus.PUSHED
+                            || pushStatus == PushStatus.POSSIBLY_PUSHED) {
                         commitLink = getCommitLink();
                     }
                 } else {
