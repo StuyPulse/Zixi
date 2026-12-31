@@ -39,6 +39,7 @@ public class VisionIOPhoton implements VisionIO {
     @Override
     public void updateInputs(VisionIOInputs inputs) {
         inputs.connected = camera.isConnected();
+        inputs.currentPipeline = camera.getPipelineIndex();
 
         // Read new camera observations
         Set<Short> tagIds = new HashSet<>();
