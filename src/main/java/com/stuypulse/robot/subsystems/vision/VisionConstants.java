@@ -6,8 +6,6 @@ package com.stuypulse.robot.subsystems.vision;
 
 import static org.wpilib.units.Units.Seconds;
 
-import java.util.Optional;
-
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.tunable.TunableBoolean;
@@ -15,19 +13,19 @@ import org.wpilib.tunable.Tunables;
 import org.wpilib.units.measure.Time;
 
 import com.limelightvision.IMUMode;
+import java.util.Optional;
 
 public interface VisionConstants {
     public interface VisionSettings {
         /**
-         * Boolean field that is toggleable via NetworkTables that determines, globally, whether HDR pipeline
-         * switching is utilized. If false, this will not run at all, overriding each camera's individual hdrEnabled 
-         * value.
-         * 
-         * HDR allows cameras to function effectively in a greater range of
-         * lighting by switching rapidly between a variety of low, medium, and high lighting
-         * pipelines.
+         * Boolean field that is toggleable via NetworkTables that determines, globally, whether HDR
+         * pipeline switching is utilized. If false, this will not run at all, overriding each
+         * camera's individual hdrEnabled value.
+         *
+         * <p>HDR allows cameras to function effectively in a greater range of lighting by switching
+         * rapidly between a variety of low, medium, and high lighting pipelines.
          */
-        TunableBoolean HDR_ENABLED = Tunables.addBoolean("/Tuning/Vision/HDR Enabled", false);
+        TunableBoolean HDR_ENABLED = Tunables.addBoolean("Vision/HDR Enabled", false);
 
         Time HDR_SWITCHING_INTERVAL = Seconds.of(0.5);
 
@@ -76,12 +74,16 @@ public interface VisionConstants {
          * @param hdrEnabled whether HDR is enabled by default
          */
         private Camera(
-                String name, Transform3d robotToCamera, double stdDevFactor, CameraType type, boolean hdrEnabled) {
+                String name,
+                Transform3d robotToCamera,
+                double stdDevFactor,
+                CameraType type,
+                boolean hdrEnabled) {
             this.name = name;
             this.robotToCamera = robotToCamera;
             this.stdDevFactor = stdDevFactor;
             this.type = type;
-            this.hdrEnabled = Tunables.addBoolean("/Tunables/Cameras/" + name + "/HDR Enabled", hdrEnabled);
+            this.hdrEnabled = Tunables.addBoolean("Vision/Cameras/" + name + "/HDR Enabled", hdrEnabled);
         }
 
         public String getName() {
