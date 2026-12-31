@@ -1,7 +1,7 @@
 {
-  "message": "fix: allow cameras to have independent pipelines (#84)\n\n## Overview\nAllows cameras to have independent pipelines instead of them all having\nthe same one\n\n## Changes\n- Removed pipeline desync alert and syncing requirement stuff\n- Removed `Option` wrapping for pipelines\n    - `getPipeline` returns an integer, and takes in a `Camera`\n- Made `Pipeline.fromIndex` return an integer, and throw an\n`IllegalArgumentException` if a pipeline for the index doesn't exist\n- Made `setPipeline` command target individual cameras\n- Added per-camera HDR toggles using a `TunableBoolean` and handled HDR\non all cameras independently\n- Fixed pipeline input updating\n   - `VisionIOPhoton` never updated the `currentPipeline`\n- `VisionIOLimelight` only updated the `currentPipeline` if the results\nwere valid",
-  "hash": "47fbdc0d88d60c99acbb88860cbaf02334b0ce28",
-  "commitTimestamp": "2026-12-31T16:01:26-05:00",
-  "triggerTimestamp": "2026-12-31T21:01:31.569Z",
+  "message": "fix: javadoc param name of camera for setPipeline",
+  "hash": "9254d786a9e46a87d41f9d4384a7706115d431cf",
+  "commitTimestamp": "2026-12-31T16:05:03-05:00",
+  "triggerTimestamp": "2026-12-31T21:05:06.923Z",
   "manuallyTriggered": false
 }
