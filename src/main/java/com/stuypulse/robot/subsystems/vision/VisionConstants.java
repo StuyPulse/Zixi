@@ -6,6 +6,8 @@ package com.stuypulse.robot.subsystems.vision;
 
 import static org.wpilib.units.Units.Seconds;
 
+import java.util.Optional;
+
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.tunable.TunableBoolean;
@@ -123,13 +125,13 @@ public interface VisionConstants {
 
         private static final Pipeline[] CACHED_VALS = values();
 
-        public static Pipeline fromIndex(int index) {
+        public static Optional<Pipeline> fromIndex(int index) {
             for (Pipeline pipeline : CACHED_VALS) {
                 if (pipeline.getIndex() == index) {
-                    return pipeline;
+                    return Optional.of(pipeline);
                 }
             }
-            throw new IllegalArgumentException("Unknown pipeline index: " + index);
+            return Optional.empty();
         }
     }
 
