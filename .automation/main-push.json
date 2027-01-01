@@ -1,7 +1,7 @@
 {
-  "message": "clean: remove extra .gitkeep files",
-  "hash": "fae6e72d91c8797a3acf505a4e4a0281238b8e6e",
-  "commitTimestamp": "2027-01-01T14:55:15-05:00",
-  "triggerTimestamp": "2027-01-01T19:56:52.982Z",
+  "message": "fix: resolve auton alert allocation, chooser listener crashes, and error messages (#88)\n\n- Group auton alerts and assign unique IDs to failed paths.\n- Replace the chooser listener with an empty when AutonOpMode closes.\n- Standardize error reporting in `BLinePathLoader`,\n`PathPlannerPathLoader`, and `PathUtil`.\n- Add more specific error messages for missing directories, read\nfailures, and directory iteration exceptions in `PathUtil`",
+  "hash": "44e1bdcac8b0057bbb17e457821e91b0d779043e",
+  "commitTimestamp": "2027-01-01T15:01:11-05:00",
+  "triggerTimestamp": "2027-01-01T20:01:14.157Z",
   "manuallyTriggered": false
 }
