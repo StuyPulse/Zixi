@@ -20,8 +20,8 @@ import org.wpilib.units.measure.Time;
 public class AsymmetricDebouncer {
     private double riseTimeSeconds;
     private double fallTimeSeconds;
-    private final Timer timer = new Timer();
-    private boolean baseline = false;
+    private final Timer timer;
+    private boolean baseline;
 
     /**
      * Constructs an AsymmetricDebouncer.
@@ -34,7 +34,8 @@ public class AsymmetricDebouncer {
     public AsymmetricDebouncer(double riseSeconds, double fallSeconds) {
         riseTimeSeconds = riseSeconds;
         fallTimeSeconds = fallSeconds;
-        timer.start();
+        timer = Timer.createStarted();
+        baseline = false;
     }
 
     /**

@@ -32,12 +32,14 @@ public class TalonFXConfig {
     private final VoltageConfigs voltageConfigs = new VoltageConfigs();
     private final TorqueCurrentConfigs torqueCurrentConfigs = new TorqueCurrentConfigs();
 
-    private final double[] lastKP = new double[3];
-    private final double[] lastKI = new double[3];
-    private final double[] lastKD = new double[3];
-    private final double[] lastKS = new double[3];
-    private final double[] lastKV = new double[3];
-    private final double[] lastKA = new double[3];
+    private static final int CONFIG_SLOTS = 3;
+
+    private final double[] lastKP = new double[CONFIG_SLOTS];
+    private final double[] lastKI = new double[CONFIG_SLOTS];
+    private final double[] lastKD = new double[CONFIG_SLOTS];
+    private final double[] lastKS = new double[CONFIG_SLOTS];
+    private final double[] lastKV = new double[CONFIG_SLOTS];
+    private final double[] lastKA = new double[CONFIG_SLOTS];
 
     /**
      * Applies this configuration to the specified TalonFX motor controller.

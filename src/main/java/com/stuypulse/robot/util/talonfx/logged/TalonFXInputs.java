@@ -35,7 +35,7 @@ import org.littletonrobotics.junction.inputs.LoggableInputs;
  * @author Faizaan (https://github.com/Faizaan-J)
  */
 public class TalonFXInputs implements LoggableInputs, Cloneable {
-    public boolean connected;
+    public boolean connected = false;
     public Current supplyCurrent = Amps.zero();
     public Current statorCurrent = Amps.zero();
     public Temperature temperature = Celsius.zero();
@@ -43,7 +43,7 @@ public class TalonFXInputs implements LoggableInputs, Cloneable {
     public Voltage appliedVoltage = Volts.zero();
     public AngularVelocity velocity = DegreesPerSecond.zero();
 
-    private Map<String, Object> additionalSignalValues = new HashMap<>();
+    private Map<String, Object> additionalSignalValues = new HashMap<String, Object>();
 
     /**
      * Records additional StatusSignals to be logged.

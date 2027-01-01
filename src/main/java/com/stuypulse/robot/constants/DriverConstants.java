@@ -17,7 +17,7 @@ import org.wpilib.units.measure.Time;
 public interface DriverConstants {
 
     public interface Driver {
-        int DRIVER_INDEX = 0;
+        int CONTROLLER_0 = 0;
         double BUZZ_TIME = 1.0;
         double BUZZ_INTENSITY = 1.0;
 
@@ -55,6 +55,7 @@ public interface DriverConstants {
     }
 
     public interface DriveConstraints {
+        //TODO: FIND REAL CONSTANTS
         LinearVelocity MAX_VELOCITY = MetersPerSecond.of(4.16);
 
         AngularVelocity MAX_ANGULAR_VEL = DegreesPerSecond.of(300.0);

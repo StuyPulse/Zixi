@@ -30,8 +30,6 @@ import java.util.concurrent.locks.ReentrantLock;
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 
-// import org.wpilib.wpilibj2.command.sysid.SysIdRoutine;
-
 public class Swerve extends PeriodicSubsystem {
     // TunerConstants doesn't include these constants, so they are declared locally
     static final double ODOMETRY_FREQUENCY = TunerConstants.kCANBus.isNetworkFD() ? 250.0 : 100.0;
@@ -56,7 +54,6 @@ public class Swerve extends PeriodicSubsystem {
     private final GyroIO gyroIO;
     private final GyroIOInputsAutoLogged gyroInputs = new GyroIOInputsAutoLogged();
     private final Module[] modules = new Module[4]; // FL, FR, BL, BR
-    // private final SysIdRoutine sysId;
     private final Alert gyroDisconnectedAlert =
             new Alert(
                     "SwerveGyroDisconnect",
@@ -115,17 +112,6 @@ public class Swerve extends PeriodicSubsystem {
         // (targetPose) -> {
         // Logger.recordOutput("Odometry/TrajectorySetpoint", targetPose);
         // });
-
-        // Configure SysId
-        // sysId =
-        // new SysIdRoutine(
-        // new SysIdRoutine.Config(
-        // null,
-        // null,
-        // null,
-        // (state) -> Logger.recordOutput("Drive/SysIdState", state.toString())),
-        // new SysIdRoutine.Mechanism(
-        // (voltage) -> runCharacterization(voltage.in(Volts)), null, this));
     }
 
     @Override

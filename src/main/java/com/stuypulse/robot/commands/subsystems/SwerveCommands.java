@@ -41,7 +41,7 @@ public final class SwerveCommands {
                         coroutine -> {
                             swerve.resetPose(pose);
                         })
-                .named("Swerve ResetPose");
+                .named("Swerve Reset Pose");
     }
 
     public static Command resetHeading(Swerve swerve, Rotation2d heading) {
@@ -107,15 +107,15 @@ public final class SwerveCommands {
                                     velocitySamples.clear();
                                     voltageSamples.clear();
                                 })
-                        .named("Reset data");
+                        .named("Reset Data");
 
         Command orientModules =
                 drive.runRepeatedly(() -> drive.runCharacterization(0.0))
-                        .named("Orient modules")
-                        .withTimeout(SwerveCharacterization.FF_START_DELAY);
+                        .named("Orient Modules")
+                        .withTimeout(SwerveConstants.Characterization.FF_START_DELAY);
 
         Command startTimer =
-                Command.noRequirements(coroutine -> timer.restart()).named("Start timer");
+                Command.noRequirements(coroutine -> timer.restart()).named("Start Timer");
 
         Command accelerateAndGatherData =
                 drive.runRepeatedly(
@@ -148,7 +148,7 @@ public final class SwerveCommands {
                                     Logger.recordOutput("Swerve/FF Char/kS", kS);
                                     Logger.recordOutput("Swerve/FF Char/kV", kV);
                                 })
-                        .named("Accelerate and gather data");
+                        .named("Accelerate and Gather Data");
 
         return resetData
                 .andThen(orientModules)

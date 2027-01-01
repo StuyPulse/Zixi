@@ -77,24 +77,20 @@ public class Robot extends LoggedOpModeRobot {
      */
     public static boolean isBlue() {
         final Optional<Alliance> alliance = MatchState.getAlliance();
-        if (alliance.isPresent()) {
-            allianceMissing.set(false);
+        
+        allianceMissing.set(alliance.isEmpty());
+        if (!allianceMissing.get()) {
             return alliance.get() == Alliance.BLUE;
-        } else {
-            allianceMissing.set(true);
-        }
+        } 
         return false;
     }
 
     // Gamepads
-    public final CommandGamepad driver =
-            new CommandGamepad(DriverConstants.Driver.DRIVER_INDEX); // model-agnostic controller
+    public final CommandGamepad driver = new CommandGamepad(DriverConstants.Driver.CONTROLLER_0); // Driver gamepad uses DS slot 0
     public final Swerve swerve;
     public final Vision vision;
-    public final Scheduler defaultScheduler;
 
     public Robot() {
-        this.defaultScheduler = Scheduler.getDefault();
         configureLogging();
 
         EnumMap<Camera, VisionIO> visionIOMap = new EnumMap<>(Camera.class);
@@ -244,22 +240,22 @@ public class Robot extends LoggedOpModeRobot {
     private void configureSysIds() {
         addOpMode(
                 RobotMode.UTILITY,
-                "Quasistatic Reverse",
+                "Swerve Quasistatic Reverse",
                 "SysId",
                 () -> new SwerveDriveSysId(swerve, Direction.REVERSE, SysIdRoutine::quasistatic));
         addOpMode(
                 RobotMode.UTILITY,
-                "Quasistatic Forward",
+                "Swerve Quasistatic Forward",
                 "SysId",
                 () -> new SwerveDriveSysId(swerve, Direction.FORWARD, SysIdRoutine::quasistatic));
         addOpMode(
                 RobotMode.UTILITY,
-                "Dynamic Forward",
+                "Swerve Dynamic Forward",
                 "SysId",
                 () -> new SwerveDriveSysId(swerve, Direction.FORWARD, SysIdRoutine::dynamic));
         addOpMode(
                 RobotMode.UTILITY,
-                "Dynamic Reverse",
+                "Swerve Dynamic Reverse",
                 "SysId",
                 () -> new SwerveDriveSysId(swerve, Direction.REVERSE, SysIdRoutine::dynamic));
     }
@@ -270,7 +266,7 @@ public class Robot extends LoggedOpModeRobot {
 
     @Override
     public void robotPeriodic() {
-        defaultScheduler.run();
+        Scheduler.getDefault().run();
         PeriodicSubsystem.runAllPeriodicAfterScheduler();
     }
 }
