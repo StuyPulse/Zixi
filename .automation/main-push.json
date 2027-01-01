@@ -1,7 +1,7 @@
 {
-  "message": "fix: javadoc param name of camera for setPipeline",
-  "hash": "9254d786a9e46a87d41f9d4384a7706115d431cf",
-  "commitTimestamp": "2026-12-31T16:05:03-05:00",
-  "triggerTimestamp": "2026-12-31T21:05:06.923Z",
+  "message": "Correct Tunable tables (#87)\n\n## Overview\nResolves #86 by consolidating paths of all tunables\n\n## Changes\n- Add all tunables without an absolute path because the tunables API\ndoes that internally.\n- Move Cameras/ under Vision/ so Vision/Cameras/",
+  "hash": "705fb4a57053db20ce5308de687def5db7a80e89",
+  "commitTimestamp": "2026-12-31T20:35:46-05:00",
+  "triggerTimestamp": "2027-01-01T01:35:50.067Z",
   "manuallyTriggered": false
 }
