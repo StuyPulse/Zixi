@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.vision, interface: VisionConstants, interface: VisionSettings">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798751210702" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798767438137" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -38,7 +38,7 @@
 <span class="source-line-no">025</span><span id="line-25">         * &lt;p&gt;HDR allows cameras to function effectively in a greater range of lighting by switching</span>
 <span class="source-line-no">026</span><span id="line-26">         * rapidly between a variety of low, medium, and high lighting pipelines.</span>
 <span class="source-line-no">027</span><span id="line-27">         */</span>
-<span class="source-line-no">028</span><span id="line-28">        TunableBoolean HDR_ENABLED = Tunables.addBoolean("/Tuning/Vision/HDR Enabled", false);</span>
+<span class="source-line-no">028</span><span id="line-28">        TunableBoolean HDR_ENABLED = Tunables.addBoolean("Vision/HDR Enabled", false);</span>
 <span class="source-line-no">029</span><span id="line-29"></span>
 <span class="source-line-no">030</span><span id="line-30">        Time HDR_SWITCHING_INTERVAL = Seconds.of(0.5);</span>
 <span class="source-line-no">031</span><span id="line-31"></span>
@@ -97,7 +97,7 @@
 <span class="source-line-no">084</span><span id="line-84">            this.stdDevFactor = stdDevFactor;</span>
 <span class="source-line-no">085</span><span id="line-85">            this.type = type;</span>
 <span class="source-line-no">086</span><span id="line-86">            this.hdrEnabled =</span>
-<span class="source-line-no">087</span><span id="line-87">                    Tunables.addBoolean("/Tunables/Cameras/" + name + "/HDR Enabled", hdrEnabled);</span>
+<span class="source-line-no">087</span><span id="line-87">                    Tunables.addBoolean("Vision/Cameras/" + name + "/HDR Enabled", hdrEnabled);</span>
 <span class="source-line-no">088</span><span id="line-88">        }</span>
 <span class="source-line-no">089</span><span id="line-89"></span>
 <span class="source-line-no">090</span><span id="line-90">        public String getName() {</span>

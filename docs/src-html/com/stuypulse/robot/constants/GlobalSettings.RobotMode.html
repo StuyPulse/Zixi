@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.constants, interface: GlobalSettings, enum: RobotMode">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798751210689" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798767438133" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -33,8 +33,8 @@
 <span class="source-line-no">020</span><span id="line-20">     * external dashboards.</span>
 <span class="source-line-no">021</span><span id="line-21">     */</span>
 <span class="source-line-no">022</span><span id="line-22">    interface EnabledSubsystems {</span>
-<span class="source-line-no">023</span><span id="line-23">        TunableBoolean SWERVE = Tunables.addBoolean("/Tuning/Enabled Subsystems/Swerve", true);</span>
-<span class="source-line-no">024</span><span id="line-24">        TunableBoolean VISION = Tunables.addBoolean("/Tuning/Enabled Subsystems/Vision", true);</span>
+<span class="source-line-no">023</span><span id="line-23">        TunableBoolean SWERVE = Tunables.addBoolean("Enabled Subsystems/Swerve", true);</span>
+<span class="source-line-no">024</span><span id="line-24">        TunableBoolean VISION = Tunables.addBoolean("Enabled Subsystems/Vision", true);</span>
 <span class="source-line-no">025</span><span id="line-25">    }</span>
 <span class="source-line-no">026</span><span id="line-26"></span>
 <span class="source-line-no">027</span><span id="line-27">    /** What mode the robot is in when running a simulation. */</span>
