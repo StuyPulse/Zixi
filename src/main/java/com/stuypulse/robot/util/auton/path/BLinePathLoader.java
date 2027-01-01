@@ -91,7 +91,7 @@ public final class BLinePathLoader {
                     DriverStationErrors.reportError(
                             "[BLine] " + "Failed to read path \"" + pathName + "\"", false);
                 }
-                default -> {
+                case null, default -> {
                     DriverStationErrors.reportError(
                             "[BLine] "
                                     + "Unknown exception; failed to load path \""
