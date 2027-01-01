@@ -86,7 +86,7 @@ public class AutonOpMode implements OpMode {
     public final void close() {
         ifNotNull(a -> robot.defaultScheduler.cancel(a.getCommand()));
         ifNotNull(Auton::clearPaths);
-        chooser.onChange(null);
+        chooser.onChange((_, _) -> {});
         this.closeCallback();
     }
 

@@ -55,6 +55,10 @@ public final class PathPlannerPathLoader {
         return output;
     }
 
+    private static void reportError(String message) {
+        DriverStationErrors.reportError("[PathPlanner Path Loader] " + message, false);
+    }
+
     /**
      * Loads a PathPlanner path by name.
      *
@@ -69,38 +73,29 @@ public final class PathPlannerPathLoader {
             PathPlannerPath path = PathPlannerPath.fromPathFile(pathName);
             return path;
         } catch (FileNotFoundException notFoundE) {
-            DriverStationErrors.reportError(
-                    "[PathPlanner] "
-                            + "Path \""
+            reportError(
+                    "Path \""
                             + pathName
                             + "\" not found. Did you mean \""
                             + PathUtil.findClosestMatch(
                                     PathUtil.getPathFileNames(AutonType.PATHPLANNER), pathName)
-                            + "\"?",
-                    false);
+                            + "\"?");
         } catch (ParseException parseE) {
-            DriverStationErrors.reportError(
-                    "[PathPlanner] " + "PathPlannerLib failed to parse path \"" + pathName + "\"",
-                    false);
+            reportError("PathPlannerLib failed to parse path \"" + pathName + "\"");
         } catch (IOException ioE) {
-            DriverStationErrors.reportError(
-                    "[PathPlanner] " + "Failed to read path \"" + pathName + "\"", false);
+            reportError("Failed to read path \"" + pathName + "\"");
         } catch (FileVersionException fileVerE) {
-            DriverStationErrors.reportError(
-                    "[PathPlanner] "
-                            + "Version mismatch detected for path \""
+            reportError(
+                    "Version mismatch detected for path \""
                             + pathName
                             + "\": "
-                            + fileVerE.getMessage(),
-                    false);
+                            + fileVerE.getMessage());
         } catch (Exception e) {
-            DriverStationErrors.reportError(
-                    "[PathPlanner] "
-                            + "Unknown exception; failed to load path \""
+            reportError(
+                    "Unknown exception; failed to load path \""
                             + pathName
                             + "\": "
-                            + e.getMessage(),
-                    false);
+                            + e.getMessage());
         }
 
         return null;

@@ -85,6 +85,7 @@ public class Auton {
                 Alert alert =
                         new Alert(
                                 "Failed to load auton " + name,
+                                name + "/" + pathName,
                                 "Path \"" + pathName + "\" failed to load.",
                                 Alert.Level.HIGH);
                 alert.set(true);

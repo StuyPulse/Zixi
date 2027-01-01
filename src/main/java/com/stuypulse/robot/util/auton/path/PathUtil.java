@@ -9,8 +9,10 @@ import org.wpilib.system.Filesystem;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.DirectoryIteratorException;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -54,6 +56,10 @@ public final class PathUtil {
         }
     }
 
+    private static void reportError(String message, AutonType autonType) {
+        DriverStationErrors.reportError("[PathUtil (" + autonType + ")] " + message, false);
+    }
+
     /**
      * Lists the available path names for an autonomous format.
      *
@@ -73,8 +79,16 @@ public final class PathUtil {
                 fileList.add(
                         name.substring(0, name.length() - autonType.getExtension().length() - 1));
             }
+        } catch (NoSuchFileException err) {
+            reportError("Path directory not found: \"" + pathsDir + "\"", autonType);
+        } catch (DirectoryIteratorException err) {
+            fileList.clear();
+            reportError(
+                    "Failed to iterate path directory \"" + pathsDir + "\": " + err.getCause(),
+                    autonType);
         } catch (IOException err) {
-            DriverStationErrors.reportError(err.getMessage(), false);
+            fileList.clear();
+            reportError("Failed to read path directory \"" + pathsDir + "\": " + err, autonType);
         }
         Collections.sort(fileList);
         return fileList;
