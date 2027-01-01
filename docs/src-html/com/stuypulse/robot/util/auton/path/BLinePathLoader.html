@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.util.auton.path, class: BLinePathLoader">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../../favicon.svg?t=1798833502032" type="image/x-icon"><script defer type="module" src="../../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../../favicon.svg?t=1798833763281" type="image/x-icon"><script defer type="module" src="../../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -67,57 +67,54 @@
 <span class="source-line-no">054</span><span id="line-54">        return output;</span>
 <span class="source-line-no">055</span><span id="line-55">    }</span>
 <span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">    /**</span>
-<span class="source-line-no">058</span><span id="line-58">     * Loads a BLine path by name.</span>
-<span class="source-line-no">059</span><span id="line-59">     *</span>
-<span class="source-line-no">060</span><span id="line-60">     * &lt;p&gt;If the path cannot be loaded or found, an error is reported to the Driver Station, and</span>
-<span class="source-line-no">061</span><span id="line-61">     * null is returned.</span>
-<span class="source-line-no">062</span><span id="line-62">     *</span>
-<span class="source-line-no">063</span><span id="line-63">     * @param pathName BLine path name</span>
-<span class="source-line-no">064</span><span id="line-64">     * @return The loaded path, or {@code null} if not found</span>
-<span class="source-line-no">065</span><span id="line-65">     */</span>
-<span class="source-line-no">066</span><span id="line-66">    public static Path load(String pathName) {</span>
-<span class="source-line-no">067</span><span id="line-67">        try {</span>
-<span class="source-line-no">068</span><span id="line-68">            Path path = new Path(pathName);</span>
-<span class="source-line-no">069</span><span id="line-69">            return path;</span>
-<span class="source-line-no">070</span><span id="line-70">        } catch (IllegalArgumentException e) {</span>
-<span class="source-line-no">071</span><span id="line-71">            Throwable cause = e.getCause();</span>
-<span class="source-line-no">072</span><span id="line-72"></span>
-<span class="source-line-no">073</span><span id="line-73">            switch (cause) {</span>
-<span class="source-line-no">074</span><span id="line-74">                case FileNotFoundException _ -&gt; {</span>
-<span class="source-line-no">075</span><span id="line-75">                    DriverStationErrors.reportError(</span>
-<span class="source-line-no">076</span><span id="line-76">                            "[BLine] "</span>
-<span class="source-line-no">077</span><span id="line-77">                                    + "Path \""</span>
-<span class="source-line-no">078</span><span id="line-78">                                    + pathName</span>
-<span class="source-line-no">079</span><span id="line-79">                                    + "\" not found. Did you mean \""</span>
-<span class="source-line-no">080</span><span id="line-80">                                    + PathUtil.findClosestMatch(</span>
-<span class="source-line-no">081</span><span id="line-81">                                            PathUtil.getPathFileNames(AutonType.BLINE), pathName)</span>
-<span class="source-line-no">082</span><span id="line-82">                                    + "\"?",</span>
-<span class="source-line-no">083</span><span id="line-83">                            false);</span>
-<span class="source-line-no">084</span><span id="line-84">                }</span>
-<span class="source-line-no">085</span><span id="line-85">                case ParseException _ -&gt; {</span>
-<span class="source-line-no">086</span><span id="line-86">                    DriverStationErrors.reportError(</span>
-<span class="source-line-no">087</span><span id="line-87">                            "[BLine] " + "BLine Lib failed to parse path \"" + pathName + "\"",</span>
-<span class="source-line-no">088</span><span id="line-88">                            false);</span>
+<span class="source-line-no">057</span><span id="line-57">    private static void reportError(String message) {</span>
+<span class="source-line-no">058</span><span id="line-58">        DriverStationErrors.reportError("[BLine Path Loader] " + message, false);</span>
+<span class="source-line-no">059</span><span id="line-59">    }</span>
+<span class="source-line-no">060</span><span id="line-60"></span>
+<span class="source-line-no">061</span><span id="line-61">    /**</span>
+<span class="source-line-no">062</span><span id="line-62">     * Loads a BLine path by name.</span>
+<span class="source-line-no">063</span><span id="line-63">     *</span>
+<span class="source-line-no">064</span><span id="line-64">     * &lt;p&gt;If the path cannot be loaded or found, an error is reported to the Driver Station, and</span>
+<span class="source-line-no">065</span><span id="line-65">     * null is returned.</span>
+<span class="source-line-no">066</span><span id="line-66">     *</span>
+<span class="source-line-no">067</span><span id="line-67">     * @param pathName BLine path name</span>
+<span class="source-line-no">068</span><span id="line-68">     * @return The loaded path, or {@code null} if not found</span>
+<span class="source-line-no">069</span><span id="line-69">     */</span>
+<span class="source-line-no">070</span><span id="line-70">    public static Path load(String pathName) {</span>
+<span class="source-line-no">071</span><span id="line-71">        try {</span>
+<span class="source-line-no">072</span><span id="line-72">            Path path = new Path(pathName);</span>
+<span class="source-line-no">073</span><span id="line-73">            return path;</span>
+<span class="source-line-no">074</span><span id="line-74">        } catch (IllegalArgumentException e) {</span>
+<span class="source-line-no">075</span><span id="line-75">            Throwable cause = e.getCause();</span>
+<span class="source-line-no">076</span><span id="line-76"></span>
+<span class="source-line-no">077</span><span id="line-77">            switch (cause) {</span>
+<span class="source-line-no">078</span><span id="line-78">                case FileNotFoundException _ -&gt; {</span>
+<span class="source-line-no">079</span><span id="line-79">                    reportError(</span>
+<span class="source-line-no">080</span><span id="line-80">                            "Path \""</span>
+<span class="source-line-no">081</span><span id="line-81">                                    + pathName</span>
+<span class="source-line-no">082</span><span id="line-82">                                    + "\" not found. Did you mean \""</span>
+<span class="source-line-no">083</span><span id="line-83">                                    + PathUtil.findClosestMatch(</span>
+<span class="source-line-no">084</span><span id="line-84">                                            PathUtil.getPathFileNames(AutonType.BLINE), pathName)</span>
+<span class="source-line-no">085</span><span id="line-85">                                    + "\"?");</span>
+<span class="source-line-no">086</span><span id="line-86">                }</span>
+<span class="source-line-no">087</span><span id="line-87">                case ParseException _ -&gt; {</span>
+<span class="source-line-no">088</span><span id="line-88">                    reportError("BLine Lib failed to parse path \"" + pathName + "\"");</span>
 <span class="source-line-no">089</span><span id="line-89">                }</span>
 <span class="source-line-no">090</span><span id="line-90">                case IOException _ -&gt; {</span>
-<span class="source-line-no">091</span><span id="line-91">                    DriverStationErrors.reportError(</span>
-<span class="source-line-no">092</span><span id="line-92">                            "[BLine] " + "Failed to read path \"" + pathName + "\"", false);</span>
-<span class="source-line-no">093</span><span id="line-93">                }</span>
-<span class="source-line-no">094</span><span id="line-94">                default -&gt; {</span>
-<span class="source-line-no">095</span><span id="line-95">                    DriverStationErrors.reportError(</span>
-<span class="source-line-no">096</span><span id="line-96">                            "[BLine] "</span>
-<span class="source-line-no">097</span><span id="line-97">                                    + "Unknown exception; failed to load path \""</span>
-<span class="source-line-no">098</span><span id="line-98">                                    + pathName</span>
-<span class="source-line-no">099</span><span id="line-99">                                    + "\": "</span>
-<span class="source-line-no">100</span><span id="line-100">                                    + e.getMessage(),</span>
-<span class="source-line-no">101</span><span id="line-101">                            false);</span>
-<span class="source-line-no">102</span><span id="line-102">                }</span>
-<span class="source-line-no">103</span><span id="line-103">            }</span>
-<span class="source-line-no">104</span><span id="line-104">        }</span>
-<span class="source-line-no">105</span><span id="line-105">        return null;</span>
-<span class="source-line-no">106</span><span id="line-106">    }</span>
-<span class="source-line-no">107</span><span id="line-107">}</span>
+<span class="source-line-no">091</span><span id="line-91">                    reportError("Failed to read path \"" + pathName + "\"");</span>
+<span class="source-line-no">092</span><span id="line-92">                }</span>
+<span class="source-line-no">093</span><span id="line-93">                case null, default -&gt; {</span>
+<span class="source-line-no">094</span><span id="line-94">                    reportError(</span>
+<span class="source-line-no">095</span><span id="line-95">                            "Unknown exception; failed to load path \""</span>
+<span class="source-line-no">096</span><span id="line-96">                                    + pathName</span>
+<span class="source-line-no">097</span><span id="line-97">                                    + "\": "</span>
+<span class="source-line-no">098</span><span id="line-98">                                    + e.getMessage());</span>
+<span class="source-line-no">099</span><span id="line-99">                }</span>
+<span class="source-line-no">100</span><span id="line-100">            }</span>
+<span class="source-line-no">101</span><span id="line-101">        }</span>
+<span class="source-line-no">102</span><span id="line-102">        return null;</span>
+<span class="source-line-no">103</span><span id="line-103">    }</span>
+<span class="source-line-no">104</span><span id="line-104">}</span>
 
 
 

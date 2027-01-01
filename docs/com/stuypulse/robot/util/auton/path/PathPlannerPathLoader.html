@@ -12,7 +12,7 @@
 <script type="text/javascript" src="../../../../../../script-files/script.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../../script-files/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798833501999" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798833763244" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/anchor-link-override.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/class-declaration.js"></script><script defer type="module" src="../../../../../../pages/class-declaration/syntax-highlight-blocks.js"></script></head>
 <body class="class-declaration-page">
 <script type="text/javascript">const pathtoroot = "../../../../../../";
 loadScripts(document, 'script');</script>
@@ -63,6 +63,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#loadPaths(java.lang.String...)" tabindex="0">loadPaths(String...)</a></li>
+<li><a href="#reportError(java.lang.String)" tabindex="0">reportError(String)</a></li>
 <li><a href="#load(java.lang.String)" tabindex="0">load(String)</a></li>
 </ol>
 </li>
@@ -137,6 +138,9 @@ All of these error sources are logged to the driver station and accounted for se
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Loads multiple PathPlanner paths in the order given.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#reportError(java.lang.String)" class="member-name-link">reportError</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -189,10 +193,18 @@ is returned in the corresponding position.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="reportError(java.lang.String)">
+<h3>reportError</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/auton/path/PathPlannerPathLoader.html#line-58">reportError</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</span></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="load(java.lang.String)">
 <h3>load</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">com.pathplanner.lib.path.PathPlannerPath</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/auton/path/PathPlannerPathLoader.html#line-67">load</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pathName)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">com.pathplanner.lib.path.PathPlannerPath</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/auton/path/PathPlannerPathLoader.html#line-71">load</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pathName)</span></div>
 <div class="block">Loads a PathPlanner path by name.
 
 <p>If the path cannot be loaded or found, an error is reported to the Driver Station, and

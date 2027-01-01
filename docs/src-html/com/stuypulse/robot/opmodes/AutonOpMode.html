@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.opmodes, class: AutonOpMode">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798833502017" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../betterjdocs.css"><link rel="icon" href="../../../../../favicon.svg?t=1798833763263" type="image/x-icon"><script defer type="module" src="../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -99,7 +99,7 @@
 <span class="source-line-no">086</span><span id="line-86">    public final void close() {</span>
 <span class="source-line-no">087</span><span id="line-87">        ifNotNull(a -&gt; robot.defaultScheduler.cancel(a.getCommand()));</span>
 <span class="source-line-no">088</span><span id="line-88">        ifNotNull(Auton::clearPaths);</span>
-<span class="source-line-no">089</span><span id="line-89">        chooser.onChange(null);</span>
+<span class="source-line-no">089</span><span id="line-89">        chooser.onChange((_, _) -&gt; {});</span>
 <span class="source-line-no">090</span><span id="line-90">        this.closeCallback();</span>
 <span class="source-line-no">091</span><span id="line-91">    }</span>
 <span class="source-line-no">092</span><span id="line-92"></span>

@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.util.auton, class: Auton">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798833502031" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../favicon.svg?t=1798833763280" type="image/x-icon"><script defer type="module" src="../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -98,82 +98,83 @@
 <span class="source-line-no">085</span><span id="line-85">                Alert alert =</span>
 <span class="source-line-no">086</span><span id="line-86">                        new Alert(</span>
 <span class="source-line-no">087</span><span id="line-87">                                "Failed to load auton " + name,</span>
-<span class="source-line-no">088</span><span id="line-88">                                "Path \"" + pathName + "\" failed to load.",</span>
-<span class="source-line-no">089</span><span id="line-89">                                Alert.Level.HIGH);</span>
-<span class="source-line-no">090</span><span id="line-90">                alert.set(true);</span>
-<span class="source-line-no">091</span><span id="line-91">                failedAutonAlerts.add(alert);</span>
-<span class="source-line-no">092</span><span id="line-92">            }</span>
-<span class="source-line-no">093</span><span id="line-93">        }</span>
-<span class="source-line-no">094</span><span id="line-94"></span>
-<span class="source-line-no">095</span><span id="line-95">        if (pathFailureCount == 0) return true;</span>
-<span class="source-line-no">096</span><span id="line-96">        return false;</span>
-<span class="source-line-no">097</span><span id="line-97">    }</span>
-<span class="source-line-no">098</span><span id="line-98"></span>
-<span class="source-line-no">099</span><span id="line-99">    /**</span>
-<span class="source-line-no">100</span><span id="line-100">     * In RobotTest.java, it tests to make sure that no autons fail to load when in a CI context. To</span>
-<span class="source-line-no">101</span><span id="line-101">     * do this, it checks the amount of alerts. If its zero, then this indicates that all autons</span>
-<span class="source-line-no">102</span><span id="line-102">     * loaded properly; otherwise some must have failed.</span>
-<span class="source-line-no">103</span><span id="line-103">     *</span>
-<span class="source-line-no">104</span><span id="line-104">     * @return The number of auton alerts</span>
-<span class="source-line-no">105</span><span id="line-105">     */</span>
-<span class="source-line-no">106</span><span id="line-106">    public static int getNumberOfAutonAlerts() {</span>
-<span class="source-line-no">107</span><span id="line-107">        return failedAutonAlerts.size();</span>
-<span class="source-line-no">108</span><span id="line-108">    }</span>
-<span class="source-line-no">109</span><span id="line-109"></span>
-<span class="source-line-no">110</span><span id="line-110">    /**</span>
-<span class="source-line-no">111</span><span id="line-111">     * Display the auton's path trajectories on the field, {@link</span>
-<span class="source-line-no">112</span><span id="line-112">     * com.stuypulse.robot.constants.FieldConstants#FIELD_2D} for previewing the auton.</span>
-<span class="source-line-no">113</span><span id="line-113">     */</span>
-<span class="source-line-no">114</span><span id="line-114">    public void displayPaths() {}</span>
-<span class="source-line-no">115</span><span id="line-115"></span>
-<span class="source-line-no">116</span><span id="line-116">    /**</span>
-<span class="source-line-no">117</span><span id="line-117">     * Clear the auton's path trajectories onm the field, {@link</span>
-<span class="source-line-no">118</span><span id="line-118">     * com.stuypulse.robot.constants.FieldConstants#FIELD_2D}.</span>
-<span class="source-line-no">119</span><span id="line-119">     */</span>
-<span class="source-line-no">120</span><span id="line-120">    public void clearPaths() {}</span>
-<span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">    /** Registers this routine with {@link AutonOpMode}'s internal chooser. */</span>
-<span class="source-line-no">123</span><span id="line-123">    public final void register() {</span>
-<span class="source-line-no">124</span><span id="line-124">        if (auton != null) AutonOpMode.addAuton(name, this);</span>
-<span class="source-line-no">125</span><span id="line-125">    }</span>
-<span class="source-line-no">126</span><span id="line-126"></span>
-<span class="source-line-no">127</span><span id="line-127">    /**</span>
-<span class="source-line-no">128</span><span id="line-128">     * Adds this routine to a {@link Selectable}.</span>
-<span class="source-line-no">129</span><span id="line-129">     *</span>
-<span class="source-line-no">130</span><span id="line-130">     * @param chooser The chooser that will display this routine</span>
-<span class="source-line-no">131</span><span id="line-131">     */</span>
-<span class="source-line-no">132</span><span id="line-132">    public final void register(Selectable&lt;Auton&gt; chooser) {</span>
-<span class="source-line-no">133</span><span id="line-133">        if (auton != null) chooser.add(name, this);</span>
-<span class="source-line-no">134</span><span id="line-134">    }</span>
-<span class="source-line-no">135</span><span id="line-135"></span>
-<span class="source-line-no">136</span><span id="line-136">    /** Registers this routine as the default with {@link AutonOpMode}'s internal chooser. */</span>
-<span class="source-line-no">137</span><span id="line-137">    public final void registerDefault() {</span>
-<span class="source-line-no">138</span><span id="line-138">        if (auton != null) AutonOpMode.addDefaultAuton(name, this);</span>
-<span class="source-line-no">139</span><span id="line-139">    }</span>
-<span class="source-line-no">140</span><span id="line-140"></span>
-<span class="source-line-no">141</span><span id="line-141">    /**</span>
-<span class="source-line-no">142</span><span id="line-142">     * Adds this routine to a {@link Selectable} as its default option.</span>
-<span class="source-line-no">143</span><span id="line-143">     *</span>
-<span class="source-line-no">144</span><span id="line-144">     * @param chooser The chooser that will display this routine</span>
-<span class="source-line-no">145</span><span id="line-145">     */</span>
-<span class="source-line-no">146</span><span id="line-146">    public final void registerDefault(Selectable&lt;Auton&gt; chooser) {</span>
-<span class="source-line-no">147</span><span id="line-147">        if (auton != null) chooser.addDefault(name, this);</span>
-<span class="source-line-no">148</span><span id="line-148">    }</span>
-<span class="source-line-no">149</span><span id="line-149"></span>
-<span class="source-line-no">150</span><span id="line-150">    /**</span>
-<span class="source-line-no">151</span><span id="line-151">     * @return The auton command to be scheduled</span>
-<span class="source-line-no">152</span><span id="line-152">     */</span>
-<span class="source-line-no">153</span><span id="line-153">    public final Command getCommand() {</span>
-<span class="source-line-no">154</span><span id="line-154">        return this.auton;</span>
-<span class="source-line-no">155</span><span id="line-155">    }</span>
-<span class="source-line-no">156</span><span id="line-156"></span>
-<span class="source-line-no">157</span><span id="line-157">    /**</span>
-<span class="source-line-no">158</span><span id="line-158">     * @return The name of the auton</span>
-<span class="source-line-no">159</span><span id="line-159">     */</span>
-<span class="source-line-no">160</span><span id="line-160">    public final String getName() {</span>
-<span class="source-line-no">161</span><span id="line-161">        return name;</span>
-<span class="source-line-no">162</span><span id="line-162">    }</span>
-<span class="source-line-no">163</span><span id="line-163">}</span>
+<span class="source-line-no">088</span><span id="line-88">                                name + "/" + pathName,</span>
+<span class="source-line-no">089</span><span id="line-89">                                "Path \"" + pathName + "\" failed to load.",</span>
+<span class="source-line-no">090</span><span id="line-90">                                Alert.Level.HIGH);</span>
+<span class="source-line-no">091</span><span id="line-91">                alert.set(true);</span>
+<span class="source-line-no">092</span><span id="line-92">                failedAutonAlerts.add(alert);</span>
+<span class="source-line-no">093</span><span id="line-93">            }</span>
+<span class="source-line-no">094</span><span id="line-94">        }</span>
+<span class="source-line-no">095</span><span id="line-95"></span>
+<span class="source-line-no">096</span><span id="line-96">        if (pathFailureCount == 0) return true;</span>
+<span class="source-line-no">097</span><span id="line-97">        return false;</span>
+<span class="source-line-no">098</span><span id="line-98">    }</span>
+<span class="source-line-no">099</span><span id="line-99"></span>
+<span class="source-line-no">100</span><span id="line-100">    /**</span>
+<span class="source-line-no">101</span><span id="line-101">     * In RobotTest.java, it tests to make sure that no autons fail to load when in a CI context. To</span>
+<span class="source-line-no">102</span><span id="line-102">     * do this, it checks the amount of alerts. If its zero, then this indicates that all autons</span>
+<span class="source-line-no">103</span><span id="line-103">     * loaded properly; otherwise some must have failed.</span>
+<span class="source-line-no">104</span><span id="line-104">     *</span>
+<span class="source-line-no">105</span><span id="line-105">     * @return The number of auton alerts</span>
+<span class="source-line-no">106</span><span id="line-106">     */</span>
+<span class="source-line-no">107</span><span id="line-107">    public static int getNumberOfAutonAlerts() {</span>
+<span class="source-line-no">108</span><span id="line-108">        return failedAutonAlerts.size();</span>
+<span class="source-line-no">109</span><span id="line-109">    }</span>
+<span class="source-line-no">110</span><span id="line-110"></span>
+<span class="source-line-no">111</span><span id="line-111">    /**</span>
+<span class="source-line-no">112</span><span id="line-112">     * Display the auton's path trajectories on the field, {@link</span>
+<span class="source-line-no">113</span><span id="line-113">     * com.stuypulse.robot.constants.FieldConstants#FIELD_2D} for previewing the auton.</span>
+<span class="source-line-no">114</span><span id="line-114">     */</span>
+<span class="source-line-no">115</span><span id="line-115">    public void displayPaths() {}</span>
+<span class="source-line-no">116</span><span id="line-116"></span>
+<span class="source-line-no">117</span><span id="line-117">    /**</span>
+<span class="source-line-no">118</span><span id="line-118">     * Clear the auton's path trajectories onm the field, {@link</span>
+<span class="source-line-no">119</span><span id="line-119">     * com.stuypulse.robot.constants.FieldConstants#FIELD_2D}.</span>
+<span class="source-line-no">120</span><span id="line-120">     */</span>
+<span class="source-line-no">121</span><span id="line-121">    public void clearPaths() {}</span>
+<span class="source-line-no">122</span><span id="line-122"></span>
+<span class="source-line-no">123</span><span id="line-123">    /** Registers this routine with {@link AutonOpMode}'s internal chooser. */</span>
+<span class="source-line-no">124</span><span id="line-124">    public final void register() {</span>
+<span class="source-line-no">125</span><span id="line-125">        if (auton != null) AutonOpMode.addAuton(name, this);</span>
+<span class="source-line-no">126</span><span id="line-126">    }</span>
+<span class="source-line-no">127</span><span id="line-127"></span>
+<span class="source-line-no">128</span><span id="line-128">    /**</span>
+<span class="source-line-no">129</span><span id="line-129">     * Adds this routine to a {@link Selectable}.</span>
+<span class="source-line-no">130</span><span id="line-130">     *</span>
+<span class="source-line-no">131</span><span id="line-131">     * @param chooser The chooser that will display this routine</span>
+<span class="source-line-no">132</span><span id="line-132">     */</span>
+<span class="source-line-no">133</span><span id="line-133">    public final void register(Selectable&lt;Auton&gt; chooser) {</span>
+<span class="source-line-no">134</span><span id="line-134">        if (auton != null) chooser.add(name, this);</span>
+<span class="source-line-no">135</span><span id="line-135">    }</span>
+<span class="source-line-no">136</span><span id="line-136"></span>
+<span class="source-line-no">137</span><span id="line-137">    /** Registers this routine as the default with {@link AutonOpMode}'s internal chooser. */</span>
+<span class="source-line-no">138</span><span id="line-138">    public final void registerDefault() {</span>
+<span class="source-line-no">139</span><span id="line-139">        if (auton != null) AutonOpMode.addDefaultAuton(name, this);</span>
+<span class="source-line-no">140</span><span id="line-140">    }</span>
+<span class="source-line-no">141</span><span id="line-141"></span>
+<span class="source-line-no">142</span><span id="line-142">    /**</span>
+<span class="source-line-no">143</span><span id="line-143">     * Adds this routine to a {@link Selectable} as its default option.</span>
+<span class="source-line-no">144</span><span id="line-144">     *</span>
+<span class="source-line-no">145</span><span id="line-145">     * @param chooser The chooser that will display this routine</span>
+<span class="source-line-no">146</span><span id="line-146">     */</span>
+<span class="source-line-no">147</span><span id="line-147">    public final void registerDefault(Selectable&lt;Auton&gt; chooser) {</span>
+<span class="source-line-no">148</span><span id="line-148">        if (auton != null) chooser.addDefault(name, this);</span>
+<span class="source-line-no">149</span><span id="line-149">    }</span>
+<span class="source-line-no">150</span><span id="line-150"></span>
+<span class="source-line-no">151</span><span id="line-151">    /**</span>
+<span class="source-line-no">152</span><span id="line-152">     * @return The auton command to be scheduled</span>
+<span class="source-line-no">153</span><span id="line-153">     */</span>
+<span class="source-line-no">154</span><span id="line-154">    public final Command getCommand() {</span>
+<span class="source-line-no">155</span><span id="line-155">        return this.auton;</span>
+<span class="source-line-no">156</span><span id="line-156">    }</span>
+<span class="source-line-no">157</span><span id="line-157"></span>
+<span class="source-line-no">158</span><span id="line-158">    /**</span>
+<span class="source-line-no">159</span><span id="line-159">     * @return The name of the auton</span>
+<span class="source-line-no">160</span><span id="line-160">     */</span>
+<span class="source-line-no">161</span><span id="line-161">    public final String getName() {</span>
+<span class="source-line-no">162</span><span id="line-162">        return name;</span>
+<span class="source-line-no">163</span><span id="line-163">    }</span>
+<span class="source-line-no">164</span><span id="line-164">}</span>
 
 
 

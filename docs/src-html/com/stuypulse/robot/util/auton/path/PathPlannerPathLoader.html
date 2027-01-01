@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.util.auton.path, class: PathPlannerPathLoader">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../../resource-files/stylesheet.css">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../../favicon.svg?t=1798833502032" type="image/x-icon"><script defer type="module" src="../../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../../pages/source-page/source-page.js"></script></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><link rel="stylesheet" href="../../../../../../../betterjdocs.css"><link rel="icon" href="../../../../../../../favicon.svg?t=1798833763281" type="image/x-icon"><script defer type="module" src="../../../../../../../shared/hash-navigation.js"></script><script defer type="module" src="../../../../../../../shared/svgs.js"></script><script defer type="module" src="../../../../../../../shared/syntax-highlighting.js"></script><script defer type="module" src="../../../../../../../shared/theme.js"></script><script defer type="module" src="../../../../../../../shared/utils.js"></script><script defer type="module" src="../../../../../../../pages/source-page/source-page.js"></script></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -68,57 +68,52 @@
 <span class="source-line-no">055</span><span id="line-55">        return output;</span>
 <span class="source-line-no">056</span><span id="line-56">    }</span>
 <span class="source-line-no">057</span><span id="line-57"></span>
-<span class="source-line-no">058</span><span id="line-58">    /**</span>
-<span class="source-line-no">059</span><span id="line-59">     * Loads a PathPlanner path by name.</span>
-<span class="source-line-no">060</span><span id="line-60">     *</span>
-<span class="source-line-no">061</span><span id="line-61">     * &lt;p&gt;If the path cannot be loaded or found, an error is reported to the Driver Station, and</span>
-<span class="source-line-no">062</span><span id="line-62">     * null is returned.</span>
-<span class="source-line-no">063</span><span id="line-63">     *</span>
-<span class="source-line-no">064</span><span id="line-64">     * @param pathName PathPlanner path name</span>
-<span class="source-line-no">065</span><span id="line-65">     * @return The loaded path, or {@code null} if not found</span>
-<span class="source-line-no">066</span><span id="line-66">     */</span>
-<span class="source-line-no">067</span><span id="line-67">    public static PathPlannerPath load(String pathName) {</span>
-<span class="source-line-no">068</span><span id="line-68">        try {</span>
-<span class="source-line-no">069</span><span id="line-69">            PathPlannerPath path = PathPlannerPath.fromPathFile(pathName);</span>
-<span class="source-line-no">070</span><span id="line-70">            return path;</span>
-<span class="source-line-no">071</span><span id="line-71">        } catch (FileNotFoundException notFoundE) {</span>
-<span class="source-line-no">072</span><span id="line-72">            DriverStationErrors.reportError(</span>
-<span class="source-line-no">073</span><span id="line-73">                    "[PathPlanner] "</span>
-<span class="source-line-no">074</span><span id="line-74">                            + "Path \""</span>
-<span class="source-line-no">075</span><span id="line-75">                            + pathName</span>
-<span class="source-line-no">076</span><span id="line-76">                            + "\" not found. Did you mean \""</span>
-<span class="source-line-no">077</span><span id="line-77">                            + PathUtil.findClosestMatch(</span>
-<span class="source-line-no">078</span><span id="line-78">                                    PathUtil.getPathFileNames(AutonType.PATHPLANNER), pathName)</span>
-<span class="source-line-no">079</span><span id="line-79">                            + "\"?",</span>
-<span class="source-line-no">080</span><span id="line-80">                    false);</span>
-<span class="source-line-no">081</span><span id="line-81">        } catch (ParseException parseE) {</span>
-<span class="source-line-no">082</span><span id="line-82">            DriverStationErrors.reportError(</span>
-<span class="source-line-no">083</span><span id="line-83">                    "[PathPlanner] " + "PathPlannerLib failed to parse path \"" + pathName + "\"",</span>
-<span class="source-line-no">084</span><span id="line-84">                    false);</span>
+<span class="source-line-no">058</span><span id="line-58">    private static void reportError(String message) {</span>
+<span class="source-line-no">059</span><span id="line-59">        DriverStationErrors.reportError("[PathPlanner Path Loader] " + message, false);</span>
+<span class="source-line-no">060</span><span id="line-60">    }</span>
+<span class="source-line-no">061</span><span id="line-61"></span>
+<span class="source-line-no">062</span><span id="line-62">    /**</span>
+<span class="source-line-no">063</span><span id="line-63">     * Loads a PathPlanner path by name.</span>
+<span class="source-line-no">064</span><span id="line-64">     *</span>
+<span class="source-line-no">065</span><span id="line-65">     * &lt;p&gt;If the path cannot be loaded or found, an error is reported to the Driver Station, and</span>
+<span class="source-line-no">066</span><span id="line-66">     * null is returned.</span>
+<span class="source-line-no">067</span><span id="line-67">     *</span>
+<span class="source-line-no">068</span><span id="line-68">     * @param pathName PathPlanner path name</span>
+<span class="source-line-no">069</span><span id="line-69">     * @return The loaded path, or {@code null} if not found</span>
+<span class="source-line-no">070</span><span id="line-70">     */</span>
+<span class="source-line-no">071</span><span id="line-71">    public static PathPlannerPath load(String pathName) {</span>
+<span class="source-line-no">072</span><span id="line-72">        try {</span>
+<span class="source-line-no">073</span><span id="line-73">            PathPlannerPath path = PathPlannerPath.fromPathFile(pathName);</span>
+<span class="source-line-no">074</span><span id="line-74">            return path;</span>
+<span class="source-line-no">075</span><span id="line-75">        } catch (FileNotFoundException notFoundE) {</span>
+<span class="source-line-no">076</span><span id="line-76">            reportError(</span>
+<span class="source-line-no">077</span><span id="line-77">                    "Path \""</span>
+<span class="source-line-no">078</span><span id="line-78">                            + pathName</span>
+<span class="source-line-no">079</span><span id="line-79">                            + "\" not found. Did you mean \""</span>
+<span class="source-line-no">080</span><span id="line-80">                            + PathUtil.findClosestMatch(</span>
+<span class="source-line-no">081</span><span id="line-81">                                    PathUtil.getPathFileNames(AutonType.PATHPLANNER), pathName)</span>
+<span class="source-line-no">082</span><span id="line-82">                            + "\"?");</span>
+<span class="source-line-no">083</span><span id="line-83">        } catch (ParseException parseE) {</span>
+<span class="source-line-no">084</span><span id="line-84">            reportError("PathPlannerLib failed to parse path \"" + pathName + "\"");</span>
 <span class="source-line-no">085</span><span id="line-85">        } catch (IOException ioE) {</span>
-<span class="source-line-no">086</span><span id="line-86">            DriverStationErrors.reportError(</span>
-<span class="source-line-no">087</span><span id="line-87">                    "[PathPlanner] " + "Failed to read path \"" + pathName + "\"", false);</span>
-<span class="source-line-no">088</span><span id="line-88">        } catch (FileVersionException fileVerE) {</span>
-<span class="source-line-no">089</span><span id="line-89">            DriverStationErrors.reportError(</span>
-<span class="source-line-no">090</span><span id="line-90">                    "[PathPlanner] "</span>
-<span class="source-line-no">091</span><span id="line-91">                            + "Version mismatch detected for path \""</span>
-<span class="source-line-no">092</span><span id="line-92">                            + pathName</span>
-<span class="source-line-no">093</span><span id="line-93">                            + "\": "</span>
-<span class="source-line-no">094</span><span id="line-94">                            + fileVerE.getMessage(),</span>
-<span class="source-line-no">095</span><span id="line-95">                    false);</span>
-<span class="source-line-no">096</span><span id="line-96">        } catch (Exception e) {</span>
-<span class="source-line-no">097</span><span id="line-97">            DriverStationErrors.reportError(</span>
-<span class="source-line-no">098</span><span id="line-98">                    "[PathPlanner] "</span>
-<span class="source-line-no">099</span><span id="line-99">                            + "Unknown exception; failed to load path \""</span>
-<span class="source-line-no">100</span><span id="line-100">                            + pathName</span>
-<span class="source-line-no">101</span><span id="line-101">                            + "\": "</span>
-<span class="source-line-no">102</span><span id="line-102">                            + e.getMessage(),</span>
-<span class="source-line-no">103</span><span id="line-103">                    false);</span>
-<span class="source-line-no">104</span><span id="line-104">        }</span>
-<span class="source-line-no">105</span><span id="line-105"></span>
-<span class="source-line-no">106</span><span id="line-106">        return null;</span>
-<span class="source-line-no">107</span><span id="line-107">    }</span>
-<span class="source-line-no">108</span><span id="line-108">}</span>
+<span class="source-line-no">086</span><span id="line-86">            reportError("Failed to read path \"" + pathName + "\"");</span>
+<span class="source-line-no">087</span><span id="line-87">        } catch (FileVersionException fileVerE) {</span>
+<span class="source-line-no">088</span><span id="line-88">            reportError(</span>
+<span class="source-line-no">089</span><span id="line-89">                    "Version mismatch detected for path \""</span>
+<span class="source-line-no">090</span><span id="line-90">                            + pathName</span>
+<span class="source-line-no">091</span><span id="line-91">                            + "\": "</span>
+<span class="source-line-no">092</span><span id="line-92">                            + fileVerE.getMessage());</span>
+<span class="source-line-no">093</span><span id="line-93">        } catch (Exception e) {</span>
+<span class="source-line-no">094</span><span id="line-94">            reportError(</span>
+<span class="source-line-no">095</span><span id="line-95">                    "Unknown exception; failed to load path \""</span>
+<span class="source-line-no">096</span><span id="line-96">                            + pathName</span>
+<span class="source-line-no">097</span><span id="line-97">                            + "\": "</span>
+<span class="source-line-no">098</span><span id="line-98">                            + e.getMessage());</span>
+<span class="source-line-no">099</span><span id="line-99">        }</span>
+<span class="source-line-no">100</span><span id="line-100"></span>
+<span class="source-line-no">101</span><span id="line-101">        return null;</span>
+<span class="source-line-no">102</span><span id="line-102">    }</span>
+<span class="source-line-no">103</span><span id="line-103">}</span>
 
 
 
