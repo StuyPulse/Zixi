@@ -56,7 +56,7 @@ public final class PathPlannerPathLoader {
     }
 
     private static void reportError(String message) {
-        DriverStationErrors.reportError("[PathPlanner] " + message, false);
+        DriverStationErrors.reportError("[PathPlanner Path Loader] " + message, false);
     }
 
     /**

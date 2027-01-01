@@ -55,7 +55,7 @@ public final class BLinePathLoader {
     }
 
     private static void reportError(String message) {
-        DriverStationErrors.reportError("[BLine] " + message, false);
+        DriverStationErrors.reportError("[BLine Path Loader] " + message, false);
     }
 
     /**
