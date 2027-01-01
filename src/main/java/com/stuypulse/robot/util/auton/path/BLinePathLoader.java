@@ -54,6 +54,10 @@ public final class BLinePathLoader {
         return output;
     }
 
+    private static void reportError(String message) {
+        DriverStationErrors.reportError("[BLine] " + message, false);
+    }
+
     /**
      * Loads a BLine path by name.
      *
@@ -72,33 +76,26 @@ public final class BLinePathLoader {
 
             switch (cause) {
                 case FileNotFoundException _ -> {
-                    DriverStationErrors.reportError(
-                            "[BLine] "
-                                    + "Path \""
+                    reportError(
+                            "Path \""
                                     + pathName
                                     + "\" not found. Did you mean \""
                                     + PathUtil.findClosestMatch(
                                             PathUtil.getPathFileNames(AutonType.BLINE), pathName)
-                                    + "\"?",
-                            false);
+                                    + "\"?");
                 }
                 case ParseException _ -> {
-                    DriverStationErrors.reportError(
-                            "[BLine] " + "BLine Lib failed to parse path \"" + pathName + "\"",
-                            false);
+                    reportError("BLine Lib failed to parse path \"" + pathName + "\"");
                 }
                 case IOException _ -> {
-                    DriverStationErrors.reportError(
-                            "[BLine] " + "Failed to read path \"" + pathName + "\"", false);
+                    reportError("Failed to read path \"" + pathName + "\"");
                 }
                 case null, default -> {
-                    DriverStationErrors.reportError(
-                            "[BLine] "
-                                    + "Unknown exception; failed to load path \""
+                    reportError(
+                            "Unknown exception; failed to load path \""
                                     + pathName
                                     + "\": "
-                                    + e.getMessage(),
-                            false);
+                                    + e.getMessage());
                 }
             }
         }
