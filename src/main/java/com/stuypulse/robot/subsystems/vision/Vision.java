@@ -120,18 +120,19 @@ public class Vision extends PeriodicSubsystem {
         }
 
         /** Handles HDR for cameras */
-        if (VisionSettings.HDR_ENABLED.get() && hdrTimer.hasElapsed(VisionSettings.HDR_SWITCHING_INTERVAL)) {
+        if (VisionSettings.HDR_ENABLED.get()
+                && hdrTimer.hasElapsed(VisionSettings.HDR_SWITCHING_INTERVAL)) {
             for (Entry<Camera, CameraEntry> entry : cameras.entrySet()) {
                 Camera currentCamera = entry.getKey();
                 VisionIOOutputs currentOutputs = entry.getValue().outputs();
-                
+
                 if (!currentCamera.isHdrEnabled()) continue;
 
                 int pipeline = getPipeline(currentCamera);
-                int nextPipeline = 
-                    pipeline == Pipeline.HIGH_SUN.getIndex()
-                    ? Pipeline.LOW_SUN.getIndex()
-                    : Pipeline.HIGH_SUN.getIndex();
+                int nextPipeline =
+                        pipeline == Pipeline.HIGH_SUN.getIndex()
+                                ? Pipeline.LOW_SUN.getIndex()
+                                : Pipeline.HIGH_SUN.getIndex();
 
                 currentOutputs.pipeline = nextPipeline;
             }
@@ -281,7 +282,7 @@ public class Vision extends PeriodicSubsystem {
     /**
      * Sets the pipeline for a camera.
      *
-     * @param camera The camera to change the pipeline of 
+     * @param camera The camera to change the pipeline of
      * @param pipeline The new pipeline
      */
     public Command setPipeline(Camera camera, int pipeline) {

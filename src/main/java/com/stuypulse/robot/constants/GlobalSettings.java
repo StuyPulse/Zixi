@@ -20,8 +20,8 @@ public interface GlobalSettings {
      * external dashboards.
      */
     interface EnabledSubsystems {
-        TunableBoolean SWERVE = Tunables.addBoolean("/Tuning/Enabled Subsystems/Swerve", true);
-        TunableBoolean VISION = Tunables.addBoolean("/Tuning/Enabled Subsystems/Vision", true);
+        TunableBoolean SWERVE = Tunables.addBoolean("Enabled Subsystems/Swerve", true);
+        TunableBoolean VISION = Tunables.addBoolean("Enabled Subsystems/Vision", true);
     }
 
     /** What mode the robot is in when running a simulation. */
