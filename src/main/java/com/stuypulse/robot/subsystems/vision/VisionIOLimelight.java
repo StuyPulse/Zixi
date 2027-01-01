@@ -47,6 +47,7 @@ public class VisionIOLimelight implements VisionIO {
         List<PoseObservation> poseObservations = new ArrayList<>();
 
         for (LimelightResults rawSample : camera.readResultsQueue()) {
+            inputs.currentPipeline = rawSample.pipelineIndex;
             if (!rawSample.valid) { // ignore invalid results obv
                 continue;
             }
@@ -88,9 +89,6 @@ public class VisionIOLimelight implements VisionIO {
                     new TargetObservation(
                             Rotation2d.fromDegrees(rawSample.txDegrees),
                             Rotation2d.fromDegrees(rawSample.tyDegrees));
-
-            inputs.currentPipeline =
-                    (int) rawSample.pipelineIndex; // why is it stored as a double what
         }
 
         // Save pose observations to inputs object
